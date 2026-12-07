@@ -63,7 +63,7 @@ export default function AdminTeamPage() {
   };
 
   const companyName = settings?.companyName || 'Wimalasooriya Farms (Pvt) Ltd';
-  const address = settings?.address || 'Kurunegala, Sri Lanka';
+  const address = settings?.address || 'Matale, Wilgamuwa, Sri Lanka';
   const hotline = settings?.contactNumber || '+94 77 123 4567';
 
   return (

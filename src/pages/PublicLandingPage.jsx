@@ -62,7 +62,7 @@ export default function PublicLandingPage() {
 
   const companyName = farmSettings?.companyName || 'Wimalasooriya Farms (Pvt) Ltd';
   const contactPhone = farmSettings?.contactNumber || '+94 77 123 4567';
-  const farmAddress = farmSettings?.address || 'Kurunegala, Sri Lanka';
+  const farmAddress = farmSettings?.address || 'Matale, Wilgamuwa, Sri Lanka';
   const unitEggPrice = Number(farmSettings?.unitEggPrice || 40);
 
   const customerApkUrl =
@@ -78,7 +78,7 @@ export default function PublicLandingPage() {
     setSubmittingInquiry(true);
     try {
       await submitWebInquiry(inquiry);
-      showSuccess('Inquiry sent! Our Kurunegala operations team will contact you shortly.');
+      showSuccess('Inquiry sent! Our Matale, Wilgamuwa operations team will contact you shortly.');
       setInquiry({
         inquiryType: 'Wholesale Supply',
         name: '',
@@ -122,7 +122,7 @@ export default function PublicLandingPage() {
                 Wimalasooriya Farms
               </div>
               <div className="text-[11px] font-medium text-[#E5B842]">
-                Kurunegala &bull; Fresh Eggs &amp; Equity
+                Matale, Wilgamuwa &bull; Fresh Eggs &amp; Equity
               </div>
             </div>
           </a>
@@ -275,7 +275,7 @@ export default function PublicLandingPage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B3D2E]/80 border border-[#D4AF37]/40 text-xs font-bold text-[#E5B842]">
               <Sparkles className="w-3.5 h-3.5" />
-              Kurunegala&apos;s Digitally Audited Layer Poultry Enterprise
+              Matale, Wilgamuwa&apos;s Digitally Audited Layer Poultry Enterprise
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
@@ -390,7 +390,7 @@ export default function PublicLandingPage() {
               {
                 icon: ShieldCheck,
                 title: 'Strict Biosecurity Standards',
-                desc: 'Controlled layer sheds, scheduled veterinary care, feed quality logs, and daily flock health monitoring in Kurunegala.',
+                desc: 'Controlled layer sheds, scheduled veterinary care, feed quality logs, and daily flock health monitoring in Wilgamuwa, Matale.',
               },
               {
                 icon: Egg,

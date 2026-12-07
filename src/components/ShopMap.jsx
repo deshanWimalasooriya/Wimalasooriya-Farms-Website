@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 
-const DEFAULT_CENTER = [7.4863, 80.3647]; // Kurunegala, Sri Lanka
+const DEFAULT_CENTER = [7.5150, 80.9350]; // Matale, Wilgamuwa, Sri Lanka
 
 export default function ShopMap({ shops = [], onSelectShop }) {
   const containerRef = useRef(null);
@@ -45,7 +45,7 @@ export default function ShopMap({ shops = [], onSelectShop }) {
       fillOpacity: 0.95,
       weight: 3,
     })
-      .bindPopup('<strong>Wimalasooriya Farms HQ</strong><br/>Kurunegala, Sri Lanka')
+      .bindPopup('<strong>Wimalasooriya Farms — Matale, Wilgamuwa</strong>')
       .addTo(layer);
 
     const bounds = [DEFAULT_CENTER];

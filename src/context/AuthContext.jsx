@@ -126,7 +126,7 @@ export function AuthProvider({ children }) {
         shopAddress: (shopAddress || '').trim(),
         latitude: latitude !== undefined && latitude !== '' ? Number(latitude) : null,
         longitude: longitude !== undefined && longitude !== '' ? Number(longitude) : null,
-        farmBranch: 'Main Farm — Kurunegala',
+        farmBranch: 'Main Farm — Matale, Wilgamuwa',
         hasChangedPassword: false,
         loyaltyPoints: 0,
         lifetimeEggsPurchased: 0,

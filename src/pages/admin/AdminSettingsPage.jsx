@@ -10,7 +10,7 @@ export default function AdminSettingsPage() {
 
   const [form, setForm] = useState({
     companyName: 'Wimalasooriya Farms (Pvt) Ltd',
-    address: 'Kurunegala, Sri Lanka',
+    address: 'Matale, Wilgamuwa, Sri Lanka',
     contactNumber: '+94 77 123 4567',
     unitEggPrice: 40,
     maxHenCapacity: 10000,
