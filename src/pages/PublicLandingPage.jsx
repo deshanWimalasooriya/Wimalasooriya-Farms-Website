@@ -275,7 +275,7 @@ export default function PublicLandingPage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B3D2E]/80 border border-[#D4AF37]/40 text-xs font-bold text-[#E5B842]">
               <Sparkles className="w-3.5 h-3.5" />
-              Matale, Wilgamuwa&apos;s Digitally Audited Layer Poultry Enterprise
+              Wilgamuwa, Matale&apos;s Digitally Audited Layer Poultry Enterprise
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
