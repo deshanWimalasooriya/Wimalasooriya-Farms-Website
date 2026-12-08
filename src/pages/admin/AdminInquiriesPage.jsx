@@ -40,7 +40,7 @@ export default function AdminInquiriesPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-white">Website Inquiries Inbox</h1>
           <p className="text-sm text-slate-400">
-            Wholesale supply and shareholder leads submitted via the public landing page.
+            Wholesale supply, retail shop, and customer inquiries submitted via the public landing page.
           </p>
         </div>
 

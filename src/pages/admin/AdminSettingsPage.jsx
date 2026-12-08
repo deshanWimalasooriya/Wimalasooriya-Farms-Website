@@ -18,8 +18,6 @@ export default function AdminSettingsPage() {
     adminUpdateUrl: '',
     latestCustomerVersion: '',
     customerUpdateUrl: '',
-    latestShareholderVersion: '',
-    shareholderUpdateUrl: '',
     releaseNotes: '',
     forceAdminUpdate: false,
   });
@@ -38,8 +36,6 @@ export default function AdminSettingsPage() {
         adminUpdateUrl: data.adminUpdateUrl ?? data.updateUrl ?? '',
         latestCustomerVersion: data.latestCustomerVersion ?? '',
         customerUpdateUrl: data.customerUpdateUrl ?? '',
-        latestShareholderVersion: data.latestShareholderVersion ?? '',
-        shareholderUpdateUrl: data.shareholderUpdateUrl ?? '',
         releaseNotes: data.releaseNotes ?? data.adminUpdateNotes ?? '',
         forceAdminUpdate: Boolean(data.forceAdminUpdate ?? data.forceUpdate),
       }));
@@ -66,7 +62,7 @@ export default function AdminSettingsPage() {
           Farm Settings &amp; Release Manager
         </h1>
         <p className="text-sm text-slate-400">
-          Updates <code className="text-[#E5B842]">farm_settings/main_settings</code> across Admin, Customer, Shareholder, and Web platforms.
+          Updates <code className="text-[#E5B842]">farm_settings/main_settings</code> across Admin, Customer, and Web platforms.
         </p>
       </div>
 
@@ -195,31 +191,6 @@ export default function AdminSettingsPage() {
                 placeholder="https://github.com/.../releases/latest"
                 value={form.customerUpdateUrl}
                 onChange={(e) => setForm({ ...form, customerUpdateUrl: e.target.value })}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2 text-sm text-white"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="settings-shareholder-version" className="block text-xs text-slate-300 mb-1">Shareholder App Version</label>
-              <input
-                id="settings-shareholder-version"
-                name="latestShareholderVersion"
-                type="text"
-                placeholder="1.0.0"
-                value={form.latestShareholderVersion}
-                onChange={(e) => setForm({ ...form, latestShareholderVersion: e.target.value })}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2 text-sm text-white"
-              />
-            </div>
-            <div>
-              <label htmlFor="settings-shareholder-url" className="block text-xs text-slate-300 mb-1">Shareholder APK Download URL</label>
-              <input
-                id="settings-shareholder-url"
-                name="shareholderUpdateUrl"
-                type="url"
-                placeholder="https://github.com/.../releases/latest"
-                value={form.shareholderUpdateUrl}
-                onChange={(e) => setForm({ ...form, shareholderUpdateUrl: e.target.value })}
                 className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2 text-sm text-white"
               />
             </div>

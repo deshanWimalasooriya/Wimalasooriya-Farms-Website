@@ -36,7 +36,7 @@ export default function AuthPage() {
             <div>
               <h1 className="text-xl font-extrabold text-white">Portal Access</h1>
               <p className="text-xs text-slate-400">
-                Admin Command Center &bull; Commercial Shop &bull; Investor Portal
+                Admin Command Center &bull; Commercial Shop Portal
               </p>
             </div>
           </div>

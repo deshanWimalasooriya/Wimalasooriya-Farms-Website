@@ -33,7 +33,6 @@ export default function AdminOverviewPage() {
   const [orders, setOrders] = useState([]);
   const [claims, setClaims] = useState([]);
   const [users, setUsers] = useState([]);
-  const [holders, setHolders] = useState([]);
   const [chats, setChats] = useState([]);
   const [inquiries, setInquiries] = useState([]);
   const [activities, setActivities] = useState([]);
@@ -47,7 +46,6 @@ export default function AdminOverviewPage() {
       subscribeCollection('orders', setOrders),
       subscribeCollection('egg_bag_claims', setClaims),
       subscribeCollection('users', setUsers),
-      subscribeCollection('shareholders', setHolders),
       subscribeCollection('support_chats', setChats),
       subscribeCollection('web_inquiries', setInquiries, () => {}),
       subscribeCollection('activity_logs', (list) => {
@@ -86,11 +84,9 @@ export default function AdminOverviewPage() {
   const pendingClaims = claims.filter(
     (c) => String(c.status || 'pending').toLowerCase() === 'pending'
   ).length;
-  const activeHolderUids = new Set(holders.filter((h) => h.status === 'active').map((h) => h.id));
-  const pendingShareholders = users.filter((u) => {
+  const customerCount = users.filter((u) => {
     const r = String(u.role || '').toLowerCase();
-    const st = String(u.status || '').toLowerCase();
-    return r === 'shareholder' && !activeHolderUids.has(u.id) && st !== 'rejected' && st !== 'active';
+    return r.includes('customer');
   }).length;
   const unreadChats = chats.reduce((acc, c) => acc + Number(c.unreadByAdmin || 0), 0);
   const newInquiries = inquiries.filter((i) => (i.status || 'new') === 'new').length;
@@ -137,7 +133,7 @@ export default function AdminOverviewPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-white">Executive Command Center</h1>
           <p className="text-sm text-slate-400">
-            Real-time telemetry across Wimalasooriya Farms operations, orders &amp; equity.
+            Real-time telemetry across Wimalasooriya Farms operations, orders &amp; loyalty.
           </p>
         </div>
       </div>
@@ -181,10 +177,10 @@ export default function AdminOverviewPage() {
         />
         <StatCard
           icon={UserCheck}
-          label="Pending Shareholders"
-          value={pendingShareholders}
-          sub={<Link to="/admin/shareholders" className="text-[#E5B842] hover:underline">Review Approvals &rarr;</Link>}
-          accent={pendingShareholders > 0 ? 'gold' : 'sky'}
+          label="Commercial Shops"
+          value={formatInt(customerCount)}
+          sub={<Link to="/admin/customers" className="text-[#E5B842] hover:underline">Manage Shops &rarr;</Link>}
+          accent="gold"
         />
         <StatCard
           icon={MessageSquare}

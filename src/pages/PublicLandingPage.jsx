@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
   Download,
   Egg,
   ExternalLink,
@@ -17,7 +16,6 @@ import {
   Smartphone,
   Sparkles,
   Store,
-  TrendingUp,
   Truck,
   X,
 } from 'lucide-react';
@@ -25,9 +23,9 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Modal } from '../components/CommonUI';
 import AuthForm from '../components/AuthForm';
+import { LoyaltyLandingSection } from '../components/LoyaltyBadges';
 import { subscribeDoc, submitWebInquiry } from '../services/farmService';
 import {
-  LOYALTY_TIERS,
   dashboardPathForRole,
   formatLkr,
 } from '../utils/farmHelpers';
@@ -69,9 +67,6 @@ export default function PublicLandingPage() {
     farmSettings?.customerUpdateUrl ||
     farmSettings?.updateUrl ||
     'https://github.com/Deshan2002-11/Wimalasooriya-Farm-Customerx-app/releases/latest';
-  const shareholderApkUrl =
-    farmSettings?.shareholderUpdateUrl ||
-    'https://github.com/Deshan2002-11/Wimalasooriya-Farm-Shareholder-s-app/releases/latest';
 
   const handleInquirySubmit = async (e) => {
     e.preventDefault();
@@ -98,11 +93,9 @@ export default function PublicLandingPage() {
   const roleBadgeLabel =
     roleType === 'admin'
       ? 'Admin'
-      : roleType === 'shareholder'
-        ? 'Shareholder'
-        : roleType === 'customer'
-          ? 'Commercial Shop'
-          : 'Member';
+      : roleType === 'customer'
+        ? 'Commercial Shop'
+        : 'Member';
 
   const sanitizedWaPhone = contactPhone.replace(/[^0-9]/g, '');
 
@@ -122,7 +115,7 @@ export default function PublicLandingPage() {
                 Wimalasooriya Farms
               </div>
               <div className="text-[11px] font-medium text-[#E5B842]">
-                Matale, Wilgamuwa &bull; Fresh Eggs &amp; Equity
+                Matale, Wilgamuwa &bull; Fresh Eggs &amp; VIP Rewards
               </div>
             </div>
           </a>
@@ -134,8 +127,8 @@ export default function PublicLandingPage() {
             <a href="#wholesale" className="hover:text-[#E5B842] transition">
               Wholesale Supply
             </a>
-            <a href="#shareholders" className="hover:text-[#E5B842] transition">
-              Shareholders
+            <a href="#loyalty" className="hover:text-[#E5B842] transition">
+              Loyalty Rewards
             </a>
             <a href="#apps" className="hover:text-[#E5B842] transition">
               Mobile Apps
@@ -206,8 +199,8 @@ export default function PublicLandingPage() {
               <a href="#wholesale" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 Wholesale Supply
               </a>
-              <a href="#shareholders" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
-                Shareholders
+              <a href="#loyalty" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+                Loyalty Rewards
               </a>
               <a href="#apps" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 Mobile Apps
@@ -281,14 +274,14 @@ export default function PublicLandingPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
               Farm-Fresh Wholesale Eggs &amp;{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E5B842] via-[#D4AF37] to-emerald-400">
-                Transparent Equity
+                VIP Loyalty Rewards
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
               {companyName} supplies supermarkets, bakeries, hotels, and retail shops across Sri
-              Lanka with same-day graded eggs—backed by real-time Firebase order tracking,
-              automated Egg Bag rewards, and audited investor dividend governance.
+              Lanka with daily graded eggs from Matale, Wilgamuwa—backed by live route-tracked
+              delivery, real-time order tracking, and automated My Egg Bag rewards.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -363,9 +356,9 @@ export default function PublicLandingPage() {
                   <div className="text-xs text-slate-400">Bronze to Platinum</div>
                 </div>
                 <div className="rounded-2xl bg-[#071229]/80 border border-white/10 p-4">
-                  <TrendingUp className="w-5 h-5 text-[#E5B842] mb-2" />
-                  <div className="text-lg font-bold text-white">Rs. 5,000 Min</div>
-                  <div className="text-xs text-slate-400">Dividend Payout Policy</div>
+                  <Sparkles className="w-5 h-5 text-[#E5B842] mb-2" />
+                  <div className="text-lg font-bold text-white">Instant Points</div>
+                  <div className="text-xs text-slate-400">Every Order Rewarded</div>
                 </div>
               </div>
             </div>
@@ -399,8 +392,8 @@ export default function PublicLandingPage() {
               },
               {
                 icon: LayoutDashboard,
-                title: '3-App Cloud Synchronization',
-                desc: 'Admin, Commercial Shop, and Shareholder portals stay 100% synchronized with atomic Firestore ledger rules.',
+                title: '2-Portal Cloud Synchronization',
+                desc: 'Admin Command Center and Commercial Shop portals stay 100% synchronized with atomic Firestore ledger rules.',
               },
             ].map((item) => (
               <div key={item.title} className="gold-card gold-card-hover rounded-2xl p-6">
@@ -415,21 +408,21 @@ export default function PublicLandingPage() {
         </div>
       </section>
 
-      {/* Commercial Wholesale Supply & Loyalty Program */}
+      {/* Commercial Wholesale Supply */}
       <section id="wholesale" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-                B2B Wholesale &amp; Rewards
+                B2B Wholesale Supply
               </span>
               <h2 className="text-3xl font-extrabold text-white mt-2">
-                Commercial Egg Supply &amp; My Egg Bag Loyalty
+                Reliable Farm-Gate Egg Supply for Commercial Shops
               </h2>
               <p className="text-sm text-slate-300 mt-2">
                 Built for supermarkets, bakeries, hotels, and retail shops (minimum order: 50 eggs).
-                Every <strong>100 delivered eggs</strong> earns <strong>1 free Egg Bag egg</strong>{' '}
-                with automatic remainder carry-over.
+                Every order ships fresh from Matale, Wilgamuwa with live dispatch updates and
+                instant My Egg Bag credits.
               </p>
             </div>
             <button
@@ -442,101 +435,43 @@ export default function PublicLandingPage() {
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LOYALTY_TIERS.map((tier) => (
-              <div key={tier.name} className="gold-card gold-card-hover rounded-2xl p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className="w-4 h-4 rounded-full shadow"
-                    style={{ backgroundColor: tier.color }}
-                  />
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tier.badgeBg}`}>
-                    {tier.minEggs.toLocaleString()}+ Eggs
-                  </span>
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              {
+                icon: Egg,
+                title: '50-Egg Minimum Wholesale',
+                desc: 'Flexible tray ordering tailored for neighborhood groceries, bakeries, and high-volume supermarkets.',
+              },
+              {
+                icon: Truck,
+                title: 'Route-Tracked Fleet Delivery',
+                desc: 'Live van dispatch notifications from our Wilgamuwa, Matale hub directly to your shop doorstep.',
+              },
+              {
+                icon: Store,
+                title: 'Real-Time Shop Portal',
+                desc: 'Reorder in seconds, download order history, track Egg Bag balance, and chat directly with dispatch.',
+              },
+            ].map((item) => (
+              <div key={item.title} className="gold-card gold-card-hover rounded-2xl p-6">
+                <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#E5B842] mb-4">
+                  <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-extrabold text-white">{tier.name}</h3>
-                <p className="text-xs font-semibold text-[#E5B842] mt-0.5">{tier.subtitle}</p>
-                <p className="text-xs text-slate-400 mt-3 leading-relaxed">
-                  Lifetime delivered eggs automatically promote your shop badge and accumulate free
-                  My Egg Bag credits.
-                </p>
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-sm text-slate-300 mt-2 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Shareholder & Investor Overview */}
-      <section
-        id="shareholders"
-        className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-gradient-to-b from-[#0B3D2E]/30 to-transparent"
-      >
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E5B842]">
-              Private Equity Governance
-            </span>
-            <h2 className="text-3xl font-extrabold text-white">
-              Structured Shareholder Oversight &amp; Dividend Cycles
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Investors can self-register on the web or Android Shareholder App. Once approved by
-              Admin, your live portfolio unlocks audited monthly profit logs, dividend cycle
-              allocations, and buy-more or exit share requests.
-            </p>
-            <ul className="space-y-2.5 text-sm text-slate-200 pt-2">
-              {[
-                'Confirmed monthly & quarterly profit distribution logs',
-                'Proportional share-based dividend allocations with full audit history',
-                'Rs. 5,000 minimum dividend payout settlement policy (automatic roll-over below threshold)',
-                'Direct real-time Support Chat with Farm Management',
-              ].map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  firebaseUser ? navigate('/shareholder') : setAuthModalMode('signup')
-                }
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/60 text-[#E5B842] hover:bg-[#D4AF37]/10 font-bold px-5 py-3 text-sm transition"
-              >
-                <TrendingUp className="w-4 h-4" />
-                Open Shareholder Portal
-              </button>
-            </div>
-          </div>
+      {/* VIP Customer Loyalty & Egg Bag Rewards */}
+      <LoyaltyLandingSection
+        isAuthenticated={Boolean(firebaseUser)}
+        onStartEarning={() => (firebaseUser ? navigate('/customer') : setAuthModalMode('signup'))}
+      />
 
-          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-            <div className="gold-card rounded-2xl p-6">
-              <div className="text-xs uppercase text-slate-400 font-semibold">
-                Investor Onboarding
-              </div>
-              <div className="text-2xl font-extrabold text-white mt-2">Admin Verified</div>
-              <p className="text-xs text-slate-400 mt-2">
-                New investors enter a real-time verification gate until Admin approves and creates
-                their shareholder cap-table record.
-              </p>
-            </div>
-            <div className="gold-card rounded-2xl p-6">
-              <div className="text-xs uppercase text-slate-400 font-semibold">
-                Payout Threshold
-              </div>
-              <div className="text-2xl font-extrabold text-[#E5B842] mt-2">LKR 5,000.00</div>
-              <p className="text-xs text-slate-400 mt-2">
-                Balances below LKR 5,000 safely accumulate across periods until eligible for bank
-                settlement.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Live Official Android Apps Download Center */}
+      {/* Live Official Android App Download Center */}
       <section id="apps" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -544,20 +479,20 @@ export default function PublicLandingPage() {
               Live Release Sync
             </span>
             <h2 className="text-3xl font-extrabold text-white mt-2">
-              Official Android Applications
+              Official Customer Android App
             </h2>
             <p className="text-sm text-slate-300 mt-2">
-              Download the latest verified APK builds synced directly with{' '}
+              Download the latest verified APK build synced directly with{' '}
               <code className="text-[#E5B842]">farm_settings/main_settings</code>.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div className="gold-card gold-card-hover rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                    <Smartphone className="w-5 h-5" />
+          <div className="max-w-2xl mx-auto">
+            <div className="gold-card gold-card-hover rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <Smartphone className="w-6 h-6" />
                   </div>
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#071229] border border-[#D4AF37]/40 text-[#E5B842]">
                     {farmSettings?.latestCustomerVersion
@@ -565,9 +500,9 @@ export default function PublicLandingPage() {
                       : 'Latest Release'}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-white">Customer Shop App</h3>
-                <p className="text-sm text-slate-300 mt-2">
-                  Place wholesale egg orders, track delivery vans, collect loyalty badges, and
+                <h3 className="text-2xl font-extrabold text-white">Customer Shop App</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Place wholesale egg orders, track delivery vans, unlock VIP loyalty badges, and
                   redeem My Egg Bag rewards on Android.
                 </p>
               </div>
@@ -575,40 +510,10 @@ export default function PublicLandingPage() {
                 href={customerApkUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold py-3 px-4 text-sm transition"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold py-3.5 px-6 text-sm shadow-lg transition"
               >
                 <Download className="w-4 h-4" />
                 Download Customer APK
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="gold-card gold-card-hover rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#E5B842]">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#071229] border border-[#D4AF37]/40 text-[#E5B842]">
-                    {farmSettings?.latestShareholderVersion
-                      ? `v${farmSettings.latestShareholderVersion}`
-                      : 'Latest Release'}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-white">Shareholder Investor App</h3>
-                <p className="text-sm text-slate-300 mt-2">
-                  Monitor farm performance metrics, ownership equity, monthly profit logs, dividend
-                  payouts, and investor support chat.
-                </p>
-              </div>
-              <a
-                href={shareholderApkUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5B842] text-[#071229] font-extrabold py-3 px-4 text-sm transition"
-              >
-                <Download className="w-4 h-4" />
-                Download Shareholder APK
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -616,7 +521,7 @@ export default function PublicLandingPage() {
         </div>
       </section>
 
-      {/* Wholesale & Investor Inquiry Form + Contact Footer */}
+      {/* Wholesale & Support Inquiry Form + Contact Footer */}
       <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#0B1B3D]/50">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-5">
@@ -624,11 +529,11 @@ export default function PublicLandingPage() {
               Get In Touch
             </span>
             <h2 className="text-3xl font-extrabold text-white">
-              Wholesale &amp; Investor Inquiry Desk
+              Wholesale &amp; Retail Support Desk
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Send your wholesale supply requirements or shareholder inquiry directly to the
-              Wimalasooriya Farms Admin Command Center.
+              Send your wholesale supply requirements, retail shop partnership inquiry, or support
+              request directly to the Wimalasooriya Farms Admin Command Center.
             </p>
 
             <div className="space-y-3 pt-2 text-sm">
@@ -682,8 +587,8 @@ export default function PublicLandingPage() {
                     className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
                   >
                     <option value="Wholesale Supply">Wholesale Supply</option>
-                    <option value="Shareholder Interest">Shareholder Interest</option>
-                    <option value="General">General</option>
+                    <option value="Retail Shop Partnership">Retail Shop Partnership</option>
+                    <option value="General Support">General Support</option>
                   </select>
                 </div>
                 <div>
@@ -762,7 +667,7 @@ export default function PublicLandingPage() {
                   required
                   value={inquiry.message}
                   onChange={(e) => setInquiry({ ...inquiry, message: e.target.value })}
-                  placeholder="Weekly tray estimate, delivery schedule, or investment inquiry..."
+                  placeholder="Weekly tray estimate, delivery schedule, or retail shop inquiry..."
                   className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
                 />
               </div>
@@ -787,7 +692,7 @@ export default function PublicLandingPage() {
         open={Boolean(authModalMode)}
         onClose={() => setAuthModalMode(null)}
         title="Wimalasooriya Farms Portal Access"
-        subtitle="Sign in or register a Commercial Shop / Shareholder account"
+        subtitle="Sign in or register a Commercial Shop account"
       >
         <AuthForm
           initialMode={authModalMode || 'signin'}

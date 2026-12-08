@@ -14,7 +14,6 @@ import {
   Settings,
   ShoppingCart,
   Store,
-  TrendingUp,
   Truck,
   Users,
   X,
@@ -33,8 +32,6 @@ export default function AdminLayout() {
   const [inventory, setInventory] = useState(null);
   const [orders, setOrders] = useState([]);
   const [claims, setClaims] = useState([]);
-  const [pendingUsers, setPendingUsers] = useState([]);
-  const [holders, setHolders] = useState([]);
   const [chats, setChats] = useState([]);
   const [inquiries, setInquiries] = useState([]);
 
@@ -44,8 +41,6 @@ export default function AdminLayout() {
       subscribeDoc(['farm_metrics', 'inventory'], setInventory),
       subscribeCollection('orders', setOrders),
       subscribeCollection('egg_bag_claims', setClaims),
-      subscribeCollection('users', setPendingUsers),
-      subscribeCollection('shareholders', setHolders),
       subscribeCollection('support_chats', setChats),
       subscribeCollection('web_inquiries', setInquiries, () => {}),
     ];
@@ -58,19 +53,13 @@ export default function AdminLayout() {
   const pendingClaimsCount = claims.filter(
     (c) => String(c.status || 'pending').toLowerCase() === 'pending'
   ).length;
-  const activeHolderUids = new Set(holders.filter((h) => h.status === 'active').map((h) => h.id));
-  const pendingShareholderCount = pendingUsers.filter((u) => {
-    const r = String(u.role || '').toLowerCase();
-    const st = String(u.status || '').toLowerCase();
-    return r === 'shareholder' && !activeHolderUids.has(u.id) && st !== 'rejected' && st !== 'active';
-  }).length;
   const unreadChatsCount = chats.reduce((acc, c) => acc + Number(c.unreadByAdmin || 0), 0);
   const newInquiriesCount = inquiries.filter((i) => (i.status || 'new') === 'new').length;
 
   const navItems = [
     { to: '/admin', end: true, icon: LayoutDashboard, label: 'Overview' },
     { to: '/admin/flock', icon: Bird, label: 'Flock & Production' },
-    { to: '/admin/finance', icon: DollarSign, label: 'Finance & Dividends' },
+    { to: '/admin/finance', icon: DollarSign, label: 'Finance & Ledger' },
     {
       to: '/admin/orders',
       icon: ShoppingCart,
@@ -80,12 +69,6 @@ export default function AdminLayout() {
     { to: '/admin/customers', icon: Store, label: 'Customers & Map' },
     { to: '/admin/fleet', icon: Truck, label: 'Fleet Logistics' },
     { to: '/admin/team', icon: Users, label: 'Team & ID Cards' },
-    {
-      to: '/admin/shareholders',
-      icon: TrendingUp,
-      label: 'Shareholders',
-      badge: pendingShareholderCount,
-    },
     { to: '/admin/chat', icon: MessageSquare, label: 'Support Chat', badge: unreadChatsCount },
     { to: '/admin/inquiries', icon: Inbox, label: 'Web Inquiries', badge: newInquiriesCount },
     { to: '/admin/settings', icon: Settings, label: 'Farm Settings' },

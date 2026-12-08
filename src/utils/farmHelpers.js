@@ -104,9 +104,6 @@ export function detectRoleType(roleStr) {
   if (r.includes('admin') || r.includes('manager') || r.includes('owner')) {
     return 'admin';
   }
-  if (r.includes('shareholder') || r.includes('investor')) {
-    return 'shareholder';
-  }
   if (r.includes('customer')) {
     return 'customer';
   }
@@ -116,7 +113,6 @@ export function detectRoleType(roleStr) {
 export function dashboardPathForRole(roleStr) {
   const t = detectRoleType(roleStr);
   if (t === 'admin') return '/admin';
-  if (t === 'shareholder') return '/shareholder';
   if (t === 'customer') return '/customer';
   return '/';
 }

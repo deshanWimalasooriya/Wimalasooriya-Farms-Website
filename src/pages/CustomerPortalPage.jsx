@@ -19,6 +19,7 @@ import {
   LoyaltyBadgeChip,
   StatusBadge,
 } from '../components/CommonUI';
+import { CustomerLoyaltyBanner } from '../components/LoyaltyBadges';
 import {
   doc,
   ensureParticipantChat,
@@ -235,6 +236,15 @@ export default function CustomerPortalPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {/* VIP Customer Loyalty & Egg Bag Banner */}
+        <CustomerLoyaltyBanner
+          lifetimeEggs={lifetimeEggs}
+          tierOverride={tier}
+          eggBagBalance={eggBagBalance}
+          carryOver={carryOver}
+          totalClaimed={totalClaimed}
+        />
+
         {/* Top KPIs */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="gold-card rounded-2xl p-5">
@@ -251,7 +261,7 @@ export default function CustomerPortalPage() {
             <div className="mt-2 flex items-center gap-2">
               <Award className="w-6 h-6 text-[#E5B842]" />
               <span className="text-2xl font-extrabold text-white">
-                {tier === 'None' ? 'Starter' : tier}
+                {tier === 'None' ? 'Bronze' : tier}
               </span>
             </div>
             <div className="text-xs text-slate-400 mt-1 tabular-nums">

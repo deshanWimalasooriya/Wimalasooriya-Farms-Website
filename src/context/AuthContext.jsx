@@ -86,11 +86,9 @@ export function AuthProvider({ children }) {
   };
 
   /**
-   * Self-registration matching exact Customer App (`role: 'Customer'`)
-   * and Shareholder App (`role: 'shareholder'`, `status: 'pending'`) schemas.
+   * Self-registration matching the Customer App (`role: 'customer'`) schema.
    */
   const registerAccount = async ({
-    accountType,
     name,
     email,
     password,
@@ -99,7 +97,6 @@ export function AuthProvider({ children }) {
     shopAddress,
     latitude,
     longitude,
-    nic,
   }) => {
     if (!auth || !db || !isFirebaseConfigured) {
       throw new Error('Firebase Web SDK is not configured. Add keys to website/.env first.');
@@ -115,47 +112,26 @@ export function AuthProvider({ children }) {
       await updateProfile(cred.user, { displayName: cleanName });
     }
 
-    if (accountType === 'customer') {
-      await setDoc(doc(db, 'users', uid), {
-        uid,
-        name: cleanName,
-        email: cleanEmail,
-        phone: cleanPhone,
-        role: 'customer',
-        shopName: (shopName || '').trim(),
-        shopAddress: (shopAddress || '').trim(),
-        latitude: latitude !== undefined && latitude !== '' ? Number(latitude) : null,
-        longitude: longitude !== undefined && longitude !== '' ? Number(longitude) : null,
-        farmBranch: 'Main Farm — Matale, Wilgamuwa',
-        hasChangedPassword: false,
-        loyaltyPoints: 0,
-        lifetimeEggsPurchased: 0,
-        loyaltyTier: 'None',
-        eggBagBalance: 0,
-        eggBagCarryOver: 0,
-        totalEggBagClaimed: 0,
-        createdAt: serverTimestamp(),
-      });
-    } else {
-      await setDoc(doc(db, 'users', uid), {
-        uid,
-        name: cleanName,
-        email: cleanEmail,
-        phone: cleanPhone,
-        nic: (nic || '').trim(),
-        role: 'shareholder',
-        status: 'pending',
-        farmBranch: 'Investor Relations',
-        hasChangedPassword: false,
-        loyaltyPoints: 0,
-        lifetimeEggsPurchased: 0,
-        loyaltyTier: 'None',
-        eggBagBalance: 0,
-        eggBagCarryOver: 0,
-        totalEggBagClaimed: 0,
-        createdAt: serverTimestamp(),
-      });
-    }
+    await setDoc(doc(db, 'users', uid), {
+      uid,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      role: 'customer',
+      shopName: (shopName || '').trim(),
+      shopAddress: (shopAddress || '').trim(),
+      latitude: latitude !== undefined && latitude !== '' ? Number(latitude) : null,
+      longitude: longitude !== undefined && longitude !== '' ? Number(longitude) : null,
+      farmBranch: 'Main Farm — Matale, Wilgamuwa',
+      hasChangedPassword: false,
+      loyaltyPoints: 0,
+      lifetimeEggsPurchased: 0,
+      loyaltyTier: 'None',
+      eggBagBalance: 0,
+      eggBagCarryOver: 0,
+      totalEggBagClaimed: 0,
+      createdAt: serverTimestamp(),
+    });
 
     return cred.user;
   };
@@ -175,7 +151,6 @@ export function AuthProvider({ children }) {
         roleType,
         isAdmin: roleType === 'admin',
         isCustomer: roleType === 'customer',
-        isShareholder: roleType === 'shareholder',
         loading,
         profileError,
         isFirebaseConfigured,

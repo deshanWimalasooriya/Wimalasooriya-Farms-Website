@@ -50,7 +50,6 @@ export default function AdminChatPage() {
   const filteredChats = chats.filter((c) => {
     const cat = String(c.category || '').toLowerCase();
     if (filter === 'Customers') return cat === 'customer';
-    if (filter === 'Shareholders') return cat === 'shareholder';
     if (filter === 'Internal') return cat === 'internal';
     return true;
   });
@@ -84,11 +83,11 @@ export default function AdminChatPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-white">Live Support Chat Hub</h1>
           <p className="text-sm text-slate-400">
-            Real-time customer, shareholder, and internal operations threads.
+            Real-time customer and internal operations threads.
           </p>
         </div>
         <div className="flex gap-2">
-          {['All', 'Customers', 'Shareholders', 'Internal'].map((f) => (
+          {['All', 'Customers', 'Internal'].map((f) => (
             <button
               key={f}
               type="button"

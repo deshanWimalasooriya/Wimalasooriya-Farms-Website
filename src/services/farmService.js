@@ -936,7 +936,7 @@ export async function ensureParticipantChat({ uid, name, category }) {
   await setDoc(
     chatRef,
     {
-      title: name || (category === 'shareholder' ? 'Investor Support' : 'Shop Support'),
+      title: name || 'Shop Support',
       category,
       participantIds: arrayUnion(uid),
       participantNames: { [uid]: name || 'User' },
