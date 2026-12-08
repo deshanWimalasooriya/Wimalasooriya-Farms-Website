@@ -71,33 +71,100 @@ export function computeEggBagDelta(currentCarryOver, purchasedEggs) {
 export const LOYALTY_TIERS = [
   {
     name: 'Bronze',
+    key: 'bronze',
     subtitle: 'Valued Member',
     minEggs: 1,
-    color: '#CD7F32',
-    badgeBg: 'bg-amber-900/30 text-amber-300 border-amber-600/40',
+    maxEggs: 999,
+    requirementText: '1 – 999 Lifetime Eggs • Starts on 1st completed order',
+    color: '#E29B63',
+    bevelColor: '#E29B63',
+    faceColor: '#C67D46',
+    emblemColor: '#3B1F0E',
+    badgeBg: 'bg-amber-950/40 text-[#E29B63] border-[#E29B63]/40',
   },
   {
     name: 'Silver',
+    key: 'silver',
     subtitle: 'Regular Buyer',
     minEggs: 1000,
-    color: '#CBD5E1',
-    badgeBg: 'bg-slate-700/40 text-slate-200 border-slate-400/40',
+    maxEggs: 4999,
+    requirementText: '1,000 – 4,999 Lifetime Eggs • ~34+ trays total',
+    color: '#E2E8F0',
+    bevelColor: '#F1F5F9',
+    faceColor: '#CBD5E1',
+    emblemColor: '#1E293B',
+    badgeBg: 'bg-slate-800/60 text-[#E2E8F0] border-[#F1F5F9]/35',
   },
   {
     name: 'Gold',
+    key: 'gold',
     subtitle: 'Trusted Partner',
     minEggs: 5000,
-    color: '#E5B842',
-    badgeBg: 'bg-yellow-900/30 text-yellow-300 border-yellow-500/40',
+    maxEggs: 14999,
+    requirementText: '5,000 – 14,999 Lifetime Eggs • ~167+ trays total',
+    color: '#FACC15',
+    bevelColor: '#FDE047',
+    faceColor: '#EAB308',
+    emblemColor: '#3B2506',
+    badgeBg: 'bg-yellow-950/40 text-[#FACC15] border-[#FDE047]/40',
   },
   {
     name: 'Platinum',
+    key: 'platinum',
     subtitle: 'Elite Farm VIP',
     minEggs: 15000,
-    color: '#38BDF8',
-    badgeBg: 'bg-sky-900/30 text-sky-300 border-sky-400/40',
+    maxEggs: null,
+    requirementText: '15,000+ Lifetime Eggs • ~500+ trays total',
+    color: '#93C5FD',
+    bevelColor: '#E0F2FE',
+    faceColor: '#94A3B8',
+    emblemColor: '#0F172A',
+    badgeBg: 'bg-sky-950/40 text-[#93C5FD] border-[#E0F2FE]/40',
   },
 ];
+
+export function resolveLoyaltyTierMeta(lifetimeEggs = 0, tierOverride = '') {
+  const normalized = String(tierOverride || '').trim().toLowerCase();
+  const byName = LOYALTY_TIERS.find((t) => t.key === normalized);
+  if (byName) return byName;
+
+  const calculated = calculateLoyaltyTier(lifetimeEggs);
+  return LOYALTY_TIERS.find((t) => t.name === calculated) || LOYALTY_TIERS[0];
+}
+
+export function getLoyaltyProgress(lifetimeEggs = 0, tierOverride = '') {
+  const eggs = Math.max(0, Number(lifetimeEggs || 0));
+  const currentTier = resolveLoyaltyTierMeta(eggs, tierOverride);
+  const currentIndex = LOYALTY_TIERS.findIndex((t) => t.key === currentTier.key);
+  const nextTier =
+    currentIndex >= 0 && currentIndex < LOYALTY_TIERS.length - 1
+      ? LOYALTY_TIERS[currentIndex + 1]
+      : null;
+
+  if (!nextTier) {
+    return {
+      currentTier,
+      nextTier: null,
+      eggsRemaining: 0,
+      progressPercent: 100,
+      isStarter: eggs < 1,
+    };
+  }
+
+  const baseEggs = currentTier.key === 'bronze' ? 0 : currentTier.minEggs;
+  const span = Math.max(1, nextTier.minEggs - baseEggs);
+  const gained = Math.max(0, eggs - baseEggs);
+  const progressPercent = Math.min(100, Math.round((gained / span) * 100));
+  const eggsRemaining = Math.max(0, nextTier.minEggs - eggs);
+
+  return {
+    currentTier,
+    nextTier,
+    eggsRemaining,
+    progressPercent,
+    isStarter: eggs < 1,
+  };
+}
 
 export function detectRoleType(roleStr) {
   const r = String(roleStr || '').toLowerCase();

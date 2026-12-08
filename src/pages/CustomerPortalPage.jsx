@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
+  BookOpen,
   Egg,
   Gift,
   Home,
@@ -17,9 +18,13 @@ import { useToast } from '../context/ToastContext';
 import {
   LoadingSkeleton,
   LoyaltyBadgeChip,
+  Modal,
   StatusBadge,
 } from '../components/CommonUI';
-import { CustomerLoyaltyBanner } from '../components/LoyaltyBadges';
+import {
+  CustomerLoyaltyBanner,
+  LoyaltyGuideContent,
+} from '../components/LoyaltyBadges';
 import {
   doc,
   ensureParticipantChat,
@@ -60,6 +65,7 @@ export default function CustomerPortalPage() {
   const [claimingBag, setClaimingBag] = useState(false);
   const [chatText, setChatText] = useState('');
   const [sendingChat, setSendingChat] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const uid = firebaseUser?.uid || '';
   const chatId = uid ? `customer_${uid}` : '';
@@ -117,7 +123,7 @@ export default function CustomerPortalPage() {
   const liveStock = Number(inventory?.totalEggs ?? metrics?.todayEggCount ?? 0);
   const lifetimeEggs = Number(userProfile?.lifetimeEggsPurchased || 0);
   const eggBagBalance = Number(userProfile?.eggBagBalance || 0);
-  const carryOver = Number(userProfile?.eggBagCarryOver || 0);
+  const carryOver = Number(userProfile?.eggBagCarryOver ?? (lifetimeEggs % 100));
   const totalClaimed = Number(userProfile?.totalEggBagClaimed || 0);
   const tier =
     userProfile?.loyaltyTier && userProfile.loyaltyTier !== 'None'
@@ -216,6 +222,15 @@ export default function CustomerPortalPage() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setGuideOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-2 text-xs font-semibold text-[#E5B842] hover:bg-[#D4AF37]/20 transition"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Loyalty &amp; Badge Guide</span>
+              <span className="sm:hidden">Badges</span>
+            </button>
             <Link
               to="/"
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
@@ -243,6 +258,7 @@ export default function CustomerPortalPage() {
           eggBagBalance={eggBagBalance}
           carryOver={carryOver}
           totalClaimed={totalClaimed}
+          onOpenGuide={() => setGuideOpen(true)}
         />
 
         {/* Top KPIs */}
@@ -498,6 +514,16 @@ export default function CustomerPortalPage() {
           </div>
         </div>
       </main>
+
+      <Modal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        title="Loyalty & Badge Guide"
+        subtitle="Points, Lifetime Tiers & 1-per-100 Egg Bag"
+        maxWidth="max-w-4xl"
+      >
+        <LoyaltyGuideContent />
+      </Modal>
     </div>
   );
 }

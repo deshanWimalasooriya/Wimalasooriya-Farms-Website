@@ -465,10 +465,10 @@ export default function PublicLandingPage() {
         </div>
       </section>
 
-      {/* VIP Customer Loyalty & Egg Bag Rewards */}
+      {/* Loyalty & Badge Guide */}
       <LoyaltyLandingSection
         isAuthenticated={Boolean(firebaseUser)}
-        onStartEarning={() => (firebaseUser ? navigate('/customer') : setAuthModalMode('signup'))}
+        onCreateAccount={() => (firebaseUser ? navigate('/customer') : setAuthModalMode('signup'))}
       />
 
       {/* Live Official Android App Download Center */}

@@ -1,512 +1,249 @@
 import { useId } from 'react';
+import { ArrowRight, BookOpen, Gift, Lightbulb, Sparkles } from 'lucide-react';
 import {
-  ArrowRight,
-  Award,
-  CheckCircle2,
-  Egg,
-  Gift,
-  ShoppingBag,
-  Sparkles,
-} from 'lucide-react';
-import { formatInt } from '../utils/farmHelpers';
+  LOYALTY_TIERS,
+  formatInt,
+  getLoyaltyProgress,
+  resolveLoyaltyTierMeta,
+} from '../utils/farmHelpers';
 
-export const LOYALTY_BADGE_TIERS = [
-  {
-    key: 'Bronze',
-    title: 'Bronze Member',
-    rangeLabel: '0 – 999 Eggs Purchased',
-    minEggs: 0,
-    maxEggs: 999,
-    nextTier: 'Silver',
-    nextThreshold: 1000,
-    accentColor: '#D98A4E',
-    cardBorder: 'border-amber-600/35 hover:border-amber-400/70',
-    pillClass: 'bg-amber-950/60 text-amber-300 border-amber-500/40',
-    glowClass: 'from-amber-500/15 via-transparent to-transparent',
-    perks: [
-      'Standard wholesale pricing on daily graded eggs',
-      '100 + 1 Free My Egg Bag credit accrual',
-      'Live order & dispatch status tracking',
-    ],
+const OUTER_OCTAGON_POINTS =
+  '32.8,8.4 67.2,8.4 91.6,32.8 91.6,67.2 67.2,91.6 32.8,91.6 8.4,67.2 8.4,32.8';
+const INNER_OCTAGON_POINTS =
+  '36.6,17.7 63.4,17.7 82.3,36.6 82.3,63.4 63.4,82.3 36.6,82.3 17.7,63.4 17.7,36.6';
+
+const MEDAL_PALETTES = {
+  bronze: {
+    label: 'Bronze Octagonal Badge',
+    bevelStart: '#F2B885',
+    bevelMid: '#E29B63',
+    bevelEnd: '#A95C28',
+    faceStart: '#D88D54',
+    faceEnd: '#B86A34',
+    rimStroke: '#F5C99F',
   },
-  {
-    key: 'Silver',
-    title: 'Silver Partner',
-    rangeLabel: '1,000 – 4,999 Eggs Purchased',
-    minEggs: 1000,
-    maxEggs: 4999,
-    nextTier: 'Gold',
-    nextThreshold: 5000,
-    accentColor: '#CBD5E1',
-    cardBorder: 'border-slate-400/35 hover:border-slate-200/70',
-    pillClass: 'bg-slate-800/80 text-slate-200 border-slate-400/40',
-    glowClass: 'from-slate-300/15 via-transparent to-transparent',
-    perks: [
-      '100 + 1 Free My Egg Bag bonus credits',
-      'Priority morning dispatch from Matale, Wilgamuwa',
-      'SMS & App delivery alerts for every shipment',
-    ],
+  silver: {
+    label: 'Silver Octagonal Badge',
+    bevelStart: '#FFFFFF',
+    bevelMid: '#F1F5F9',
+    bevelEnd: '#94A3B8',
+    faceStart: '#E2E8F0',
+    faceEnd: '#CBD5E1',
+    rimStroke: '#F8FAFC',
   },
-  {
-    key: 'Gold',
-    title: 'Gold Distributor',
-    rangeLabel: '5,000 – 14,999 Eggs Purchased',
-    minEggs: 5000,
-    maxEggs: 14999,
-    nextTier: 'Platinum',
-    nextThreshold: 15000,
-    accentColor: '#E5B842',
-    cardBorder: 'border-[#D4AF37]/45 hover:border-[#E5B842]/80',
-    pillClass: 'bg-yellow-950/60 text-[#E5B842] border-[#D4AF37]/50',
-    glowClass: 'from-[#D4AF37]/20 via-transparent to-transparent',
-    perks: [
-      'Enhanced Egg Bag bonus rate on bulk trays',
-      'Dedicated route scheduling for repeat shops',
-      'Preferred stock allocation during peak demand',
-    ],
+  gold: {
+    label: 'Gold Octagonal Badge',
+    bevelStart: '#FEF08A',
+    bevelMid: '#FDE047',
+    bevelEnd: '#CA8A04',
+    faceStart: '#FACC15',
+    faceEnd: '#EAB308',
+    rimStroke: '#FEF9C3',
   },
-  {
-    key: 'Platinum',
-    title: 'Platinum Elite',
-    rangeLabel: '15,000+ Eggs Purchased',
-    minEggs: 15000,
-    maxEggs: null,
-    nextTier: null,
-    nextThreshold: null,
-    accentColor: '#34D399',
-    cardBorder: 'border-emerald-400/45 hover:border-emerald-300/80',
-    pillClass: 'bg-emerald-950/70 text-emerald-300 border-emerald-400/50',
-    glowClass: 'from-emerald-400/20 via-sky-400/10 to-transparent',
-    perks: [
-      'Maximum VIP Egg Bag rewards & priority claims',
-      'Guaranteed daily stock reservation at farm gate',
-      'Direct farm manager hotline & featured partner status',
-    ],
+  platinum: {
+    label: 'Platinum Octagonal Badge',
+    bevelStart: '#F0F9FF',
+    bevelMid: '#E0F2FE',
+    bevelEnd: '#93C5FD',
+    faceStart: '#CBD5E1',
+    faceEnd: '#94A3B8',
+    rimStroke: '#E0F2FE',
   },
-];
+};
 
-export function resolveLoyaltyTierKey(lifetimeEggs = 0, tierOverride = '') {
-  const normalized = String(tierOverride || '').trim().toLowerCase();
-  if (normalized === 'platinum') return 'Platinum';
-  if (normalized === 'gold') return 'Gold';
-  if (normalized === 'silver') return 'Silver';
-  if (normalized === 'bronze') return 'Bronze';
-
-  const eggs = Math.max(0, Number(lifetimeEggs || 0));
-  if (eggs >= 15000) return 'Platinum';
-  if (eggs >= 5000) return 'Gold';
-  if (eggs >= 1000) return 'Silver';
-  return 'Bronze';
-}
-
-export function getCustomerLoyaltyStatus(lifetimeEggs = 0, tierOverride = '') {
-  const eggs = Math.max(0, Number(lifetimeEggs || 0));
-  const currentKey = resolveLoyaltyTierKey(eggs, tierOverride);
-  const currentIndex = LOYALTY_BADGE_TIERS.findIndex((t) => t.key === currentKey);
-  const currentTier = LOYALTY_BADGE_TIERS[Math.max(0, currentIndex)];
-  const nextTierObj =
-    currentIndex >= 0 && currentIndex < LOYALTY_BADGE_TIERS.length - 1
-      ? LOYALTY_BADGE_TIERS[currentIndex + 1]
-      : null;
-
-  if (!nextTierObj) {
-    return {
-      currentTier,
-      nextTier: null,
-      eggsRemaining: 0,
-      progressPercent: 100,
-    };
-  }
-
-  const span = Math.max(1, nextTierObj.minEggs - currentTier.minEggs);
-  const gainedInTier = Math.max(0, eggs - currentTier.minEggs);
-  const progressPercent = Math.min(100, Math.round((gainedInTier / span) * 100));
-  const eggsRemaining = Math.max(0, nextTierObj.minEggs - eggs);
-
-  return {
-    currentTier,
-    nextTier: nextTierObj,
-    eggsRemaining,
-    progressPercent,
-  };
-}
-
-export function LoyaltyBadgeSvg({ tier = 'Bronze', size = 76, className = '' }) {
+export function LoyaltyBadgeSvg({ tier = 'bronze', size = 72, className = '' }) {
   const rawId = useId().replace(/:/g, '');
-  const key = resolveLoyaltyTierKey(0, tier);
+  const meta = resolveLoyaltyTierMeta(0, tier);
+  const key = meta.key;
+  const palette = MEDAL_PALETTES[key] || MEDAL_PALETTES.bronze;
 
-  if (key === 'Silver') {
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 96 96"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={className}
-        role="img"
-        aria-label="Silver Partner Badge"
-      >
-        <defs>
-          <linearGradient id={`${rawId}-silver-rim`} x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F8FAFC" />
-            <stop offset="45%" stopColor="#94A3B8" />
-            <stop offset="100%" stopColor="#E2E8F0" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-silver-core`} x1="20" y1="16" x2="76" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1E293B" />
-            <stop offset="100%" stopColor="#0B132B" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-silver-egg`} x1="40" y1="28" x2="58" y2="66" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor="#CBD5E1" />
-            <stop offset="100%" stopColor="#64748B" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="#94A3B8" fillOpacity="0.12" />
-        {/* Faceted Shield Crest */}
-        <path
-          d="M48 8L80 20V46C80 65.5 66.2 80.3 48 87C29.8 80.3 16 65.5 16 46V20L48 8Z"
-          fill={`url(#${rawId}-silver-core)`}
-          stroke={`url(#${rawId}-silver-rim)`}
-          strokeWidth="3"
-        />
-        <path
-          d="M48 14L74 23.8V45.5C74 61.5 62.7 73.7 48 79.4C33.3 73.7 22 61.5 22 45.5V23.8L48 14Z"
-          stroke="#CBD5E1"
-          strokeOpacity="0.35"
-          strokeWidth="1.2"
-        />
-        {/* Wing Chevrons */}
-        <path d="M25 38L33 43L25 48" stroke="#E2E8F0" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M71 38L63 43L71 48" stroke="#E2E8F0" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Silver Egg Icon */}
-        <path
-          d="M48 27C39.5 27 34 39.2 34 49.5C34 59 40 65.5 48 65.5C56 65.5 62 59 62 49.5C62 39.2 56.5 27 48 27Z"
-          fill={`url(#${rawId}-silver-egg)`}
-        />
-        <path
-          d="M42.5 36.5C40.2 40.5 39 45.2 39.2 49.5"
-          stroke="#FFFFFF"
-          strokeOpacity="0.75"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <circle cx="48" cy="20" r="2.5" fill="#E2E8F0" />
-      </svg>
-    );
-  }
-
-  if (key === 'Gold') {
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 96 96"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={className}
-        role="img"
-        aria-label="Gold Distributor Badge"
-      >
-        <defs>
-          <linearGradient id={`${rawId}-gold-rim`} x1="14" y1="8" x2="82" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FEF08A" />
-            <stop offset="45%" stopColor="#D4AF37" />
-            <stop offset="100%" stopColor="#B45309" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-gold-core`} x1="20" y1="14" x2="76" y2="82" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#16264C" />
-            <stop offset="100%" stopColor="#071229" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-gold-egg`} x1="40" y1="33" x2="58" y2="69" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FEF9C3" />
-            <stop offset="50%" stopColor="#E5B842" />
-            <stop offset="100%" stopColor="#B45309" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="#D4AF37" fillOpacity="0.16" />
-        {/* Crown-Shield Crest */}
-        <path
-          d="M48 9L81 21V46.5C81 66 66.8 80.8 48 87.5C29.2 80.8 15 66 15 46.5V21L48 9Z"
-          fill={`url(#${rawId}-gold-core)`}
-          stroke={`url(#${rawId}-gold-rim)`}
-          strokeWidth="3.2"
-        />
-        <circle cx="48" cy="50" r="23" stroke="#E5B842" strokeOpacity="0.32" strokeWidth="1.2" strokeDasharray="3 3" />
-        {/* Crown Apex */}
-        <path
-          d="M35 30L39 20L48 25L57 20L61 30H35Z"
-          fill={`url(#${rawId}-gold-rim)`}
-          stroke="#FEF08A"
-          strokeWidth="1"
-          strokeLinejoin="round"
-        />
-        {/* Golden Egg Icon */}
-        <path
-          d="M48 34C40.5 34 35.5 44.5 35.5 53.5C35.5 62 41 68 48 68C55 68 60.5 62 60.5 53.5C60.5 44.5 55.5 34 48 34Z"
-          fill={`url(#${rawId}-gold-egg)`}
-        />
-        <path
-          d="M43 42.5C41 46 40 50 40.3 53.5"
-          stroke="#FFFBEB"
-          strokeOpacity="0.85"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path d="M44 74L48 77L52 74" stroke="#E5B842" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-
-  if (key === 'Platinum') {
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 96 96"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={className}
-        role="img"
-        aria-label="Platinum Elite Badge"
-      >
-        <defs>
-          <linearGradient id={`${rawId}-plat-rim`} x1="10" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ECFEFF" />
-            <stop offset="38%" stopColor="#34D399" />
-            <stop offset="72%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#E2E8F0" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-plat-core`} x1="18" y1="14" x2="78" y2="82" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0B3D2E" />
-            <stop offset="55%" stopColor="#0B132B" />
-            <stop offset="100%" stopColor="#0F172A" />
-          </linearGradient>
-          <linearGradient id={`${rawId}-plat-egg`} x1="36" y1="31" x2="62" y2="69" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="45%" stopColor="#A7F3D0" />
-            <stop offset="100%" stopColor="#10B981" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="45" fill="#10B981" fillOpacity="0.16" />
-        {/* Octagonal Diamond Emblem */}
-        <path
-          d="M48 6L75 17L86 44L75 72L48 89L21 72L10 44L21 17L48 6Z"
-          fill={`url(#${rawId}-plat-core)`}
-          stroke={`url(#${rawId}-plat-rim)`}
-          strokeWidth="3.2"
-        />
-        <path
-          d="M48 13L70 22L79 44L70 67L48 81L26 67L17 44L26 22L48 13Z"
-          stroke="#6EE7B7"
-          strokeOpacity="0.4"
-          strokeWidth="1.2"
-        />
-        {/* Crown Jewel Star */}
-        <path
-          d="M48 17L50.8 22.5L56.5 23.3L52.3 27.3L53.3 33L48 30.2L42.7 33L43.7 27.3L39.5 23.3L45.2 22.5L48 17Z"
-          fill="#E5B842"
-        />
-        {/* Iridescent Egg Icon */}
-        <path
-          d="M48 33C40.2 33 35 43.8 35 53C35 61.5 40.7 67.8 48 67.8C55.3 67.8 61 61.5 61 53C61 43.8 55.8 33 48 33Z"
-          fill={`url(#${rawId}-plat-egg)`}
-          stroke="#ECFEFF"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M42.8 41.8C40.8 45.2 39.8 49.4 40 53"
-          stroke="#FFFFFF"
-          strokeWidth="2.3"
-          strokeLinecap="round"
-        />
-        {/* Side Diamond Accents */}
-        <path d="M22 44L26 40L30 44L26 48L22 44Z" fill="#34D399" />
-        <path d="M66 44L70 40L74 44L70 48L66 44Z" fill="#38BDF8" />
-      </svg>
-    );
-  }
-
-  // Default: Bronze Member
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 96 96"
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="Bronze Member Badge"
+      aria-label={palette.label}
     >
       <defs>
-        <linearGradient id={`${rawId}-bronze-rim`} x1="14" y1="8" x2="82" y2="88" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FDBA74" />
-          <stop offset="48%" stopColor="#CD7F32" />
-          <stop offset="100%" stopColor="#7C2D12" />
+        <linearGradient id={`${rawId}-bevel`} x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={palette.bevelStart} />
+          <stop offset="48%" stopColor={palette.bevelMid} />
+          <stop offset="100%" stopColor={palette.bevelEnd} />
         </linearGradient>
-        <linearGradient id={`${rawId}-bronze-core`} x1="20" y1="16" x2="76" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#16264C" />
-          <stop offset="100%" stopColor="#0B132B" />
-        </linearGradient>
-        <linearGradient id={`${rawId}-bronze-egg`} x1="38" y1="28" x2="58" y2="66" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FED7AA" />
-          <stop offset="55%" stopColor="#D97706" />
-          <stop offset="100%" stopColor="#9A3412" />
+        <linearGradient id={`${rawId}-face`} x1="20" y1="18" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={palette.faceStart} />
+          <stop offset="100%" stopColor={palette.faceEnd} />
         </linearGradient>
       </defs>
-      <circle cx="48" cy="48" r="43" fill="#CD7F32" fillOpacity="0.14" />
-      {/* Classic Bronze Shield */}
-      <path
-        d="M48 9L78 20.5V46C78 65 65.2 79.6 48 86C30.8 79.6 18 65 18 46V20.5L48 9Z"
-        fill={`url(#${rawId}-bronze-core)`}
-        stroke={`url(#${rawId}-bronze-rim)`}
-        strokeWidth="3"
+
+      {/* Outer Metallic Octagonal Bevel */}
+      <polygon
+        points={OUTER_OCTAGON_POINTS}
+        fill={`url(#${rawId}-bevel)`}
+        stroke={palette.rimStroke}
+        strokeOpacity="0.65"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
       />
-      <path
-        d="M48 15L72 24.2V45.5C72 60.8 61.5 72.8 48 78.2C34.5 72.8 24 60.8 24 45.5V24.2L48 15Z"
-        stroke="#FDBA74"
-        strokeOpacity="0.3"
-        strokeWidth="1.2"
+
+      {/* Recessed Metallic Inner Octagon Face */}
+      <polygon
+        points={INNER_OCTAGON_POINTS}
+        fill={`url(#${rawId}-face)`}
+        stroke={meta.emblemColor}
+        strokeOpacity="0.28"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
       />
-      {/* Bronze Egg Silhouette */}
+
+      {/* Top Bevel Specular Highlight */}
       <path
-        d="M48 28C40 28 34.5 39.8 34.5 49.5C34.5 58.8 40.3 65 48 65C55.7 65 61.5 58.8 61.5 49.5C61.5 39.8 56 28 48 28Z"
-        fill={`url(#${rawId}-bronze-egg)`}
-      />
-      <path
-        d="M42.8 37C40.6 40.8 39.6 45.2 39.8 49.5"
-        stroke="#FFEDD5"
-        strokeOpacity="0.75"
-        strokeWidth="2.2"
+        d="M35 12.5H65L87.5 35"
+        stroke="#FFFFFF"
+        strokeOpacity="0.45"
+        strokeWidth="1.4"
         strokeLinecap="round"
       />
-      <path d="M40 71H56" stroke="#CD7F32" strokeWidth="2.4" strokeLinecap="round" />
+
+      {/* Centered Tier Silhouette Emblem */}
+      {key === 'bronze' && (
+        <polygon
+          points="50,31 54.8,44.4 69,44.8 57.7,53.3 61.7,66.9 50,58.9 38.3,66.9 42.3,53.3 31,44.8 45.2,44.4"
+          fill="#3B1F0E"
+        />
+      )}
+
+      {key === 'silver' && (
+        <path
+          d="M50 30L66 36.2V50C66 60.8 59 68.4 50 72.5C41 68.4 34 60.8 34 50V36.2L50 30Z"
+          fill="#1E293B"
+        />
+      )}
+
+      {key === 'gold' && (
+        <g>
+          {/* Award Rosette Ribbon Tails */}
+          <path
+            d="M42.5 53L38.5 72.5L45.5 67.5L50 73.5V55H42.5Z"
+            fill="#3B2506"
+          />
+          <path
+            d="M57.5 53L61.5 72.5L54.5 67.5L50 73.5V55H57.5Z"
+            fill="#3B2506"
+          />
+          {/* Scalloped Rosette Seal */}
+          <path
+            d="M50 28.5L53.6 31.2L58 30.6L59.7 34.7L63.8 36.4L63.2 40.8L65.9 44.4L63.2 48L63.8 52.4L59.7 54.1L58 58.2L53.6 57.6L50 60.3L46.4 57.6L42 58.2L40.3 54.1L36.2 52.4L36.8 48L34.1 44.4L36.8 40.8L36.2 36.4L40.3 34.7L42 30.6L46.4 31.2L50 28.5Z"
+            fill="#3B2506"
+          />
+          {/* Small Inner Star */}
+          <polygon
+            points="50,36.2 52.2,41.8 58.2,42 53.5,45.6 55.1,51.4 50,48 44.9,51.4 46.5,45.6 41.8,42 47.8,41.8"
+            fill="#FACC15"
+          />
+        </g>
+      )}
+
+      {key === 'platinum' && (
+        <g>
+          <path
+            d="M38 35H62L71 45.5L50 70.5L29 45.5L38 35Z"
+            fill="#0F172A"
+          />
+          {/* Crisp Facet Lines */}
+          <path
+            d="M29.8 45.5H70.2M38.2 35.4L43 45.5L50 69.5M61.8 35.4L57 45.5L50 69.5M43 45.5L50 35.5L57 45.5"
+            stroke="#CBD5E1"
+            strokeOpacity="0.65"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
     </svg>
   );
 }
 
-export function LoyaltyLandingSection({ onStartEarning, isAuthenticated }) {
-  const steps = [
-    {
-      num: '01',
-      icon: ShoppingBag,
-      title: 'Order Wholesale Eggs',
-      desc: 'Place daily or weekly wholesale orders from our Matale, Wilgamuwa farm (50+ eggs).',
-    },
-    {
-      num: '02',
-      icon: Egg,
-      title: 'Earn 100 + 1 Free Egg Bag Credits & Tier Points',
-      desc: 'Every 100 delivered eggs credits 1 free egg into My Egg Bag with automatic carry-over.',
-    },
-    {
-      num: '03',
-      icon: Gift,
-      title: 'Unlock VIP Badges & Free Egg Claims',
-      desc: 'Level up from Bronze to Platinum and claim free eggs directly in your shop portal.',
-    },
-  ];
+export function LoyaltyGuideContent({ compact = false }) {
+  return (
+    <div className="space-y-6">
+      <div className={`grid ${compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'} gap-4`}>
+        {LOYALTY_TIERS.map((tier) => (
+          <div
+            key={tier.key}
+            className="rounded-2xl bg-[#0B132B] border border-slate-700/70 hover:border-slate-500/80 p-5 flex flex-col items-center text-center shadow-lg transition"
+          >
+            <div className="mb-3.5">
+              <LoyaltyBadgeSvg tier={tier.key} size={76} />
+            </div>
+            <h3
+              className="text-xl font-extrabold tracking-tight"
+              style={{ color: tier.color }}
+            >
+              {tier.name}
+            </h3>
+            <div className="text-xs font-semibold text-slate-300 mt-0.5">{tier.subtitle}</div>
+            <div className="mt-3 pt-3 border-t border-slate-700/60 w-full text-xs text-slate-300 leading-relaxed">
+              {tier.requirementText}
+            </div>
+          </div>
+        ))}
+      </div>
 
+      {/* EGG BAG QUICK EXAMPLE Callout Box */}
+      <div className="rounded-2xl bg-[#131E3A] border border-[#D4AF37]/60 p-5 flex items-start gap-4 shadow-lg">
+        <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#FACC15] shrink-0">
+          <Lightbulb className="w-5 h-5" />
+        </div>
+        <div>
+          <div className="text-xs font-extrabold uppercase tracking-widest text-[#FACC15]">
+            EGG BAG QUICK EXAMPLE
+          </div>
+          <p className="text-sm text-slate-200 mt-1 leading-relaxed">
+            &ldquo;Buy 60 eggs today (carry-over = 60) + 40 eggs next week = 100 eggs &rarr; 1 Free
+            Egg is automatically added to your Egg Bag!&rdquo;
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function LoyaltyLandingSection({ onCreateAccount, isAuthenticated }) {
   return (
     <section
       id="loyalty"
-      className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-gradient-to-b from-[#0B3D2E]/30 via-[#0B132B]/70 to-transparent"
+      className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-gradient-to-b from-[#0B132B] via-[#0B1B3D]/55 to-transparent"
     >
-      <div className="max-w-7xl mx-auto space-y-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E5B842]">
-              <Sparkles className="w-3.5 h-3.5" />
-              Customer Loyalty Program
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              VIP Customer Loyalty &amp; Egg Bag Rewards
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
-              Every delivered egg builds your lifetime shop tier and unlocks automated{' '}
-              <strong className="text-emerald-300">100 + 1 Free</strong> Egg Bag rewards—synced
-              live across the web portal and Customer Android App.
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#FACC15]">
+            <Sparkles className="w-3.5 h-3.5" />
+            Customer Rewards
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            Loyalty &amp; Badge Guide
+          </h2>
+          <p className="text-sm sm:text-base text-slate-300 mt-2">
+            Points, Lifetime Tiers &amp; 1-per-100 Egg Bag
+          </p>
+        </div>
+
+        <LoyaltyGuideContent />
+
+        <div className="text-center pt-2">
           <button
             type="button"
-            onClick={onStartEarning}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E5B842] text-[#071229] font-extrabold px-6 py-3.5 text-sm shadow-xl hover:brightness-105 transition self-start"
+            onClick={onCreateAccount}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E5B842] text-[#071229] font-extrabold px-7 py-3.5 text-sm shadow-xl hover:brightness-105 transition"
           >
-            <Award className="w-4 h-4" />
-            {isAuthenticated ? 'View My Rewards Portal' : 'Start Earning Rewards'}
+            {isAuthenticated ? 'Open My Customer Portal' : 'Create Free Customer Account'}
             <ArrowRight className="w-4 h-4" />
           </button>
-        </div>
-
-        {/* 3-Step Visual Explainer Strip */}
-        <div className="grid md:grid-cols-3 gap-4">
-          {steps.map((step) => (
-            <div
-              key={step.num}
-              className="rounded-2xl bg-[#0B132B]/90 border border-emerald-500/25 p-5 flex items-start gap-4"
-            >
-              <div className="w-11 h-11 rounded-xl bg-[#0B3D2E] border border-[#D4AF37]/40 flex items-center justify-center text-[#E5B842] shrink-0">
-                <step.icon className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
-                  Step {step.num}
-                </div>
-                <h3 className="text-sm font-bold text-white mt-0.5">{step.title}</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* 4-Card VIP Badge Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {LOYALTY_BADGE_TIERS.map((tier) => (
-            <div
-              key={tier.key}
-              className={`relative overflow-hidden rounded-2xl bg-[#0B132B]/95 border p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 shadow-xl ${tier.cardBorder}`}
-            >
-              <div
-                className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-b pointer-events-none ${tier.glowClass}`}
-              />
-              <div className="relative">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <LoyaltyBadgeSvg tier={tier.key} size={68} />
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold border text-right ${tier.pillClass}`}
-                  >
-                    {tier.rangeLabel}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-extrabold text-white">{tier.title}</h3>
-
-                <ul className="mt-4 space-y-2.5">
-                  {tier.perks.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2 text-xs text-slate-300">
-                      <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: tier.accentColor }}
-                      />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={onStartEarning}
-                className="relative mt-6 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/5 hover:bg-[#D4AF37] hover:text-[#071229] border border-white/15 hover:border-[#D4AF37] text-xs font-bold text-white py-2.5 transition"
-              >
-                Start Earning Rewards
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -519,55 +256,65 @@ export function CustomerLoyaltyBanner({
   eggBagBalance = 0,
   carryOver = 0,
   totalClaimed = 0,
+  onOpenGuide,
 }) {
-  const { currentTier, nextTier, eggsRemaining, progressPercent } = getCustomerLoyaltyStatus(
+  const { currentTier, nextTier, eggsRemaining, progressPercent, isStarter } = getLoyaltyProgress(
     lifetimeEggs,
     tierOverride
   );
 
   return (
-    <div
-      className={`relative overflow-hidden gold-card rounded-3xl p-6 sm:p-7 border ${currentTier.cardBorder}`}
-    >
-      <div
-        className={`absolute inset-0 bg-gradient-to-r pointer-events-none ${currentTier.glowClass}`}
-      />
-      <div className="relative grid lg:grid-cols-12 gap-6 items-center">
-        {/* Badge Emblem & Tier Summary */}
+    <div className="rounded-2xl bg-[#0B132B] border border-slate-700/70 p-6 shadow-xl">
+      <div className="grid lg:grid-cols-12 gap-6 items-center">
+        {/* Active Octagonal Badge & Tier */}
         <div className="lg:col-span-5 flex items-center gap-4">
-          <div className="shrink-0 p-2 rounded-2xl bg-[#071229]/80 border border-white/10 shadow-lg">
-            <LoyaltyBadgeSvg tier={currentTier.key} size={84} />
+          <div className="shrink-0 p-2 rounded-2xl bg-[#131E3A] border border-slate-700/70">
+            <LoyaltyBadgeSvg tier={currentTier.key} size={82} />
           </div>
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-              <Sparkles className="w-3.5 h-3.5" />
-              Current VIP Tier
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Active Loyalty Badge
             </div>
-            <h2 className="text-2xl font-extrabold text-white mt-0.5">{currentTier.title}</h2>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${currentTier.pillClass}`}
+            <div className="flex flex-wrap items-baseline gap-2 mt-0.5">
+              <h2
+                className="text-2xl font-extrabold tracking-tight"
+                style={{ color: currentTier.color }}
               >
-                {currentTier.rangeLabel}
-              </span>
-              <span className="text-xs text-slate-300 tabular-nums">
-                {formatInt(lifetimeEggs)} lifetime eggs
+                {currentTier.name}
+              </h2>
+              <span className="text-xs font-semibold text-slate-300">
+                &bull; {currentTier.subtitle}
               </span>
             </div>
+            <div className="text-xs text-slate-400 mt-1 tabular-nums">
+              {isStarter
+                ? '0 Lifetime Eggs • Starts on 1st completed order'
+                : `${formatInt(lifetimeEggs)} Lifetime Eggs Delivered`}
+            </div>
+            {onOpenGuide && (
+              <button
+                type="button"
+                onClick={onOpenGuide}
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#131E3A] hover:bg-slate-800 border border-slate-600/70 px-3 py-1.5 text-xs font-semibold text-[#E5B842] transition"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Loyalty &amp; Badge Guide
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Next Tier Progress Bar */}
+        {/* Lifetime Progress Bar to Next Tier */}
         <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-slate-300">
-              {nextTier ? `Next Upgrade: ${nextTier.title}` : 'Top Tier Achieved'}
+              {nextTier ? `Next Tier: ${nextTier.name} (${nextTier.subtitle})` : 'Maximum Tier Unlocked'}
             </span>
-            <span className="font-bold text-[#E5B842] tabular-nums">{progressPercent}%</span>
+            <span className="font-bold text-[#FACC15] tabular-nums">{progressPercent}%</span>
           </div>
-          <div className="h-3 rounded-full bg-[#071229] border border-white/10 overflow-hidden">
+          <div className="h-3 rounded-full bg-[#131E3A] border border-slate-700/70 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#198754] via-[#D4AF37] to-[#E5B842] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#198754] via-[#D4AF37] to-[#FACC15] transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -575,28 +322,33 @@ export function CustomerLoyaltyBanner({
             {nextTier ? (
               <>
                 <strong className="text-white tabular-nums">{formatInt(eggsRemaining)}</strong>{' '}
-                more delivered eggs to unlock{' '}
-                <span className="text-[#E5B842] font-semibold">{nextTier.title}</span> (
-                {formatInt(nextTier.minEggs)} eggs)
+                lifetime eggs remaining to reach{' '}
+                <span className="font-semibold" style={{ color: nextTier.color }}>
+                  {nextTier.name}
+                </span>{' '}
+                ({formatInt(nextTier.minEggs)} eggs)
               </>
             ) : (
-              'Maximum VIP tier unlocked — guaranteed daily stock & priority dispatch active.'
+              'You have reached Platinum (Elite Farm VIP) with 15,000+ lifetime eggs.'
             )}
           </p>
         </div>
 
-        {/* Claimable My Egg Bag Summary */}
-        <div className="lg:col-span-3 rounded-2xl bg-[#071229]/85 border border-emerald-500/30 p-4 flex items-center justify-between gap-3">
+        {/* Claimable My Egg Bag & Carry-over Progress */}
+        <div className="lg:col-span-3 rounded-2xl bg-[#131E3A] border border-emerald-500/35 p-4 flex items-center justify-between gap-3">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-              My Egg Bag Rewards
+              My Egg Bag Balance
             </div>
             <div className="text-2xl font-extrabold text-white mt-0.5 tabular-nums">
               {formatInt(eggBagBalance)}{' '}
               <span className="text-sm font-semibold text-emerald-300">Free Eggs</span>
             </div>
-            <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
-              Next egg: {carryOver}/100 &bull; {formatInt(totalClaimed)} claimed
+            <div className="text-[11px] text-slate-300 mt-1 tabular-nums">
+              Carry-over: <strong>{carryOver} / 100</strong> toward next free egg
+            </div>
+            <div className="text-[10px] text-slate-400 tabular-nums">
+              {formatInt(totalClaimed)} free eggs claimed
             </div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
