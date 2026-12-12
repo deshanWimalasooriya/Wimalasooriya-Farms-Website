@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wimalasooriya-farms.web.app/sitemap.xml
