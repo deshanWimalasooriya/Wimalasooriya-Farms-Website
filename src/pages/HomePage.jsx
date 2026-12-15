@@ -20,11 +20,14 @@ import { LoyaltyBadgeSvg } from '../components/LoyaltyBadges';
 import ShopMap from '../components/ShopMap';
 
 export default function HomePage() {
-  const { firebaseUser, userProfile } = useAuth();
+  const { firebaseUser, userProfile, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
 
   const [farmSettings, setFarmSettings] = useState(null);
   const [metrics, setMetrics] = useState(null);
+  const [coverSrc, setCoverSrc] = useState('/hero-cover.jpg');
+
+  const showAdminApps = !loading && Boolean(firebaseUser) && isAdmin === true;
 
   useEffect(() => {
     const unsubs = [
@@ -104,22 +107,33 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#F3F4F2] dark:bg-[#161B19] dark:hover:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-[#F3F4F6] font-semibold px-5 py-3 text-sm transition"
               >
                 <Smartphone className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
-                Download Android Apps
+                {showAdminApps ? 'Download Android Apps' : 'Download Android App'}
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Farm Showcase Image + Floating Live Benchmark Card */}
+          {/* Right Column: Egg Farming Cover Photo + Floating Live Benchmark Card */}
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden border border-[#E5E7E2] dark:border-[#262E2B] bg-[#E7EFE9] dark:bg-[#161B19]">
               <img
-                src="/farm-hero.svg"
-                alt="Wimalasooriya Farms Matale & Wilgamuwa Layer Complex"
-                className="w-full h-[320px] sm:h-[380px] object-cover block"
+                src={coverSrc}
+                onError={() => {
+                  if (coverSrc !== '/farm-hero.svg') {
+                    setCoverSrc('/farm-hero.svg');
+                  }
+                }}
+                loading="eager"
+                fetchPriority="high"
+                alt="Wimalasooriya Farms modern poultry and fresh egg farming operations in Sri Lanka"
+                className="w-full h-[300px] sm:h-[380px] lg:h-[410px] object-cover object-center block"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-0 bg-gradient-to-tr from-[#12231B]/45 via-transparent to-transparent pointer-events-none"
               />
 
-              {/* Floating White Live Wholesale Benchmark Card */}
-              <div className="sm:absolute sm:bottom-4 sm:left-4 m-3 sm:m-0 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-4 sm:p-5 shadow-sm sm:w-[330px]">
+              {/* Floating Live Wholesale Benchmark Card */}
+              <div className="relative z-10 sm:absolute sm:bottom-4 sm:left-4 m-3 sm:m-0 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-4 sm:p-5 shadow-md sm:w-[330px]">
                 <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
                   <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
                   LIVE WHOLESALE BENCHMARK

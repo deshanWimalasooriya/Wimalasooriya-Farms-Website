@@ -24,8 +24,13 @@ const NAV_LINKS = [
 ];
 
 export default function PublicLayout({ children }) {
-  const { firebaseUser, userProfile, roleType, logout } = useAuth();
+  const { firebaseUser, userProfile, roleType, isAdmin, loading, logout } = useAuth();
   const navigate = useNavigate();
+
+  const showAdminApps = !loading && Boolean(firebaseUser) && isAdmin === true;
+  const navLinks = NAV_LINKS.map((item) =>
+    item.to === '/apps' ? { ...item, label: showAdminApps ? 'Mobile Apps' : 'Mobile App' } : item
+  );
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -91,7 +96,7 @@ export default function PublicLayout({ children }) {
 
           {/* Center: Single-Line Navigation */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -264,7 +269,7 @@ export default function PublicLayout({ children }) {
                 >
                   Home
                 </NavLink>
-                {NAV_LINKS.map((item) => (
+                {navLinks.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
@@ -371,7 +376,7 @@ export default function PublicLayout({ children }) {
               Platform
             </h4>
             <ul className="space-y-2 text-xs text-[#525856] dark:text-[#9CA3AF]">
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
