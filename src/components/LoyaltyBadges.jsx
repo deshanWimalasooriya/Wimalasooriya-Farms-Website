@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ArrowRight, BookOpen, Gift, Lightbulb, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Gift, Lightbulb } from 'lucide-react';
 import {
   LOYALTY_TIERS,
   formatInt,
@@ -21,15 +21,19 @@ const MEDAL_PALETTES = {
     faceStart: '#D88D54',
     faceEnd: '#B86A34',
     rimStroke: '#F5C99F',
+    lightTitleColor: '#9A4D18',
+    darkTitleColor: '#E29B63',
   },
   silver: {
     label: 'Silver Octagonal Badge',
     bevelStart: '#FFFFFF',
-    bevelMid: '#F1F5F9',
+    bevelMid: '#E2E8F0',
     bevelEnd: '#94A3B8',
     faceStart: '#E2E8F0',
     faceEnd: '#CBD5E1',
     rimStroke: '#F8FAFC',
+    lightTitleColor: '#334155',
+    darkTitleColor: '#E2E8F0',
   },
   gold: {
     label: 'Gold Octagonal Badge',
@@ -39,6 +43,8 @@ const MEDAL_PALETTES = {
     faceStart: '#FACC15',
     faceEnd: '#EAB308',
     rimStroke: '#FEF9C3',
+    lightTitleColor: '#A16207',
+    darkTitleColor: '#FACC15',
   },
   platinum: {
     label: 'Platinum Octagonal Badge',
@@ -48,6 +54,8 @@ const MEDAL_PALETTES = {
     faceStart: '#CBD5E1',
     faceEnd: '#94A3B8',
     rimStroke: '#E0F2FE',
+    lightTitleColor: '#1E3A5F',
+    darkTitleColor: '#93C5FD',
   },
 };
 
@@ -85,7 +93,7 @@ export function LoyaltyBadgeSvg({ tier = 'bronze', size = 72, className = '' }) 
         points={OUTER_OCTAGON_POINTS}
         fill={`url(#${rawId}-bevel)`}
         stroke={palette.rimStroke}
-        strokeOpacity="0.65"
+        strokeOpacity="0.7"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -126,21 +134,12 @@ export function LoyaltyBadgeSvg({ tier = 'bronze', size = 72, className = '' }) 
 
       {key === 'gold' && (
         <g>
-          {/* Award Rosette Ribbon Tails */}
-          <path
-            d="M42.5 53L38.5 72.5L45.5 67.5L50 73.5V55H42.5Z"
-            fill="#3B2506"
-          />
-          <path
-            d="M57.5 53L61.5 72.5L54.5 67.5L50 73.5V55H57.5Z"
-            fill="#3B2506"
-          />
-          {/* Scalloped Rosette Seal */}
+          <path d="M42.5 53L38.5 72.5L45.5 67.5L50 73.5V55H42.5Z" fill="#3B2506" />
+          <path d="M57.5 53L61.5 72.5L54.5 67.5L50 73.5V55H57.5Z" fill="#3B2506" />
           <path
             d="M50 28.5L53.6 31.2L58 30.6L59.7 34.7L63.8 36.4L63.2 40.8L65.9 44.4L63.2 48L63.8 52.4L59.7 54.1L58 58.2L53.6 57.6L50 60.3L46.4 57.6L42 58.2L40.3 54.1L36.2 52.4L36.8 48L34.1 44.4L36.8 40.8L36.2 36.4L40.3 34.7L42 30.6L46.4 31.2L50 28.5Z"
             fill="#3B2506"
           />
-          {/* Small Inner Star */}
           <polygon
             points="50,36.2 52.2,41.8 58.2,42 53.5,45.6 55.1,51.4 50,48 44.9,51.4 46.5,45.6 41.8,42 47.8,41.8"
             fill="#FACC15"
@@ -150,11 +149,7 @@ export function LoyaltyBadgeSvg({ tier = 'bronze', size = 72, className = '' }) 
 
       {key === 'platinum' && (
         <g>
-          <path
-            d="M38 35H62L71 45.5L50 70.5L29 45.5L38 35Z"
-            fill="#0F172A"
-          />
-          {/* Crisp Facet Lines */}
+          <path d="M38 35H62L71 45.5L50 70.5L29 45.5L38 35Z" fill="#0F172A" />
           <path
             d="M29.8 45.5H70.2M38.2 35.4L43 45.5L50 69.5M61.8 35.4L57 45.5L50 69.5M43 45.5L50 35.5L57 45.5"
             stroke="#CBD5E1"
@@ -168,6 +163,13 @@ export function LoyaltyBadgeSvg({ tier = 'bronze', size = 72, className = '' }) 
   );
 }
 
+const TIER_TEXT_CLASSES = {
+  bronze: 'text-[#9A4D18] dark:text-[#E29B63]',
+  silver: 'text-[#334155] dark:text-[#E2E8F0]',
+  gold: 'text-[#A16207] dark:text-[#FACC15]',
+  platinum: 'text-[#1E3A5F] dark:text-[#93C5FD]',
+};
+
 export function LoyaltyGuideContent({ compact = false }) {
   return (
     <div className="space-y-6">
@@ -175,19 +177,22 @@ export function LoyaltyGuideContent({ compact = false }) {
         {LOYALTY_TIERS.map((tier) => (
           <div
             key={tier.key}
-            className="rounded-2xl bg-[#0B132B] border border-slate-700/70 hover:border-slate-500/80 p-5 flex flex-col items-center text-center shadow-lg transition"
+            className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 flex flex-col items-center text-center wf-card-hover"
           >
             <div className="mb-3.5">
               <LoyaltyBadgeSvg tier={tier.key} size={76} />
             </div>
             <h3
-              className="text-xl font-extrabold tracking-tight"
-              style={{ color: tier.color }}
+              className={`font-heading text-xl font-extrabold tracking-tight ${
+                TIER_TEXT_CLASSES[tier.key] || 'text-[#111827] dark:text-white'
+              }`}
             >
               {tier.name}
             </h3>
-            <div className="text-xs font-semibold text-slate-300 mt-0.5">{tier.subtitle}</div>
-            <div className="mt-3 pt-3 border-t border-slate-700/60 w-full text-xs text-slate-300 leading-relaxed">
+            <div className="text-xs font-semibold text-[#525856] dark:text-[#9CA3AF] mt-0.5">
+              {tier.subtitle}
+            </div>
+            <div className="mt-3.5 pt-3.5 border-t border-[#E5E7E2] dark:border-[#262E2B] w-full text-xs text-[#525856] dark:text-[#9CA3AF] leading-relaxed tabular-nums">
               {tier.requirementText}
             </div>
           </div>
@@ -195,15 +200,15 @@ export function LoyaltyGuideContent({ compact = false }) {
       </div>
 
       {/* EGG BAG QUICK EXAMPLE Callout Box */}
-      <div className="rounded-2xl bg-[#131E3A] border border-[#D4AF37]/60 p-5 flex items-start gap-4 shadow-lg">
-        <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#FACC15] shrink-0">
-          <Lightbulb className="w-5 h-5" />
+      <div className="rounded-2xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-amber-300/80 dark:border-amber-600/40 p-5 flex items-start gap-4">
+        <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/50 flex items-center justify-center text-amber-700 dark:text-amber-400 shrink-0">
+          <Lightbulb className="w-5 h-5" strokeWidth={1.75} />
         </div>
         <div>
-          <div className="text-xs font-extrabold uppercase tracking-widest text-[#FACC15]">
+          <div className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
             EGG BAG QUICK EXAMPLE
           </div>
-          <p className="text-sm text-slate-200 mt-1 leading-relaxed">
+          <p className="text-sm text-[#111827] dark:text-[#F3F4F6] mt-1 leading-relaxed">
             &ldquo;Buy 60 eggs today (carry-over = 60) + 40 eggs next week = 100 eggs &rarr; 1 Free
             Egg is automatically added to your Egg Bag!&rdquo;
           </p>
@@ -215,38 +220,32 @@ export function LoyaltyGuideContent({ compact = false }) {
 
 export function LoyaltyLandingSection({ onCreateAccount, isAuthenticated }) {
   return (
-    <section
-      id="loyalty"
-      className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-gradient-to-b from-[#0B132B] via-[#0B1B3D]/55 to-transparent"
-    >
-      <div className="max-w-7xl mx-auto space-y-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#FACC15]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Customer Rewards
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-            Loyalty &amp; Badge Guide
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 mt-2">
-            Points, Lifetime Tiers &amp; 1-per-100 Egg Bag
-          </p>
-        </div>
-
-        <LoyaltyGuideContent />
-
-        <div className="text-center pt-2">
-          <button
-            type="button"
-            onClick={onCreateAccount}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E5B842] text-[#071229] font-extrabold px-7 py-3.5 text-sm shadow-xl hover:brightness-105 transition"
-          >
-            {isAuthenticated ? 'Open My Customer Portal' : 'Create Free Customer Account'}
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
+    <div className="space-y-8">
+      <div className="text-center max-w-2xl mx-auto">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#1B3B2B] dark:text-[#86EFAC]">
+          Customer Rewards
+        </p>
+        <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#12231B] dark:text-[#F9FAFB] mt-2">
+          Loyalty &amp; Badge Guide
+        </h2>
+        <p className="text-sm sm:text-base text-[#525856] dark:text-[#9CA3AF] mt-2">
+          Points, Lifetime Tiers &amp; 1-per-100 Egg Bag
+        </p>
       </div>
-    </section>
+
+      <LoyaltyGuideContent />
+
+      <div className="text-center pt-2">
+        <button
+          type="button"
+          onClick={onCreateAccount}
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-6 py-3 text-sm transition cursor-pointer"
+        >
+          {isAuthenticated ? 'Open My Customer Portal' : 'Create Free Customer Account'}
+          <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -264,29 +263,30 @@ export function CustomerLoyaltyBanner({
   );
 
   return (
-    <div className="rounded-2xl bg-[#0B132B] border border-slate-700/70 p-6 shadow-xl">
+    <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6">
       <div className="grid lg:grid-cols-12 gap-6 items-center">
         {/* Active Octagonal Badge & Tier */}
         <div className="lg:col-span-5 flex items-center gap-4">
-          <div className="shrink-0 p-2 rounded-2xl bg-[#131E3A] border border-slate-700/70">
-            <LoyaltyBadgeSvg tier={currentTier.key} size={82} />
+          <div className="shrink-0 p-2 rounded-2xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B]">
+            <LoyaltyBadgeSvg tier={currentTier.key} size={78} />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
               Active Loyalty Badge
             </div>
             <div className="flex flex-wrap items-baseline gap-2 mt-0.5">
               <h2
-                className="text-2xl font-extrabold tracking-tight"
-                style={{ color: currentTier.color }}
+                className={`font-heading text-2xl font-extrabold tracking-tight ${
+                  TIER_TEXT_CLASSES[currentTier.key] || 'text-[#111827] dark:text-white'
+                }`}
               >
                 {currentTier.name}
               </h2>
-              <span className="text-xs font-semibold text-slate-300">
+              <span className="text-xs font-semibold text-[#525856] dark:text-[#9CA3AF]">
                 &bull; {currentTier.subtitle}
               </span>
             </div>
-            <div className="text-xs text-slate-400 mt-1 tabular-nums">
+            <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1 tabular-nums">
               {isStarter
                 ? '0 Lifetime Eggs • Starts on 1st completed order'
                 : `${formatInt(lifetimeEggs)} Lifetime Eggs Delivered`}
@@ -295,9 +295,9 @@ export function CustomerLoyaltyBanner({
               <button
                 type="button"
                 onClick={onOpenGuide}
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#131E3A] hover:bg-slate-800 border border-slate-600/70 px-3 py-1.5 text-xs font-semibold text-[#E5B842] transition"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#F3F4F2] hover:bg-[#E5E7E2] dark:bg-[#1D2421] dark:hover:bg-[#262E2B] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] dark:text-[#86EFAC] transition cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5" />
+                <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
                 Loyalty &amp; Badge Guide
               </button>
             )}
@@ -307,23 +307,29 @@ export function CustomerLoyaltyBanner({
         {/* Lifetime Progress Bar to Next Tier */}
         <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-300">
-              {nextTier ? `Next Tier: ${nextTier.name} (${nextTier.subtitle})` : 'Maximum Tier Unlocked'}
+            <span className="font-semibold text-[#111827] dark:text-[#E5E7EB]">
+              {nextTier
+                ? `Next Tier: ${nextTier.name} (${nextTier.subtitle})`
+                : 'Maximum Tier Unlocked'}
             </span>
-            <span className="font-bold text-[#FACC15] tabular-nums">{progressPercent}%</span>
+            <span className="font-bold text-[#1B3B2B] dark:text-[#86EFAC] tabular-nums">
+              {progressPercent}%
+            </span>
           </div>
-          <div className="h-3 rounded-full bg-[#131E3A] border border-slate-700/70 overflow-hidden">
+          <div className="h-2.5 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#198754] via-[#D4AF37] to-[#FACC15] transition-all duration-500"
+              className="h-full rounded-full bg-[#1B3B2B] dark:bg-[#2E6F40] transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
             {nextTier ? (
               <>
-                <strong className="text-white tabular-nums">{formatInt(eggsRemaining)}</strong>{' '}
+                <strong className="text-[#111827] dark:text-white tabular-nums">
+                  {formatInt(eggsRemaining)}
+                </strong>{' '}
                 lifetime eggs remaining to reach{' '}
-                <span className="font-semibold" style={{ color: nextTier.color }}>
+                <span className={`font-semibold ${TIER_TEXT_CLASSES[nextTier.key] || ''}`}>
                   {nextTier.name}
                 </span>{' '}
                 ({formatInt(nextTier.minEggs)} eggs)
@@ -335,24 +341,26 @@ export function CustomerLoyaltyBanner({
         </div>
 
         {/* Claimable My Egg Bag & Carry-over Progress */}
-        <div className="lg:col-span-3 rounded-2xl bg-[#131E3A] border border-emerald-500/35 p-4 flex items-center justify-between gap-3">
+        <div className="lg:col-span-3 rounded-2xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex items-center justify-between gap-3">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">
               My Egg Bag Balance
             </div>
-            <div className="text-2xl font-extrabold text-white mt-0.5 tabular-nums">
+            <div className="font-heading text-2xl font-extrabold text-[#111827] dark:text-white mt-0.5 tabular-nums">
               {formatInt(eggBagBalance)}{' '}
-              <span className="text-sm font-semibold text-emerald-300">Free Eggs</span>
+              <span className="text-sm font-semibold text-[#16A34A] dark:text-[#4ADE80]">
+                Free Eggs
+              </span>
             </div>
-            <div className="text-[11px] text-slate-300 mt-1 tabular-nums">
-              Carry-over: <strong>{carryOver} / 100</strong> toward next free egg
+            <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF] mt-1 tabular-nums">
+              Carry-over: <strong className="text-[#111827] dark:text-white">{carryOver} / 100</strong>
             </div>
-            <div className="text-[10px] text-slate-400 tabular-nums">
+            <div className="text-[10px] text-[#525856] dark:text-[#9CA3AF] tabular-nums">
               {formatInt(totalClaimed)} free eggs claimed
             </div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-            <Gift className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-center text-[#16A34A] dark:text-[#4ADE80] shrink-0">
+            <Gift className="w-5 h-5" strokeWidth={1.75} />
           </div>
         </div>
       </div>

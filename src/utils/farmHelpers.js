@@ -80,7 +80,7 @@ export const LOYALTY_TIERS = [
     bevelColor: '#E29B63',
     faceColor: '#C67D46',
     emblemColor: '#3B1F0E',
-    badgeBg: 'bg-amber-950/40 text-[#E29B63] border-[#E29B63]/40',
+    badgeBg: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-[#E29B63] dark:border-[#E29B63]/40',
   },
   {
     name: 'Silver',
@@ -93,7 +93,7 @@ export const LOYALTY_TIERS = [
     bevelColor: '#F1F5F9',
     faceColor: '#CBD5E1',
     emblemColor: '#1E293B',
-    badgeBg: 'bg-slate-800/60 text-[#E2E8F0] border-[#F1F5F9]/35',
+    badgeBg: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/60 dark:text-[#E2E8F0] dark:border-[#F1F5F9]/35',
   },
   {
     name: 'Gold',
@@ -106,7 +106,7 @@ export const LOYALTY_TIERS = [
     bevelColor: '#FDE047',
     faceColor: '#EAB308',
     emblemColor: '#3B2506',
-    badgeBg: 'bg-yellow-950/40 text-[#FACC15] border-[#FDE047]/40',
+    badgeBg: 'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-[#FACC15] dark:border-[#FDE047]/40',
   },
   {
     name: 'Platinum',
@@ -119,7 +119,7 @@ export const LOYALTY_TIERS = [
     bevelColor: '#E0F2FE',
     faceColor: '#94A3B8',
     emblemColor: '#0F172A',
-    badgeBg: 'bg-sky-950/40 text-[#93C5FD] border-[#E0F2FE]/40',
+    badgeBg: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/40 dark:text-[#93C5FD] dark:border-[#E0F2FE]/40',
   },
 ];
 
@@ -171,6 +171,9 @@ export function detectRoleType(roleStr) {
   if (r.includes('admin') || r.includes('manager') || r.includes('owner')) {
     return 'admin';
   }
+  if (r.includes('shareholder') || r.includes('investor')) {
+    return 'shareholder';
+  }
   if (r.includes('customer')) {
     return 'customer';
   }
@@ -180,6 +183,7 @@ export function detectRoleType(roleStr) {
 export function dashboardPathForRole(roleStr) {
   const t = detectRoleType(roleStr);
   if (t === 'admin') return '/admin';
+  if (t === 'shareholder') return '/shareholder';
   if (t === 'customer') return '/customer';
   return '/';
 }

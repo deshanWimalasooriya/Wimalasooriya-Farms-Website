@@ -116,11 +116,12 @@ export default function AdminShareholdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-white">
+        <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
           Shareholder Management &amp; Approvals
-        </h1>
-        <p className="text-sm text-slate-400">
-          Review self-registered investors, assign initial equity, manage cap table, and resolve share requests.
+        </h2>
+        <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+          Review self-registered investors, assign initial equity, manage cap table, and resolve
+          share requests.
         </p>
       </div>
 
@@ -130,7 +131,7 @@ export default function AdminShareholdersPage() {
           label="Investor Pool Allocated"
           value={`${formatInt(allocated)} / ${formatInt(poolLimit)}`}
           sub={`${formatInt(available)} shares left in pool`}
-          accent="gold"
+          accent="forest"
         />
         <StatCard
           icon={TrendingUp}
@@ -144,41 +145,45 @@ export default function AdminShareholdersPage() {
           label="Pending Sign-Ups"
           value={pendingSignups.length}
           sub={`${shareRequests.filter((r) => r.status === 'pending').length} pending share requests`}
-          accent={pendingSignups.length > 0 ? 'gold' : 'sky'}
+          accent={pendingSignups.length > 0 ? 'amber' : 'forest'}
         />
       </div>
 
       {/* Pending Shareholder Approvals */}
-      <div className="gold-card rounded-2xl p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-[#E5B842]" />
+          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
             Pending Shareholder Sign-Ups
-          </h2>
+          </h3>
           {pendingSignups.length > 0 && (
-            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 tabular-nums">
               {pendingSignups.length} Waiting
             </span>
           )}
         </div>
 
         {pendingSignups.length === 0 ? (
-          <p className="text-xs text-slate-400">No pending shareholder sign-up approvals.</p>
+          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+            No pending shareholder sign-up approvals.
+          </p>
         ) : (
           <div className="grid md:grid-cols-2 gap-4">
             {pendingSignups.map((u) => (
               <div
                 key={u.id}
-                className="rounded-2xl bg-[#071229]/85 border border-[#D4AF37]/40 p-4 space-y-3"
+                className="rounded-2xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-bold text-white">{u.name}</div>
-                    <div className="text-xs text-slate-400">{u.email}</div>
+                    <div className="text-sm font-bold text-[#111827] dark:text-white">
+                      {u.name}
+                    </div>
+                    <div className="text-xs text-[#525856] dark:text-[#9CA3AF]">{u.email}</div>
                   </div>
                   <StatusBadge status="pending" />
                 </div>
-                <div className="text-xs text-slate-300 space-y-0.5">
+                <div className="text-xs text-[#525856] dark:text-[#9CA3AF] space-y-0.5">
                   <div>Phone: {u.phone || 'Not provided'}</div>
                   <div>Registered: {formatDateTime(u.createdAt)}</div>
                 </div>
@@ -186,9 +191,9 @@ export default function AdminShareholdersPage() {
                   <button
                     type="button"
                     onClick={() => handleRejectSignup(u)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border border-red-500/50 text-red-300 py-2 text-xs font-bold"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 py-2 text-xs font-semibold cursor-pointer"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Reject
                   </button>
                   <button
@@ -197,9 +202,9 @@ export default function AdminShareholdersPage() {
                       setInitialShares(0);
                       setApproveModal(u);
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white py-2 text-xs font-bold"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white py-2 text-xs font-semibold cursor-pointer"
                   >
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Approve &amp; Assign Equity
                   </button>
                 </div>
@@ -210,26 +215,32 @@ export default function AdminShareholdersPage() {
       </div>
 
       {/* Share Requests */}
-      <div className="gold-card rounded-2xl p-6 space-y-3">
-        <h2 className="text-base font-bold text-white">Share Buy-More &amp; Exit Requests</h2>
+      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-3">
+        <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+          Share Buy-More &amp; Exit Requests
+        </h3>
         {shareRequests.length === 0 ? (
-          <p className="text-xs text-slate-400">No investor share requests submitted yet.</p>
+          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+            No investor share requests submitted yet.
+          </p>
         ) : (
           <div className="space-y-2.5">
             {shareRequests.map((r) => (
               <div
                 key={r.id}
-                className="rounded-xl bg-[#071229]/80 border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
               >
                 <div>
-                  <div className="font-bold text-white flex items-center gap-2">
+                  <div className="font-bold text-[#111827] dark:text-white flex items-center gap-2">
                     {r.shareholderName}
                     <StatusBadge status={r.status} />
                   </div>
-                  <div className="text-slate-300 mt-0.5">
+                  <div className="text-[#525856] dark:text-[#9CA3AF] mt-0.5 tabular-nums">
                     {r.requestType === 'buy_more' ? 'Buy Additional' : 'Buy-Back / Exit'}:{' '}
-                    <strong>{formatInt(r.requestedShares)} shares</strong> &bull; Est.{' '}
-                    {formatLkr(r.estimatedValueLkr)}
+                    <strong className="text-[#111827] dark:text-white">
+                      {formatInt(r.requestedShares)} shares
+                    </strong>{' '}
+                    &bull; Est. {formatLkr(r.estimatedValueLkr)}
                   </div>
                 </div>
                 {r.status === 'pending' && (
@@ -237,14 +248,14 @@ export default function AdminShareholdersPage() {
                     <button
                       type="button"
                       onClick={() => handleResolveRequest(r, false)}
-                      className="rounded-xl border border-red-500/50 text-red-300 px-3 py-1.5 font-bold"
+                      className="rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       Reject
                     </button>
                     <button
                       type="button"
                       onClick={() => handleResolveRequest(r, true)}
-                      className="rounded-xl bg-[#198754] text-white px-3 py-1.5 font-bold"
+                      className="rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       Approve
                     </button>
@@ -257,40 +268,47 @@ export default function AdminShareholdersPage() {
       </div>
 
       {/* Active Shareholders Cap Table */}
-      <div className="gold-card rounded-2xl p-6 space-y-4">
-        <h2 className="text-base font-bold text-white">Active Shareholders Cap Table</h2>
+      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
+        <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+          Active Shareholders Cap Table
+        </h3>
         {holders.length === 0 ? (
           <EmptyState icon={TrendingUp} title="No Shareholders Active" />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-slate-400 uppercase">
-                  <th className="py-2 pr-4">Investor</th>
-                  <th className="py-2 pr-4">Certificate</th>
-                  <th className="py-2 pr-4 text-right">Shares</th>
-                  <th className="py-2 pr-4 text-right">Ownership</th>
-                  <th className="py-2 pr-4 text-right">Invested</th>
-                  <th className="py-2 text-right">Status</th>
+                <tr className="border-b border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF] uppercase text-[11px]">
+                  <th className="py-2.5 pr-4 font-semibold">Investor</th>
+                  <th className="py-2.5 pr-4 font-semibold">Certificate</th>
+                  <th className="py-2.5 pr-4 text-right font-semibold">Shares</th>
+                  <th className="py-2.5 pr-4 text-right font-semibold">Ownership</th>
+                  <th className="py-2.5 pr-4 text-right font-semibold">Invested</th>
+                  <th className="py-2.5 text-right font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#E5E7E2] dark:divide-[#262E2B]">
                 {holders.map((h) => {
-                  const pct = totalShares > 0 ? (Number(h.sharesOwned || 0) / totalShares) * 100 : 0;
+                  const pct =
+                    totalShares > 0 ? (Number(h.sharesOwned || 0) / totalShares) * 100 : 0;
                   return (
                     <tr key={h.id}>
                       <td className="py-3 pr-4">
-                        <div className="font-bold text-white">{h.name}</div>
-                        <div className="text-[11px] text-slate-400">{h.email}</div>
+                        <div className="font-bold text-[#111827] dark:text-white">{h.name}</div>
+                        <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                          {h.email}
+                        </div>
                       </td>
-                      <td className="py-3 pr-4 text-slate-300">{h.certificateNo || 'Pending'}</td>
-                      <td className="py-3 pr-4 text-right font-bold text-[#E5B842] tabular-nums">
+                      <td className="py-3 pr-4 text-[#525856] dark:text-[#9CA3AF]">
+                        {h.certificateNo || 'Pending'}
+                      </td>
+                      <td className="py-3 pr-4 text-right font-bold text-[#1B3B2B] dark:text-[#86EFAC] tabular-nums">
                         {formatInt(h.sharesOwned)}
                       </td>
-                      <td className="py-3 pr-4 text-right text-slate-200 tabular-nums">
+                      <td className="py-3 pr-4 text-right text-[#111827] dark:text-[#E5E7EB] tabular-nums">
                         {pct.toFixed(2)}%
                       </td>
-                      <td className="py-3 pr-4 text-right text-emerald-400 font-semibold tabular-nums">
+                      <td className="py-3 pr-4 text-right text-[#16A34A] dark:text-[#4ADE80] font-semibold tabular-nums">
                         {formatLkr(h.totalInvestedLkr)}
                       </td>
                       <td className="py-3 text-right">
@@ -313,14 +331,18 @@ export default function AdminShareholdersPage() {
       >
         {approveModal && (
           <form onSubmit={handleConfirmApprove} className="space-y-4">
-            <div className="text-xs text-slate-300 space-y-1 bg-[#071229] p-3.5 rounded-xl border border-white/10">
+            <div className="text-xs text-[#525856] dark:text-[#9CA3AF] space-y-1 bg-[#F8F8F5] dark:bg-[#0E1110] p-3.5 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B]">
               <div>Phone: {approveModal.phone || 'Not provided'}</div>
-              <div className="text-[#E5B842] font-semibold">
-                Available in Pool: {formatInt(available)} shares &bull; {formatLkr(sharePrice)} / share
+              <div className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold tabular-nums">
+                Available in Pool: {formatInt(available)} shares &bull; {formatLkr(sharePrice)} /
+                share
               </div>
             </div>
             <div>
-              <label htmlFor="approve-initial-shares" className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label
+                htmlFor="approve-initial-shares"
+                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+              >
                 Initial Shares to Assign (Default 0)
               </label>
               <input
@@ -331,10 +353,10 @@ export default function AdminShareholdersPage() {
                 max={available}
                 value={initialShares}
                 onChange={(e) => setInitialShares(Number(e.target.value))}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white"
+                className="w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-white tabular-nums"
               />
               {initialShares > 0 && (
-                <p className="text-xs text-emerald-400 font-bold mt-1">
+                <p className="text-xs text-[#16A34A] dark:text-[#4ADE80] font-bold mt-1 tabular-nums">
                   Allocation Value: {formatLkr(initialShares * sharePrice)}
                 </p>
               )}
@@ -342,7 +364,7 @@ export default function AdminShareholdersPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold py-2.5 text-sm"
+              className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-sm cursor-pointer"
             >
               {busy ? 'Creating Shareholder...' : 'Confirm Approval'}
             </button>

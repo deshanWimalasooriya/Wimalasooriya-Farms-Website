@@ -1,18 +1,53 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F8F8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F4F2;
+  --border-subtle: #E5E7E2;
+  --text-primary: #111827;
+  --text-heading: #12231B;
+  --text-secondary: #525856;
+  --brand-primary: #1B3B2B;
+  --brand-hover: #132B1F;
+  --accent-live: #16A34A;
+}
+
+.dark {
+  --bg-canvas: #0E1110;
+  --bg-surface: #161B19;
+  --bg-subtle: #1D2421;
+  --border-subtle: #262E2B;
+  --text-primary: #F3F4F6;
+  --text-heading: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --brand-primary: #2E6F40;
+  --brand-hover: #22543D;
+  --accent-live: #22C55E;
+}
+
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
-    background-color: #071229;
-    color: #ffffff;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
   body {
     margin: 0;
-    background: radial-gradient(circle at 50% -20%, #0f2656 0%, #0b1b3d 48%, #071229 100%);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -20,19 +55,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-.gold-card {
-  background-color: rgba(22, 38, 76, 0.85);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  backdrop-filter: blur(12px);
+.wf-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }
 
-.gold-card-hover {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+.wf-card-hover {
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
-.gold-card-hover:hover {
-  border-color: rgba(229, 184, 66, 0.45);
-  box-shadow: 0 12px 32px -12px rgba(212, 175, 55, 0.2);
+.wf-card-hover:hover {
+  border-color: #C7CDC4;
+}
+
+.dark .wf-card-hover:hover {
+  border-color: #36413D;
 }
 
 @media print {
@@ -41,6 +78,6 @@
   }
   body {
     background: #ffffff !important;
-    color: #0b1b3d !important;
+    color: #111827 !important;
   }
 }

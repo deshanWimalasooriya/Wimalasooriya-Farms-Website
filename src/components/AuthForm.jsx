@@ -1,15 +1,32 @@
 import { useId, useState } from 'react';
-import { Store, Lock, Mail, Phone, MapPin, User, Loader2 } from 'lucide-react';
+import {
+  CreditCard,
+  Loader2,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
+  Store,
+  TrendingUp,
+  User,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { mapAuthError } from '../utils/farmHelpers';
 
-export default function AuthForm({ initialMode = 'signin', onSuccess }) {
+const inputCls =
+  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] pl-10 pr-4 py-2.5 text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#525856]/65 dark:placeholder:text-[#9CA3AF]/65 focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] focus:ring-2 focus:ring-[#1B3B2B]/15 outline-none transition';
+
+const smallInputCls =
+  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 text-xs text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#525856]/65 dark:placeholder:text-[#9CA3AF]/65 focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] outline-none transition';
+
+export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChange }) {
   const { signIn, registerAccount, resetPassword, isFirebaseConfigured } = useAuth();
   const { showSuccess, showError } = useToast();
   const uidPrefix = useId();
 
   const [mode, setMode] = useState(initialMode); // 'signin' | 'signup' | 'reset'
+  const [accountType, setAccountType] = useState('customer'); // 'customer' | 'shareholder'
   const [submitting, setSubmitting] = useState(false);
 
   const [form, setForm] = useState({
@@ -21,14 +38,20 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
     shopAddress: '',
     latitude: '',
     longitude: '',
+    nic: '',
   });
 
   const update = (k, v) => setForm((prev) => ({ ...prev, [k]: v }));
 
+  const switchMode = (next) => {
+    setMode(next);
+    onModeChange?.(next);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFirebaseConfigured) {
-      showError('Firebase Web SDK keys are missing in website/.env.');
+      showError('Firebase Web SDK keys are missing in .env.');
       return;
     }
 
@@ -37,7 +60,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
       if (mode === 'reset') {
         await resetPassword(form.email);
         showSuccess('Password reset email sent. Check your inbox.');
-        setMode('signin');
+        switchMode('signin');
       } else if (mode === 'signin') {
         await signIn(form.email, form.password);
         showSuccess('Signed in successfully!');
@@ -46,8 +69,12 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
         if (form.password.length < 6) {
           throw new Error('Password must be at least 6 characters.');
         }
-        await registerAccount(form);
-        showSuccess('Commercial shop account created! Welcome to Wimalasooriya Farms.');
+        await registerAccount({ accountType, ...form });
+        showSuccess(
+          accountType === 'shareholder'
+            ? 'Shareholder account created! Pending Admin verification.'
+            : 'Commercial shop account created! Welcome to Wimalasooriya Farms.'
+        );
         onSuccess?.();
       }
     } catch (err) {
@@ -60,29 +87,92 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
   return (
     <div className="space-y-5">
       {mode !== 'reset' && (
-        <div className="grid grid-cols-2 rounded-xl bg-[#071229] p-1 border border-white/10">
+        <div className="grid grid-cols-2 rounded-xl bg-[#F3F4F2] dark:bg-[#1D2421] p-1 border border-[#E5E7E2] dark:border-[#262E2B]">
           <button
             type="button"
-            onClick={() => setMode('signin')}
-            className={`py-2 rounded-lg text-sm font-bold transition ${
+            onClick={() => switchMode('signin')}
+            className={`py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
               mode === 'signin'
-                ? 'bg-[#D4AF37] text-[#071229]'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
+                : 'text-[#525856] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
             }`}
           >
             Sign In
           </button>
           <button
             type="button"
-            onClick={() => setMode('signup')}
-            className={`py-2 rounded-lg text-sm font-bold transition ${
+            onClick={() => switchMode('signup')}
+            className={`py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
               mode === 'signup'
-                ? 'bg-[#D4AF37] text-[#071229]'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
+                : 'text-[#525856] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
             }`}
           >
             Create Account
           </button>
+        </div>
+      )}
+
+      {mode === 'signup' && (
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF] mb-2">
+            Account Type
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setAccountType('customer')}
+              className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
+                accountType === 'customer'
+                  ? 'border-[#1B3B2B] bg-[#1B3B2B]/5 dark:border-[#2E6F40] dark:bg-[#2E6F40]/15'
+                  : 'border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#0E1110] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]'
+              }`}
+            >
+              <Store
+                className={`w-5 h-5 shrink-0 ${
+                  accountType === 'customer'
+                    ? 'text-[#1B3B2B] dark:text-[#86EFAC]'
+                    : 'text-[#525856] dark:text-[#9CA3AF]'
+                }`}
+                strokeWidth={1.75}
+              />
+              <div>
+                <div className="text-xs font-bold text-[#111827] dark:text-white">
+                  Commercial Shop
+                </div>
+                <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                  Wholesale &amp; Rewards
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAccountType('shareholder')}
+              className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
+                accountType === 'shareholder'
+                  ? 'border-[#1B3B2B] bg-[#1B3B2B]/5 dark:border-[#2E6F40] dark:bg-[#2E6F40]/15'
+                  : 'border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#0E1110] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]'
+              }`}
+            >
+              <TrendingUp
+                className={`w-5 h-5 shrink-0 ${
+                  accountType === 'shareholder'
+                    ? 'text-[#1B3B2B] dark:text-[#86EFAC]'
+                    : 'text-[#525856] dark:text-[#9CA3AF]'
+                }`}
+                strokeWidth={1.75}
+              />
+              <div>
+                <div className="text-xs font-bold text-[#111827] dark:text-white">
+                  Shareholder
+                </div>
+                <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                  Equity Portal
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
       )}
 
@@ -93,7 +183,10 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
               <label htmlFor={`${uidPrefix}-name`} className="sr-only">
                 Full Name
               </label>
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+              <User
+                className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+                strokeWidth={1.75}
+              />
               <input
                 id={`${uidPrefix}-name`}
                 name="name"
@@ -103,14 +196,18 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
                 placeholder="Full Name *"
                 value={form.name}
                 onChange={(e) => update('name', e.target.value)}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
+                className={inputCls}
               />
             </div>
+
             <div className="relative">
               <label htmlFor={`${uidPrefix}-phone`} className="sr-only">
                 Phone Number
               </label>
-              <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+              <Phone
+                className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+                strokeWidth={1.75}
+              />
               <input
                 id={`${uidPrefix}-phone`}
                 name="phone"
@@ -120,76 +217,105 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
                 placeholder="Phone Number *"
                 value={form.phone}
                 onChange={(e) => update('phone', e.target.value)}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
+                className={inputCls}
               />
             </div>
 
-            <div className="relative">
-              <label htmlFor={`${uidPrefix}-shopName`} className="sr-only">
-                Shop or Business Name
-              </label>
-              <Store className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-              <input
-                id={`${uidPrefix}-shopName`}
-                name="shopName"
-                type="text"
-                autoComplete="organization"
-                required
-                placeholder="Shop / Business Name *"
-                value={form.shopName}
-                onChange={(e) => update('shopName', e.target.value)}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
-              />
-            </div>
-            <div className="relative">
-              <label htmlFor={`${uidPrefix}-shopAddress`} className="sr-only">
-                Delivery Address or Town
-              </label>
-              <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-              <input
-                id={`${uidPrefix}-shopAddress`}
-                name="shopAddress"
-                type="text"
-                autoComplete="street-address"
-                required
-                placeholder="Delivery Address / Town *"
-                value={form.shopAddress}
-                onChange={(e) => update('shopAddress', e.target.value)}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label htmlFor={`${uidPrefix}-lat`} className="sr-only">
-                  Latitude
+            {accountType === 'customer' ? (
+              <>
+                <div className="relative">
+                  <label htmlFor={`${uidPrefix}-shopName`} className="sr-only">
+                    Shop or Business Name
+                  </label>
+                  <Store
+                    className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+                    strokeWidth={1.75}
+                  />
+                  <input
+                    id={`${uidPrefix}-shopName`}
+                    name="shopName"
+                    type="text"
+                    autoComplete="organization"
+                    required
+                    placeholder="Shop / Business Name *"
+                    value={form.shopName}
+                    onChange={(e) => update('shopName', e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
+                <div className="relative">
+                  <label htmlFor={`${uidPrefix}-shopAddress`} className="sr-only">
+                    Delivery Address or Town
+                  </label>
+                  <MapPin
+                    className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+                    strokeWidth={1.75}
+                  />
+                  <input
+                    id={`${uidPrefix}-shopAddress`}
+                    name="shopAddress"
+                    type="text"
+                    autoComplete="street-address"
+                    required
+                    placeholder="Delivery Address / Town *"
+                    value={form.shopAddress}
+                    onChange={(e) => update('shopAddress', e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label htmlFor={`${uidPrefix}-lat`} className="sr-only">
+                      Latitude
+                    </label>
+                    <input
+                      id={`${uidPrefix}-lat`}
+                      name="latitude"
+                      type="number"
+                      step="any"
+                      placeholder="Latitude (optional)"
+                      value={form.latitude}
+                      onChange={(e) => update('latitude', e.target.value)}
+                      className={smallInputCls}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${uidPrefix}-lng`} className="sr-only">
+                      Longitude
+                    </label>
+                    <input
+                      id={`${uidPrefix}-lng`}
+                      name="longitude"
+                      type="number"
+                      step="any"
+                      placeholder="Longitude (optional)"
+                      value={form.longitude}
+                      onChange={(e) => update('longitude', e.target.value)}
+                      className={smallInputCls}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="relative">
+                <label htmlFor={`${uidPrefix}-nic`} className="sr-only">
+                  National ID Number
                 </label>
+                <CreditCard
+                  className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+                  strokeWidth={1.75}
+                />
                 <input
-                  id={`${uidPrefix}-lat`}
-                  name="latitude"
-                  type="number"
-                  step="any"
-                  placeholder="Latitude (optional)"
-                  value={form.latitude}
-                  onChange={(e) => update('latitude', e.target.value)}
-                  className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#D4AF37] outline-none"
+                  id={`${uidPrefix}-nic`}
+                  name="nic"
+                  type="text"
+                  placeholder="NIC / National ID (optional)"
+                  value={form.nic}
+                  onChange={(e) => update('nic', e.target.value)}
+                  className={inputCls}
                 />
               </div>
-              <div>
-                <label htmlFor={`${uidPrefix}-lng`} className="sr-only">
-                  Longitude
-                </label>
-                <input
-                  id={`${uidPrefix}-lng`}
-                  name="longitude"
-                  type="number"
-                  step="any"
-                  placeholder="Longitude (optional)"
-                  value={form.longitude}
-                  onChange={(e) => update('longitude', e.target.value)}
-                  className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#D4AF37] outline-none"
-                />
-              </div>
-            </div>
+            )}
           </>
         )}
 
@@ -197,7 +323,10 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
           <label htmlFor={`${uidPrefix}-email`} className="sr-only">
             Email Address
           </label>
-          <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+          <Mail
+            className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+            strokeWidth={1.75}
+          />
           <input
             id={`${uidPrefix}-email`}
             name="email"
@@ -207,7 +336,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
             placeholder="Email Address *"
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
+            className={inputCls}
           />
         </div>
 
@@ -216,7 +345,10 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
             <label htmlFor={`${uidPrefix}-password`} className="sr-only">
               Password
             </label>
-            <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+            <Lock
+              className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+              strokeWidth={1.75}
+            />
             <input
               id={`${uidPrefix}-password`}
               name="password"
@@ -227,7 +359,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
               placeholder="Password (min 6 chars) *"
               value={form.password}
               onChange={(e) => update('password', e.target.value)}
-              className="w-full rounded-xl bg-[#071229] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white focus:border-[#D4AF37] outline-none"
+              className={inputCls}
             />
           </div>
         )}
@@ -235,33 +367,38 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-gradient-to-r from-[#198754] to-[#0B3D2E] hover:from-[#22C55E] hover:to-[#198754] border border-[#D4AF37]/40 text-white font-bold py-2.5 text-sm flex items-center justify-center gap-2 transition disabled:opacity-60"
+          className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold py-2.5 text-sm flex items-center justify-center gap-2 transition disabled:opacity-60 cursor-pointer"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {mode === 'signin'
             ? 'Sign In'
             : mode === 'reset'
               ? 'Send Password Reset Email'
-              : 'Register Shop Account'}
+              : accountType === 'shareholder'
+                ? 'Submit Shareholder Registration'
+                : 'Register Shop Account'}
         </button>
 
         <div className="flex items-center justify-between text-xs pt-1">
           {mode === 'signin' ? (
             <button
               type="button"
-              onClick={() => setMode('reset')}
-              className="text-[#E5B842] hover:underline"
+              onClick={() => switchMode('reset')}
+              className="text-[#1B3B2B] dark:text-[#86EFAC] font-medium hover:underline cursor-pointer"
             >
               Forgot Password?
             </button>
           ) : (
             <button
               type="button"
-              onClick={() => setMode('signin')}
-              className="text-[#E5B842] hover:underline"
+              onClick={() => switchMode('signin')}
+              className="text-[#1B3B2B] dark:text-[#86EFAC] font-medium hover:underline cursor-pointer"
             >
               Back to Sign In
             </button>
+          )}
+          {mode === 'signup' && accountType === 'shareholder' && (
+            <span className="text-[#525856] dark:text-[#9CA3AF]">Requires Admin approval</span>
           )}
         </div>
       </form>

@@ -38,22 +38,25 @@ export default function AdminInquiriesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Website Inquiries Inbox</h1>
-          <p className="text-sm text-slate-400">
-            Wholesale supply, retail shop, and customer inquiries submitted via the public landing page.
+          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+            Website Inquiries Inbox
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+            Wholesale supply, retail shop, and shareholder leads submitted via the public contact
+            page.
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {['all', 'new', 'contacted', 'resolved'].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setFilter(st)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase border transition cursor-pointer ${
                 filter === st
-                  ? 'bg-[#D4AF37] text-[#071229]'
-                  : 'bg-[#16264C] text-slate-300 border border-white/10'
+                  ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-[#2E6F40] dark:border-[#2E6F40]'
+                  : 'bg-white dark:bg-[#161B19] text-[#525856] dark:text-[#9CA3AF] border-[#E5E7E2] dark:border-[#262E2B]'
               }`}
             >
               {st}
@@ -73,41 +76,49 @@ export default function AdminInquiriesPage() {
           {filtered.map((inq) => {
             const waDigits = String(inq.phone || '').replace(/[^0-9]/g, '');
             return (
-              <div key={inq.id} className="gold-card rounded-2xl p-5 space-y-3">
+              <div
+                key={inq.id}
+                className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3"
+              >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-base font-bold text-white">{inq.name}</span>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                        {inq.name}
+                      </span>
                       <StatusBadge status={inq.status || 'new'} />
-                      <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-semibold text-[#E5B842]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[11px] font-semibold text-[#1B3B2B] dark:text-[#86EFAC]">
                         {inq.inquiryType}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-4 text-xs text-slate-300 mt-1.5">
-                      <span className="flex items-center gap-1">
-                        <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="flex flex-wrap gap-4 text-xs text-[#525856] dark:text-[#9CA3AF] mt-1.5">
+                      <span className="flex items-center gap-1 tabular-nums">
+                        <Phone className="w-3.5 h-3.5 text-[#16A34A]" strokeWidth={1.75} />
                         {inq.phone}
                       </span>
                       {inq.email && (
                         <span className="flex items-center gap-1">
-                          <Mail className="w-3.5 h-3.5 text-sky-400" />
+                          <Mail className="w-3.5 h-3.5" strokeWidth={1.75} />
                           {inq.email}
                         </span>
                       )}
                       {inq.city && (
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#E5B842]" />
+                          <MapPin
+                            className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC]"
+                            strokeWidth={1.75}
+                          />
                           {inq.city}
                         </span>
                       )}
                     </div>
                   </div>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[#525856] dark:text-[#9CA3AF] tabular-nums">
                     {formatDateTime(inq.createdAt)}
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-200 bg-[#071229]/75 p-3.5 rounded-xl border border-white/5">
+                <p className="text-sm text-[#111827] dark:text-[#E5E7EB] bg-[#F8F8F5] dark:bg-[#0E1110] p-3.5 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B]">
                   {inq.message}
                 </p>
 
@@ -115,9 +126,9 @@ export default function AdminInquiriesPage() {
                   <div className="flex gap-2">
                     <a
                       href={`tel:${inq.phone}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#198754] text-white font-bold px-3.5 py-2 text-xs"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white font-semibold px-3.5 py-2 text-xs"
                     >
-                      <Phone className="w-3.5 h-3.5" />
+                      <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
                       Call
                     </a>
                     {waDigits && (
@@ -125,9 +136,9 @@ export default function AdminInquiriesPage() {
                         href={`https://wa.me/${waDigits}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 text-emerald-300 font-bold px-3.5 py-2 text-xs"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F3F4F2] dark:bg-[#1D2421] text-[#111827] dark:text-white font-semibold px-3.5 py-2 text-xs"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5 text-[#16A34A]" strokeWidth={1.75} />
                         WhatsApp
                       </a>
                     )}
@@ -139,10 +150,10 @@ export default function AdminInquiriesPage() {
                         key={st}
                         type="button"
                         onClick={() => handleStatus(inq.id, st)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold uppercase border transition cursor-pointer ${
                           (inq.status || 'new') === st
-                            ? 'bg-[#D4AF37] text-[#071229]'
-                            : 'border border-white/15 text-slate-300 hover:bg-white/10'
+                            ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-[#2E6F40] dark:border-[#2E6F40]'
+                            : 'bg-white dark:bg-[#161B19] border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
                         }`}
                       >
                         {st}

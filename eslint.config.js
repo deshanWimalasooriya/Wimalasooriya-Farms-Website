@@ -26,7 +26,7 @@ export default [
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true, allowExportNames: ['useAuth', 'useToast'] },
+        { allowConstantExport: true, allowExportNames: ['useAuth', 'useToast', 'useTheme'] },
       ],
     },
   },

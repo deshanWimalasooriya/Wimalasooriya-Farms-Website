@@ -9,6 +9,9 @@ import {
 } from '../../services/farmService';
 import { formatDate, formatLkr, mapFirestoreError, parseDate } from '../../utils/farmHelpers';
 
+const fieldCls =
+  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
+
 function hasExpiredDocs(v) {
   const now = new Date();
   return [
@@ -76,18 +79,21 @@ export default function AdminFleetPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Fleet &amp; Delivery Logistics</h1>
-          <p className="text-sm text-slate-400">
-            Vehicles registry ({vehicles.length}), {groups.length} fleet groups, compliance expiries &amp; service logs.
+          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+            Fleet &amp; Delivery Logistics
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+            Vehicles registry ({vehicles.length}), {groups.length} fleet groups, compliance expiries
+            &amp; service logs.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] text-[#071229] font-extrabold px-4 py-2.5 text-xs"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2.5 text-xs cursor-pointer"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4" strokeWidth={1.75} />
           Register Vehicle
         </button>
       </div>
@@ -100,11 +106,16 @@ export default function AdminFleetPage() {
             const expired = hasExpiredDocs(v);
             const effStatus = expired ? 'Inactive (Doc Expired)' : v.status || 'Active';
             return (
-              <div key={v.id} className="gold-card rounded-2xl p-5 space-y-3">
+              <div
+                key={v.id}
+                className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3"
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-extrabold text-white">{v.regNumber}</h3>
-                    <p className="text-xs text-slate-400">
+                    <h3 className="font-heading text-base font-extrabold text-[#111827] dark:text-white">
+                      {v.regNumber}
+                    </h3>
+                    <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
                       {v.vehicleType} &bull; {v.makeModel || v.fuelType}
                     </p>
                   </div>
@@ -112,16 +123,16 @@ export default function AdminFleetPage() {
                 </div>
 
                 {expired && (
-                  <div className="flex items-center gap-1.5 text-[11px] text-red-300 bg-red-500/15 border border-red-500/40 rounded-lg px-2.5 py-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[11px] text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-lg px-2.5 py-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                     Compliance document expired
                   </div>
                 )}
 
-                <div className="text-xs text-slate-300 space-y-1">
+                <div className="text-xs text-[#525856] dark:text-[#9CA3AF] space-y-1">
                   <div>
                     Driver:{' '}
-                    <strong>
+                    <strong className="text-[#111827] dark:text-white">
                       {v.assignedDriverNames?.[0] || v.driverName || 'Unassigned'}
                     </strong>
                   </div>
@@ -129,20 +140,20 @@ export default function AdminFleetPage() {
                   <div>Revenue License: {formatDate(v.revenueLicenseExpiryDate)}</div>
                 </div>
 
-                <div className="flex gap-2 pt-2 border-t border-white/10">
+                <div className="flex gap-2 pt-2 border-t border-[#E5E7E2] dark:border-[#262E2B]">
                   <button
                     type="button"
                     onClick={() => toggleVehicleStatus(v)}
-                    className="flex-1 rounded-xl border border-white/15 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                    className="flex-1 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F8F8F5] dark:bg-[#0E1110] py-2 text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] cursor-pointer"
                   >
                     Toggle Maintenance
                   </button>
                   <button
                     type="button"
                     onClick={() => setHistoryVehicle(v)}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#0B3D2E] border border-emerald-500/30 px-3 py-2 text-xs font-bold text-emerald-300"
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B]/10 dark:bg-[#2E6F40]/20 border border-[#1B3B2B]/20 dark:border-[#2E6F40]/40 px-3 py-2 text-xs font-bold text-[#1B3B2B] dark:text-[#86EFAC] cursor-pointer"
                   >
-                    <Wrench className="w-3.5 h-3.5" />
+                    <Wrench className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Logs
                   </button>
                 </div>
@@ -166,7 +177,7 @@ export default function AdminFleetPage() {
               placeholder="Registration Number (e.g. WP LB-4829) *"
               value={form.regNumber}
               onChange={(e) => setForm({ ...form, regNumber: e.target.value })}
-              className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white"
+              className={fieldCls}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -179,7 +190,7 @@ export default function AdminFleetPage() {
                 name="vehicleType"
                 value={form.vehicleType}
                 onChange={(e) => setForm({ ...form, vehicleType: e.target.value })}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2.5 text-sm text-white"
+                className={fieldCls}
               >
                 {['Lorry', 'Tractor', 'Van', 'Bike', 'Three-Wheeler', 'Cab'].map((t) => (
                   <option key={t} value={t}>
@@ -197,7 +208,7 @@ export default function AdminFleetPage() {
                 name="fuelType"
                 value={form.fuelType}
                 onChange={(e) => setForm({ ...form, fuelType: e.target.value })}
-                className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2.5 text-sm text-white"
+                className={fieldCls}
               >
                 {['Diesel', 'Petrol', 'Electric', 'Hybrid'].map((f) => (
                   <option key={f} value={f}>
@@ -218,7 +229,7 @@ export default function AdminFleetPage() {
               placeholder="Make & Model"
               value={form.makeModel}
               onChange={(e) => setForm({ ...form, makeModel: e.target.value })}
-              className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white"
+              className={fieldCls}
             />
           </div>
           <div>
@@ -232,10 +243,13 @@ export default function AdminFleetPage() {
               placeholder="Assigned Driver Name"
               value={form.driverName}
               onChange={(e) => setForm({ ...form, driverName: e.target.value })}
-              className="w-full rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2.5 text-sm text-white"
+              className={fieldCls}
             />
           </div>
-          <button type="submit" className="w-full rounded-xl bg-[#D4AF37] text-[#071229] font-extrabold py-2.5 text-sm">
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-sm cursor-pointer"
+          >
             Save Vehicle
           </button>
         </form>
@@ -247,16 +261,25 @@ export default function AdminFleetPage() {
         title={`Maintenance History — ${historyVehicle?.regNumber || ''}`}
       >
         {historyLogs.length === 0 ? (
-          <p className="text-xs text-slate-400">No service history logged for this vehicle.</p>
+          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+            No service history logged for this vehicle.
+          </p>
         ) : (
           <div className="space-y-2.5">
             {historyLogs.map((h) => (
-              <div key={h.id} className="rounded-xl bg-[#071229] border border-white/10 p-3 text-xs flex justify-between">
+              <div
+                key={h.id}
+                className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-3 text-xs flex justify-between"
+              >
                 <div>
-                  <div className="font-bold text-white">{h.maintenanceType}</div>
-                  <div className="text-slate-400">{h.description}</div>
+                  <div className="font-bold text-[#111827] dark:text-white">
+                    {h.maintenanceType}
+                  </div>
+                  <div className="text-[#525856] dark:text-[#9CA3AF]">{h.description}</div>
                 </div>
-                <span className="font-bold text-[#E5B842]">{formatLkr(h.cost)}</span>
+                <span className="font-bold text-[#1B3B2B] dark:text-[#86EFAC] tabular-nums">
+                  {formatLkr(h.cost)}
+                </span>
               </div>
             ))}
           </div>

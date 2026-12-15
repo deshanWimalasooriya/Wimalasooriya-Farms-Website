@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Award,
   BookOpen,
   Egg,
   Gift,
-  Home,
-  LogOut,
+  LayoutDashboard,
   MessageSquare,
   Send,
   ShoppingBag,
@@ -15,10 +13,11 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import DashboardLayout from '../components/DashboardLayout';
 import {
   LoadingSkeleton,
-  LoyaltyBadgeChip,
   Modal,
+  StatCard,
   StatusBadge,
 } from '../components/CommonUI';
 import {
@@ -47,8 +46,11 @@ import {
 } from '../utils/farmHelpers';
 import { db } from '../config/firebase';
 
+const inputCls =
+  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5 text-sm font-semibold text-[#111827] dark:text-[#F3F4F6] focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] outline-none transition';
+
 export default function CustomerPortalPage() {
-  const { userProfile, firebaseUser, logout } = useAuth();
+  const { userProfile, firebaseUser } = useAuth();
   const { showSuccess, showError } = useToast();
 
   const [inventory, setInventory] = useState(null);
@@ -199,58 +201,38 @@ export default function CustomerPortalPage() {
     }
   };
 
+  const navItems = [
+    { href: '#shop-overview', icon: LayoutDashboard, label: 'Overview' },
+    { href: '#place-order', icon: ShoppingBag, label: 'Place Order' },
+    { href: '#egg-bag', icon: Gift, label: 'My Egg Bag' },
+    { href: '#order-history', icon: Store, label: 'Order History' },
+    { href: '#shop-support', icon: MessageSquare, label: 'Farm Support Chat' },
+    {
+      icon: BookOpen,
+      label: 'Loyalty & Badge Guide',
+      onClick: () => setGuideOpen(true),
+    },
+  ];
+
+  const headerActions = (
+    <button
+      type="button"
+      onClick={() => setGuideOpen(true)}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F3F4F2] dark:bg-[#1D2421] px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] dark:text-[#86EFAC] hover:bg-[#E5E7E2] dark:hover:bg-[#262E2B] transition cursor-pointer"
+    >
+      <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+      <span className="hidden sm:inline">Badge Guide</span>
+    </button>
+  );
+
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-[#D4AF37]/25 bg-[#071229]/90 backdrop-blur-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo.png"
-              alt="Logo"
-              className="w-9 h-9 rounded-full border border-[#D4AF37] object-cover"
-            />
-            <div>
-              <div className="text-sm font-extrabold text-white flex items-center gap-2">
-                {userProfile?.shopName || userProfile?.name || 'Commercial Shop'}
-                <LoyaltyBadgeChip lifetimeEggs={lifetimeEggs} tierOverride={tier} />
-              </div>
-              <div className="text-[11px] text-slate-400">
-                Wimalasooriya Farms &bull; Customer Wholesale Portal
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-2 text-xs font-semibold text-[#E5B842] hover:bg-[#D4AF37]/20 transition"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Loyalty &amp; Badge Guide</span>
-              <span className="sm:hidden">Badges</span>
-            </button>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
-            >
-              <Home className="w-3.5 h-3.5" />
-              Website
-            </Link>
-            <button
-              type="button"
-              onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/40 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/10"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign Out
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <DashboardLayout
+      roleTitle="Commercial Shop"
+      sectionTitle="Commercial Shop Portal"
+      navItems={navItems}
+      headerActions={headerActions}
+    >
+      <div id="shop-overview" className="space-y-6">
         {/* VIP Customer Loyalty & Egg Bag Banner */}
         <CustomerLoyaltyBanner
           lifetimeEggs={lifetimeEggs}
@@ -263,60 +245,63 @@ export default function CustomerPortalPage() {
 
         {/* Top KPIs */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="gold-card rounded-2xl p-5">
-            <div className="text-xs text-slate-400 font-semibold uppercase">Live Egg Rate</div>
-            <div className="text-2xl font-extrabold text-[#E5B842] mt-2 tabular-nums">
-              {formatLkr(unitPrice)}
-            </div>
-            <div className="text-xs text-slate-400 mt-1">
-              Live Farm Stock: {formatInt(liveStock)} eggs
-            </div>
-          </div>
-          <div className="gold-card rounded-2xl p-5">
-            <div className="text-xs text-slate-400 font-semibold uppercase">Loyalty Status</div>
-            <div className="mt-2 flex items-center gap-2">
-              <Award className="w-6 h-6 text-[#E5B842]" />
-              <span className="text-2xl font-extrabold text-white">
-                {tier === 'None' ? 'Bronze' : tier}
-              </span>
-            </div>
-            <div className="text-xs text-slate-400 mt-1 tabular-nums">
-              {formatInt(lifetimeEggs)} lifetime eggs delivered
-            </div>
-          </div>
-          <div className="gold-card rounded-2xl p-5">
-            <div className="text-xs text-slate-400 font-semibold uppercase">My Egg Bag</div>
-            <div className="text-2xl font-extrabold text-emerald-400 mt-2 tabular-nums">
-              {formatInt(eggBagBalance)} Free Eggs
-            </div>
-            <div className="text-xs text-slate-400 mt-1">
-              Progress to next free egg: {carryOver}/100 ({formatInt(totalClaimed)} claimed)
-            </div>
-          </div>
-          <div className="gold-card rounded-2xl p-5">
-            <div className="text-xs text-slate-400 font-semibold uppercase">Orders Placed</div>
-            <div className="text-2xl font-extrabold text-white mt-2 tabular-nums">
-              {orders.length}
-            </div>
-            <div className="text-xs text-slate-400 mt-1">
-              {orders.filter((o) => o.status === 'Pending').length} pending approval
-            </div>
-          </div>
+          <StatCard
+            icon={Egg}
+            label="Live Egg Rate"
+            value={formatLkr(unitPrice)}
+            sub={`Live Farm Stock: ${formatInt(liveStock)} eggs`}
+            accent="forest"
+          />
+          <StatCard
+            icon={Award}
+            label="Loyalty Status"
+            value={tier === 'None' ? 'Bronze' : tier}
+            sub={`${formatInt(lifetimeEggs)} lifetime eggs delivered`}
+            accent="amber"
+          />
+          <StatCard
+            icon={Gift}
+            label="My Egg Bag"
+            value={`${formatInt(eggBagBalance)} Free Eggs`}
+            sub={`Carry-over: ${carryOver}/100 (${formatInt(totalClaimed)} claimed)`}
+            accent="emerald"
+          />
+          <StatCard
+            icon={ShoppingBag}
+            label="Orders Placed"
+            value={formatInt(orders.length)}
+            sub={`${orders.filter((o) => o.status === 'Pending').length} pending approval`}
+            accent="forest"
+          />
         </div>
 
         {/* Order Form + Egg Bag Claim */}
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={handlePlaceOrder} className="lg:col-span-7 gold-card rounded-2xl p-6 space-y-4">
+          <form
+            id="place-order"
+            onSubmit={handlePlaceOrder}
+            className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
+          >
             <div className="flex items-center gap-2.5">
-              <ShoppingBag className="w-5 h-5 text-[#E5B842]" />
-              <h2 className="text-lg font-bold text-white">Place Wholesale Egg Order</h2>
+              <div className="w-9 h-9 rounded-xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-center text-[#1B3B2B] dark:text-[#86EFAC]">
+                <ShoppingBag className="w-4 h-4" strokeWidth={1.75} />
+              </div>
+              <div>
+                <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                  Place Wholesale Egg Order
+                </h2>
+                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                  Minimum 50 eggs. Points &amp; My Egg Bag bonuses credit automatically upon delivery.
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-slate-400">
-              Minimum order: 50 eggs. Loyalty points &amp; My Egg Bag bonuses credit automatically upon delivery.
-            </p>
+
             <div className="grid sm:grid-cols-2 gap-4 items-end">
               <div>
-                <label htmlFor="customer-order-qty" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label
+                  htmlFor="customer-order-qty"
+                  className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                >
                   Egg Quantity *
                 </label>
                 <input
@@ -328,34 +313,50 @@ export default function CustomerPortalPage() {
                   required
                   value={orderQty}
                   onChange={(e) => setOrderQty(Number(e.target.value))}
-                  className="w-full rounded-xl bg-[#071229] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-[#D4AF37] outline-none"
+                  className={`${inputCls} tabular-nums`}
                 />
               </div>
-              <div className="rounded-xl bg-[#071229]/80 border border-white/10 px-4 py-2.5">
-                <div className="text-[11px] text-slate-400">Estimated Total</div>
-                <div className="text-lg font-extrabold text-emerald-400 tabular-nums">
+              <div className="rounded-xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5">
+                <div className="text-[11px] font-medium text-[#525856] dark:text-[#9CA3AF]">
+                  Estimated Total
+                </div>
+                <div className="font-heading text-lg font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
                   {formatLkr(orderQty * unitPrice)}
                 </div>
               </div>
             </div>
+
             <button
               type="submit"
               disabled={placingOrder}
-              className="rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E5B842] text-[#071229] font-extrabold px-6 py-3 text-sm hover:brightness-105 transition disabled:opacity-60"
+              className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-6 py-3 text-sm transition disabled:opacity-60 cursor-pointer"
             >
               {placingOrder ? 'Placing Order...' : 'Submit Wholesale Order'}
             </button>
           </form>
 
-          <form onSubmit={handleClaimEggBag} className="lg:col-span-5 gold-card rounded-2xl p-6 space-y-4">
+          <form
+            id="egg-bag"
+            onSubmit={handleClaimEggBag}
+            className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
+          >
             <div className="flex items-center gap-2.5">
-              <Gift className="w-5 h-5 text-emerald-400" />
-              <h2 className="text-lg font-bold text-white">Claim Free Egg Bag Rewards</h2>
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 flex items-center justify-center text-[#16A34A] dark:text-[#4ADE80]">
+                <Gift className="w-4 h-4" strokeWidth={1.75} />
+              </div>
+              <div>
+                <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                  Claim Free Egg Bag Rewards
+                </h2>
+                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                  Available:{' '}
+                  <strong className="text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                    {eggBagBalance} eggs
+                  </strong>
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-slate-400">
-              You earn 1 free egg per 100 eggs purchased. Available balance:{' '}
-              <strong className="text-emerald-300">{eggBagBalance} eggs</strong>.
-            </p>
+
             <div className="flex gap-3">
               <label htmlFor="customer-claim-qty" className="sr-only">
                 Free Eggs to Claim
@@ -369,12 +370,12 @@ export default function CustomerPortalPage() {
                 disabled={eggBagBalance <= 0}
                 value={claimQty}
                 onChange={(e) => setClaimQty(Number(e.target.value))}
-                className="flex-1 rounded-xl bg-[#071229] border border-white/15 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40"
+                className={`${inputCls} flex-1 tabular-nums disabled:opacity-50`}
               />
               <button
                 type="submit"
                 disabled={claimingBag || eggBagBalance <= 0}
-                className="rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold px-5 py-2.5 text-sm disabled:opacity-40 transition"
+                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-5 py-2.5 text-sm disabled:opacity-40 transition whitespace-nowrap cursor-pointer"
               >
                 {claimingBag ? 'Claiming...' : 'Claim Free Eggs'}
               </button>
@@ -385,10 +386,11 @@ export default function CustomerPortalPage() {
                 {claims.slice(0, 4).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between text-xs rounded-xl bg-[#071229]/70 px-3 py-2 border border-white/5"
+                    className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] px-3 py-2 border border-[#E5E7E2] dark:border-[#262E2B]"
                   >
-                    <span>
-                      <strong>{c.claimedCount} eggs</strong> &bull; {formatDateTime(c.createdAt)}
+                    <span className="text-[#111827] dark:text-[#E5E7EB]">
+                      <strong className="tabular-nums">{c.claimedCount} eggs</strong> &bull;{' '}
+                      {formatDateTime(c.createdAt)}
                     </span>
                     <StatusBadge status={c.status} />
                   </div>
@@ -400,16 +402,21 @@ export default function CustomerPortalPage() {
 
         {/* Order History & Support Chat */}
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 gold-card rounded-2xl p-6 space-y-4">
+          <div
+            id="order-history"
+            className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
+          >
             <div className="flex items-center gap-2">
-              <Store className="w-5 h-5 text-[#E5B842]" />
-              <h2 className="text-lg font-bold text-white">Order History</h2>
+              <Store className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+              <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                Order History
+              </h2>
             </div>
 
             {loading ? (
               <LoadingSkeleton rows={4} />
             ) : orders.length === 0 ? (
-              <div className="text-sm text-slate-400 py-8 text-center">
+              <div className="text-sm text-[#525856] dark:text-[#9CA3AF] py-8 text-center">
                 No wholesale orders placed yet.
               </div>
             ) : (
@@ -417,17 +424,17 @@ export default function CustomerPortalPage() {
                 {orders.map((o) => (
                   <div
                     key={o.id}
-                    className="rounded-xl bg-[#071229]/75 border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3"
+                    className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <div className="text-sm font-bold text-white flex items-center gap-2">
-                        <Egg className="w-4 h-4 text-[#E5B842]" />
+                      <div className="text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2 tabular-nums">
+                        <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
                         {formatInt(o.quantity)} Eggs &bull; {formatLkr(o.totalPrice)}
                       </div>
-                      <div className="text-xs text-slate-400 mt-0.5">
+                      <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-0.5">
                         #{o.id.slice(0, 8)} &bull; {formatDateTime(o.timestamp)}
                         {o.earnedBagEggs > 0 && (
-                          <span className="text-emerald-400 font-semibold">
+                          <span className="text-[#16A34A] dark:text-[#4ADE80] font-semibold">
                             {' '}
                             &bull; +{o.earnedBagEggs} Egg Bag
                           </span>
@@ -440,9 +447,9 @@ export default function CustomerPortalPage() {
                         <button
                           type="button"
                           onClick={() => handleCancelOrder(o)}
-                          className="inline-flex items-center gap-1 text-xs text-red-400 hover:text-red-300 font-semibold"
+                          className="inline-flex items-center gap-1 text-xs text-red-600 dark:text-red-400 hover:underline font-semibold cursor-pointer"
                         >
-                          <XCircle className="w-3.5 h-3.5" />
+                          <XCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Cancel
                         </button>
                       )}
@@ -453,18 +460,25 @@ export default function CustomerPortalPage() {
             )}
           </div>
 
-          <div className="lg:col-span-5 gold-card rounded-2xl p-6 flex flex-col h-[480px]">
-            <div className="flex items-center gap-2 pb-3 border-b border-white/10">
-              <MessageSquare className="w-5 h-5 text-emerald-400" />
+          <div
+            id="shop-support"
+            className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 flex flex-col h-[480px]"
+          >
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#E5E7E2] dark:border-[#262E2B]">
+              <MessageSquare className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
               <div>
-                <h2 className="text-base font-bold text-white">Live Farm Support Chat</h2>
-                <p className="text-[11px] text-slate-400">Direct line to Wimalasooriya Dispatch</p>
+                <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                  Live Farm Support Chat
+                </h2>
+                <p className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                  Direct line to Wimalasooriya Dispatch
+                </p>
               </div>
             </div>
 
             <div className="flex-1 overflow-y-auto py-3 space-y-2.5">
               {messages.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center pt-10">
+                <p className="text-xs text-[#525856] dark:text-[#9CA3AF] text-center pt-10">
                   Send a message for delivery updates or wholesale questions.
                 </p>
               ) : (
@@ -475,8 +489,8 @@ export default function CustomerPortalPage() {
                       <div
                         className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs ${
                           mine
-                            ? 'bg-[#198754] text-white'
-                            : 'bg-[#071229] border border-[#D4AF37]/30 text-slate-100'
+                            ? 'bg-[#1B3B2B] dark:bg-[#2E6F40] text-white'
+                            : 'bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-[#F3F4F6]'
                         }`}
                       >
                         <div className="font-bold text-[10px] opacity-75 mb-0.5">
@@ -490,7 +504,10 @@ export default function CustomerPortalPage() {
               )}
             </div>
 
-            <form onSubmit={handleSendChat} className="pt-3 border-t border-white/10 flex gap-2">
+            <form
+              onSubmit={handleSendChat}
+              className="pt-3 border-t border-[#E5E7E2] dark:border-[#262E2B] flex gap-2"
+            >
               <label htmlFor="customer-chat-msg" className="sr-only">
                 Support Chat Message
               </label>
@@ -501,19 +518,20 @@ export default function CustomerPortalPage() {
                 placeholder="Type a message..."
                 value={chatText}
                 onChange={(e) => setChatText(e.target.value)}
-                className="flex-1 rounded-xl bg-[#071229] border border-white/15 px-3.5 py-2 text-xs text-white focus:border-[#D4AF37] outline-none"
+                className="flex-1 rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2 text-xs text-[#111827] dark:text-white focus:border-[#1B3B2B] outline-none"
               />
               <button
                 type="submit"
                 disabled={sendingChat}
-                className="rounded-xl bg-[#D4AF37] text-[#071229] px-3.5 py-2 font-bold"
+                aria-label="Send message"
+                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white px-3.5 py-2 font-bold cursor-pointer"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </form>
           </div>
         </div>
-      </main>
+      </div>
 
       <Modal
         open={guideOpen}
@@ -524,6 +542,6 @@ export default function CustomerPortalPage() {
       >
         <LoyaltyGuideContent />
       </Modal>
-    </div>
+    </DashboardLayout>
   );
 }

@@ -9,9 +9,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { StatCard, StatusBadge } from '../../components/CommonUI';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
+import { StatCard, StatusBadge } from '../../components/CommonUI';
 import {
   recordEggReduction,
   recordEggYield,
@@ -19,10 +20,19 @@ import {
   subscribeCollection,
   subscribeDoc,
 } from '../../services/farmService';
-import { formatDateTime, formatInt, mapFirestoreError, parseDate } from '../../utils/farmHelpers';
+import {
+  formatDateTime,
+  formatInt,
+  mapFirestoreError,
+  parseDate,
+} from '../../utils/farmHelpers';
+
+const fieldCls =
+  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 text-xs text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
 
 export default function AdminFlockPage() {
   const { userProfile } = useAuth();
+  const { isDark } = useTheme();
   const { showSuccess, showError } = useToast();
 
   const [metrics, setMetrics] = useState(null);
@@ -66,18 +76,21 @@ export default function AdminFlockPage() {
   const currentHens = Number(metrics?.currentHenCount || 0);
   const totalEggs = Number(inventory?.totalEggs ?? metrics?.todayEggCount ?? 0);
 
-  // Reconstruct Flock Size Over Time series cleanly
   const flockSeries = useMemo(() => {
     const asc = [...flockLedger].reverse();
-    let running = currentHens;
-    // Walk backward from currentHens if needed, or reconstruct chronological snapshots
-    const deltas = asc.map((e) => (e.action === 'add' ? Number(e.count || 0) : -Number(e.count || 0)));
+    const deltas = asc.map((e) =>
+      e.action === 'add' ? Number(e.count || 0) : -Number(e.count || 0)
+    );
     const totalDelta = deltas.reduce((a, b) => a + b, 0);
-    running = Math.max(0, currentHens - totalDelta);
+    let running = Math.max(0, currentHens - totalDelta);
     return asc.map((e, idx) => {
       running = Math.max(0, running + deltas[idx]);
       return {
-        label: parseDate(e.timestamp)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) || `#${idx + 1}`,
+        label:
+          parseDate(e.timestamp)?.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+          }) || `#${idx + 1}`,
         hens: running,
       };
     });
@@ -93,7 +106,9 @@ export default function AdminFlockPage() {
         reason: henReason,
         loggedBy: userProfile?.name || 'Admin Web',
       });
-      showSuccess(`Recorded flock change: ${henAction === 'add' ? '+' : '-'}${henCount} hens`);
+      showSuccess(
+        `Recorded flock change: ${henAction === 'add' ? '+' : '-'}${henCount} hens`
+      );
     } catch (err) {
       showError(mapFirestoreError(err));
     } finally {
@@ -136,11 +151,18 @@ export default function AdminFlockPage() {
     }
   };
 
+  const gridStroke = isDark ? '#262E2B' : '#E5E7E2';
+  const axisStroke = isDark ? '#9CA3AF' : '#525856';
+  const lineStroke = isDark ? '#4A7C59' : '#1B3B2B';
+  const areaFill = isDark ? 'rgba(74, 124, 89, 0.25)' : 'rgba(27, 59, 43, 0.14)';
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-white">Flock &amp; Production Management</h1>
-        <p className="text-sm text-slate-400">
+        <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+          Flock &amp; Production Management
+        </h2>
+        <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
           Manage layer batches, mortality, daily egg yields, home usage, and breakage deductions.
         </p>
       </div>
@@ -158,38 +180,46 @@ export default function AdminFlockPage() {
           label="Live Egg Stock"
           value={formatInt(totalEggs)}
           sub="farm_metrics/inventory"
-          accent="gold"
+          accent="forest"
         />
         <StatCard
           icon={PlusCircle}
           label="Feed Packet Stock"
           value={`${formatInt(metrics?.feedPacketStock || 0)} Pkts`}
           sub="Auto-updated on Feed entries"
-          accent="sky"
+          accent="amber"
         />
       </div>
 
       {/* Flock Size Chart */}
-      <div className="gold-card rounded-2xl p-6">
-        <h2 className="text-base font-bold text-white mb-4">Flock Size Over Time</h2>
+      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6">
+        <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
+          Flock Size Over Time
+        </h3>
         <div className="h-60">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={flockSeries.length ? flockSeries : [{ label: 'Current', hens: currentHens }]}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-              <XAxis dataKey="label" stroke="#94A3B8" fontSize={11} />
-              <YAxis stroke="#94A3B8" fontSize={11} />
+            <AreaChart
+              data={
+                flockSeries.length ? flockSeries : [{ label: 'Current', hens: currentHens }]
+              }
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
+              <XAxis dataKey="label" stroke={axisStroke} fontSize={11} />
+              <YAxis stroke={axisStroke} fontSize={11} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#0B1B3D',
-                  border: '1px solid rgba(212,175,55,0.4)',
+                  backgroundColor: isDark ? '#161B19' : '#FFFFFF',
+                  border: `1px solid ${gridStroke}`,
                   borderRadius: '12px',
+                  color: isDark ? '#F3F4F6' : '#111827',
+                  fontSize: '12px',
                 }}
               />
               <Area
                 type="monotone"
                 dataKey="hens"
-                stroke="#22C55E"
-                fill="rgba(34, 197, 94, 0.2)"
+                stroke={lineStroke}
+                fill={areaFill}
                 strokeWidth={2.5}
               />
             </AreaChart>
@@ -199,9 +229,12 @@ export default function AdminFlockPage() {
 
       {/* Action Forms */}
       <div className="grid lg:grid-cols-3 gap-6">
-        <form onSubmit={handleFlockSubmit} className="gold-card rounded-2xl p-5 space-y-3.5">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Bird className="w-4 h-4 text-emerald-400" />
+        <form
+          onSubmit={handleFlockSubmit}
+          className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+        >
+          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
+            <Bird className="w-4 h-4 text-[#16A34A]" strokeWidth={1.75} />
             Update Flock Batch / Mortality
           </h3>
           <label htmlFor="flock-hen-action" className="sr-only">
@@ -216,7 +249,7 @@ export default function AdminFlockPage() {
               setHenAction(val);
               setHenReason(val === 'add' ? 'New Batch' : 'Natural Death');
             }}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={fieldCls}
           >
             <option value="add">Add Hens (+)</option>
             <option value="remove">Deduct Hens (-)</option>
@@ -232,7 +265,7 @@ export default function AdminFlockPage() {
             required
             value={henCount}
             onChange={(e) => setHenCount(Number(e.target.value))}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={`${fieldCls} tabular-nums`}
             placeholder="Hen count"
           />
           <label htmlFor="flock-hen-reason" className="sr-only">
@@ -243,7 +276,7 @@ export default function AdminFlockPage() {
             name="henReason"
             value={henReason}
             onChange={(e) => setHenReason(e.target.value)}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={fieldCls}
           >
             {henAction === 'add' ? (
               <option value="New Batch">New Batch</option>
@@ -258,15 +291,18 @@ export default function AdminFlockPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold py-2.5 text-xs"
+            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
           >
             Save Flock Change
           </button>
         </form>
 
-        <form onSubmit={handleYieldSubmit} className="gold-card rounded-2xl p-5 space-y-3.5">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Egg className="w-4 h-4 text-[#E5B842]" />
+        <form
+          onSubmit={handleYieldSubmit}
+          className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+        >
+          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
+            <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
             Record Daily Egg Yield
           </h3>
           <label htmlFor="flock-egg-yield" className="sr-only">
@@ -280,21 +316,24 @@ export default function AdminFlockPage() {
             required
             value={yieldCount}
             onChange={(e) => setYieldCount(Number(e.target.value))}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={`${fieldCls} tabular-nums`}
             placeholder="Eggs collected"
           />
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#D4AF37] text-[#071229] font-extrabold py-2.5 text-xs"
+            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
           >
             + Add Egg Collection
           </button>
         </form>
 
-        <form onSubmit={handleReductionSubmit} className="gold-card rounded-2xl p-5 space-y-3.5">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <MinusCircle className="w-4 h-4 text-red-400" />
+        <form
+          onSubmit={handleReductionSubmit}
+          className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+        >
+          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
+            <MinusCircle className="w-4 h-4 text-red-600 dark:text-red-400" strokeWidth={1.75} />
             Log Home Usage / Breakage
           </h3>
           <label htmlFor="flock-red-type" className="sr-only">
@@ -305,7 +344,7 @@ export default function AdminFlockPage() {
             name="reductionType"
             value={redType}
             onChange={(e) => setRedType(e.target.value)}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={fieldCls}
           >
             <option value="breakage">Breakage / Spoilage</option>
             <option value="home_usage">Home Usage</option>
@@ -321,7 +360,7 @@ export default function AdminFlockPage() {
             required
             value={redCount}
             onChange={(e) => setRedCount(Number(e.target.value))}
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={`${fieldCls} tabular-nums`}
           />
           <label htmlFor="flock-red-notes" className="sr-only">
             Reduction Notes
@@ -333,12 +372,12 @@ export default function AdminFlockPage() {
             value={redNotes}
             onChange={(e) => setRedNotes(e.target.value)}
             placeholder="Notes (optional)"
-            className="w-full rounded-xl bg-[#071229] border border-white/15 px-3 py-2 text-xs text-white"
+            className={fieldCls}
           />
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl border border-red-500/50 text-red-300 hover:bg-red-500/10 font-bold py-2.5 text-xs"
+            className="w-full rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-semibold py-2.5 text-xs transition cursor-pointer"
           >
             Deduct From Stock
           </button>
@@ -347,41 +386,49 @@ export default function AdminFlockPage() {
 
       {/* History Tables */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="gold-card rounded-2xl p-5 space-y-3">
-          <h3 className="text-sm font-bold text-white">Recent Flock Ledger</h3>
+        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
+            Recent Flock Ledger
+          </h3>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {flockLedger.slice(0, 15).map((f) => (
               <div
                 key={f.id}
-                className="flex items-center justify-between text-xs rounded-xl bg-[#071229]/70 px-3 py-2.5"
+                className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2.5"
               >
                 <div>
-                  <span className="font-bold text-white">
+                  <span className="font-bold text-[#111827] dark:text-white tabular-nums">
                     {f.action === 'add' ? `+${f.count}` : `-${f.count}`} Hens
                   </span>{' '}
-                  &bull; <span className="text-slate-300">{f.reason}</span>
+                  &bull; <span className="text-[#525856] dark:text-[#9CA3AF]">{f.reason}</span>
                 </div>
-                <span className="text-slate-400">{formatDateTime(f.timestamp)}</span>
+                <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                  {formatDateTime(f.timestamp)}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="gold-card rounded-2xl p-5 space-y-3">
-          <h3 className="text-sm font-bold text-white">Recent Egg Logs</h3>
+        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
+            Recent Egg Logs
+          </h3>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {eggLogs.slice(0, 15).map((e) => (
               <div
                 key={e.id}
-                className="flex items-center justify-between text-xs rounded-xl bg-[#071229]/70 px-3 py-2.5"
+                className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2.5"
               >
                 <div className="flex items-center gap-2">
                   <StatusBadge status={e.type || 'production'} />
-                  <span className="font-bold text-white">
+                  <span className="font-bold text-[#111827] dark:text-white tabular-nums">
                     {formatInt(e.count || e.producedCount || e.soldCount || e.brokenCount)} eggs
                   </span>
                 </div>
-                <span className="text-slate-400">{formatDateTime(e.timestamp)}</span>
+                <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                  {formatDateTime(e.timestamp)}
+                </span>
               </div>
             ))}
           </div>

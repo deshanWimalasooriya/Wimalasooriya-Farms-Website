@@ -9,8 +9,23 @@ import {
 import ShopMap from '../../components/ShopMap';
 import { useToast } from '../../context/ToastContext';
 import { db } from '../../config/firebase';
-import { doc, logActivity, serverTimestamp, subscribeCollection, updateDoc } from '../../services/farmService';
-import { formatDateTime, formatInt, formatLkr, mapFirestoreError, parseDate } from '../../utils/farmHelpers';
+import {
+  doc,
+  logActivity,
+  serverTimestamp,
+  subscribeCollection,
+  updateDoc,
+} from '../../services/farmService';
+import {
+  formatDateTime,
+  formatInt,
+  formatLkr,
+  mapFirestoreError,
+  parseDate,
+} from '../../utils/farmHelpers';
+
+const fieldCls =
+  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 text-xs text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
 
 export default function AdminCustomersPage() {
   const { showSuccess, showError } = useToast();
@@ -70,10 +85,10 @@ export default function AdminCustomersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">
+          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
             Customers Registry, History &amp; Route Map
-          </h1>
-          <p className="text-sm text-slate-400">
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
             Inspect commercial shops, loyalty tiers, Egg Bag balances, and GPS delivery routes.
           </p>
         </div>
@@ -81,9 +96,9 @@ export default function AdminCustomersPage() {
         <button
           type="button"
           onClick={() => setShowMap((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-xs font-bold text-[#E5B842]"
+          className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2 text-xs font-semibold text-[#1B3B2B] dark:text-[#86EFAC] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] transition cursor-pointer"
         >
-          <MapPin className="w-4 h-4" />
+          <MapPin className="w-4 h-4" strokeWidth={1.75} />
           {showMap ? 'Hide Route Map' : 'Show Route Map'}
         </button>
       </div>
@@ -94,7 +109,10 @@ export default function AdminCustomersPage() {
         <label htmlFor="admin-customer-search" className="sr-only">
           Search Shops
         </label>
-        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+        <Search
+          className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-3"
+          strokeWidth={1.75}
+        />
         <input
           id="admin-customer-search"
           name="customerSearch"
@@ -102,7 +120,7 @@ export default function AdminCustomersPage() {
           placeholder="Search shop name, owner, or town..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl bg-[#16264C] border border-white/15 pl-10 pr-4 py-2 text-sm text-white outline-none focus:border-[#D4AF37]"
+          className="w-full rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] pl-10 pr-4 py-2.5 text-sm text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]"
         />
       </div>
 
@@ -114,14 +132,14 @@ export default function AdminCustomersPage() {
             <div
               key={shop.id}
               onClick={() => setSelectedShop(shop)}
-              className="gold-card gold-card-hover rounded-2xl p-5 cursor-pointer space-y-3"
+              className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 cursor-pointer space-y-3 wf-card-hover"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                     {shop.shopName || shop.name}
                   </h3>
-                  <p className="text-xs text-slate-400">{shop.name}</p>
+                  <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">{shop.name}</p>
                 </div>
                 <LoyaltyBadgeChip
                   lifetimeEggs={shop.lifetimeEggsPurchased}
@@ -129,22 +147,25 @@ export default function AdminCustomersPage() {
                 />
               </div>
 
-              <div className="text-xs text-slate-300 space-y-1">
+              <div className="text-xs text-[#525856] dark:text-[#9CA3AF] space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#E5B842] shrink-0" />
+                  <MapPin
+                    className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC] shrink-0"
+                    strokeWidth={1.75}
+                  />
                   <span className="truncate">{shop.shopAddress || 'No address saved'}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{shop.phone || 'No phone'}</span>
+                  <Phone className="w-3.5 h-3.5 text-[#16A34A] shrink-0" strokeWidth={1.75} />
+                  <span className="tabular-nums">{shop.phone || 'No phone'}</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-emerald-400 font-bold">
+              <div className="pt-2 border-t border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-between text-xs tabular-nums">
+                <span className="text-[#16A34A] dark:text-[#4ADE80] font-bold">
                   Egg Bag: {formatInt(shop.eggBagBalance || 0)} free
                 </span>
-                <span className="text-slate-400">
+                <span className="text-[#525856] dark:text-[#9CA3AF]">
                   {formatInt(shop.lifetimeEggsPurchased || 0)} bought
                 </span>
               </div>
@@ -166,8 +187,8 @@ export default function AdminCustomersPage() {
         {selectedShop && (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-3 text-xs">
-              <div className="rounded-xl bg-[#071229] p-3 border border-white/10">
-                <div className="text-slate-400">Loyalty Tier</div>
+              <div className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] p-3 border border-[#E5E7E2] dark:border-[#262E2B]">
+                <div className="text-[#525856] dark:text-[#9CA3AF]">Loyalty Tier</div>
                 <div className="mt-1">
                   <LoyaltyBadgeChip
                     lifetimeEggs={selectedShop.lifetimeEggsPurchased}
@@ -175,15 +196,15 @@ export default function AdminCustomersPage() {
                   />
                 </div>
               </div>
-              <div className="rounded-xl bg-[#071229] p-3 border border-white/10">
-                <div className="text-slate-400">Egg Bag Balance</div>
-                <div className="text-base font-bold text-emerald-400 mt-1">
+              <div className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] p-3 border border-[#E5E7E2] dark:border-[#262E2B]">
+                <div className="text-[#525856] dark:text-[#9CA3AF]">Egg Bag Balance</div>
+                <div className="text-base font-bold text-[#16A34A] dark:text-[#4ADE80] mt-1 tabular-nums">
                   {formatInt(selectedShop.eggBagBalance || 0)} eggs
                 </div>
               </div>
-              <div className="rounded-xl bg-[#071229] p-3 border border-white/10">
-                <div className="text-slate-400">Total Claimed</div>
-                <div className="text-base font-bold text-white mt-1">
+              <div className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] p-3 border border-[#E5E7E2] dark:border-[#262E2B]">
+                <div className="text-[#525856] dark:text-[#9CA3AF]">Total Claimed</div>
+                <div className="text-base font-bold text-[#111827] dark:text-white mt-1 tabular-nums">
                   {formatInt(selectedShop.totalEggBagClaimed || 0)} eggs
                 </div>
               </div>
@@ -193,9 +214,9 @@ export default function AdminCustomersPage() {
               {selectedShop.phone && (
                 <a
                   href={`tel:${selectedShop.phone}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#198754] text-white font-bold px-4 py-2 text-xs"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2 text-xs"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
                   Call {selectedShop.phone}
                 </a>
               )}
@@ -211,9 +232,9 @@ export default function AdminCustomersPage() {
                   });
                   setEditingShop((v) => !v);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/50 text-[#E5B842] font-bold px-4 py-2 text-xs"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F3F4F2] dark:bg-[#1D2421] text-[#111827] dark:text-white font-semibold px-4 py-2 text-xs cursor-pointer"
               >
-                <Edit3 className="w-3.5 h-3.5" />
+                <Edit3 className="w-3.5 h-3.5" strokeWidth={1.75} />
                 {editingShop ? 'Cancel Edit' : 'Edit Shop Details'}
               </button>
             </div>
@@ -250,11 +271,14 @@ export default function AdminCustomersPage() {
                     setSavingShop(false);
                   }
                 }}
-                className="rounded-xl bg-[#071229] border border-[#D4AF37]/30 p-4 space-y-3"
+                className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-4 space-y-3"
               >
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="edit-shop-name" className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="edit-shop-name"
+                      className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1"
+                    >
                       Shop Name
                     </label>
                     <input
@@ -264,11 +288,14 @@ export default function AdminCustomersPage() {
                       required
                       value={editForm.shopName}
                       onChange={(e) => setEditForm({ ...editForm, shopName: e.target.value })}
-                      className="w-full rounded-xl bg-[#16264C] border border-white/15 px-3 py-2 text-xs text-white"
+                      className={fieldCls}
                     />
                   </div>
                   <div>
-                    <label htmlFor="edit-shop-phone" className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="edit-shop-phone"
+                      className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1"
+                    >
                       Phone Number
                     </label>
                     <input
@@ -277,11 +304,14 @@ export default function AdminCustomersPage() {
                       type="tel"
                       value={editForm.phone}
                       onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                      className="w-full rounded-xl bg-[#16264C] border border-white/15 px-3 py-2 text-xs text-white"
+                      className={fieldCls}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="edit-shop-address" className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="edit-shop-address"
+                      className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1"
+                    >
                       Shop Address
                     </label>
                     <input
@@ -290,11 +320,14 @@ export default function AdminCustomersPage() {
                       type="text"
                       value={editForm.shopAddress}
                       onChange={(e) => setEditForm({ ...editForm, shopAddress: e.target.value })}
-                      className="w-full rounded-xl bg-[#16264C] border border-white/15 px-3 py-2 text-xs text-white"
+                      className={fieldCls}
                     />
                   </div>
                   <div>
-                    <label htmlFor="edit-shop-lat" className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="edit-shop-lat"
+                      className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1"
+                    >
                       Latitude
                     </label>
                     <input
@@ -304,11 +337,14 @@ export default function AdminCustomersPage() {
                       step="any"
                       value={editForm.latitude}
                       onChange={(e) => setEditForm({ ...editForm, latitude: e.target.value })}
-                      className="w-full rounded-xl bg-[#16264C] border border-white/15 px-3 py-2 text-xs text-white"
+                      className={fieldCls}
                     />
                   </div>
                   <div>
-                    <label htmlFor="edit-shop-lng" className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="edit-shop-lng"
+                      className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1"
+                    >
                       Longitude
                     </label>
                     <input
@@ -318,14 +354,14 @@ export default function AdminCustomersPage() {
                       step="any"
                       value={editForm.longitude}
                       onChange={(e) => setEditForm({ ...editForm, longitude: e.target.value })}
-                      className="w-full rounded-xl bg-[#16264C] border border-white/15 px-3 py-2 text-xs text-white"
+                      className={fieldCls}
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
                   disabled={savingShop}
-                  className="rounded-xl bg-[#D4AF37] text-[#071229] font-extrabold px-4 py-2 text-xs"
+                  className="rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2 text-xs cursor-pointer"
                 >
                   {savingShop ? 'Saving...' : 'Save Shop Changes'}
                 </button>
@@ -333,16 +369,19 @@ export default function AdminCustomersPage() {
             )}
 
             <div>
-              <h4 className="text-xs font-bold uppercase text-slate-400 mb-2">
+              <h4 className="text-xs font-bold uppercase text-[#525856] dark:text-[#9CA3AF] mb-2">
                 Order History ({selectedOrders.length})
               </h4>
               {selectedOrders.length === 0 ? (
-                <p className="text-xs text-slate-400">No orders placed yet.</p>
+                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">No orders placed yet.</p>
               ) : (
                 <div className="space-y-2 max-h-56 overflow-y-auto">
                   {selectedOrders.map((o) => (
-                    <div key={o.id} className="flex items-center justify-between text-xs bg-[#071229] px-3 py-2 rounded-xl">
-                      <span>
+                    <div
+                      key={o.id}
+                      className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 rounded-xl"
+                    >
+                      <span className="text-[#111827] dark:text-[#E5E7EB] tabular-nums">
                         {formatInt(o.quantity)} eggs &bull; {formatLkr(o.totalPrice)} &bull;{' '}
                         {formatDateTime(o.timestamp)}
                       </span>
@@ -355,13 +394,18 @@ export default function AdminCustomersPage() {
 
             {selectedClaims.length > 0 && (
               <div>
-                <h4 className="text-xs font-bold uppercase text-slate-400 mb-2">
+                <h4 className="text-xs font-bold uppercase text-[#525856] dark:text-[#9CA3AF] mb-2">
                   Egg Bag Claims ({selectedClaims.length})
                 </h4>
                 <div className="space-y-1.5">
                   {selectedClaims.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between text-xs bg-[#071229] px-3 py-2 rounded-xl">
-                      <span>{c.claimedCount} eggs &bull; {formatDateTime(c.createdAt)}</span>
+                    <div
+                      key={c.id}
+                      className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 rounded-xl"
+                    >
+                      <span className="text-[#111827] dark:text-[#E5E7EB] tabular-nums">
+                        {c.claimedCount} eggs &bull; {formatDateTime(c.createdAt)}
+                      </span>
                       <StatusBadge status={c.status} />
                     </div>
                   ))}

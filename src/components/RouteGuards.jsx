@@ -9,13 +9,16 @@ export function RequireRole({ allowed, children }) {
 
   if (!isFirebaseConfigured) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="gold-card rounded-2xl p-8 max-w-md text-center">
-          <ShieldAlert className="w-10 h-10 text-[#E5B842] mx-auto mb-3" />
-          <h2 className="text-lg font-bold">Firebase Not Configured</h2>
-          <p className="text-sm text-slate-400 mt-2">
-            Add your Firebase Web App keys to <code>website/.env</code> to enable protected
-            portals.
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F8F8F5] dark:bg-[#0E1110]">
+        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-8 max-w-md text-center">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-amber-700 dark:text-amber-400 mx-auto mb-3">
+            <ShieldAlert className="w-5 h-5" strokeWidth={1.75} />
+          </div>
+          <h2 className="font-heading text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">
+            Firebase Not Configured
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF] mt-2">
+            Add your Firebase Web App keys to <code>.env</code> to enable protected portals.
           </p>
         </div>
       </div>
@@ -24,21 +27,20 @@ export function RequireRole({ allowed, children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-10 h-10 rounded-full border-4 border-[#D4AF37] border-t-transparent animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F8F8F5] dark:bg-[#0E1110]">
+        <div className="w-9 h-9 rounded-full border-[3px] border-[#1B3B2B] dark:border-[#2E6F40] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   if (!firebaseUser) {
-    return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 
   if (allowed.includes(roleType)) {
     return children;
   }
 
-  // User signed in under a different role: redirect cleanly to their portal
   const target = dashboardPathForRole(userProfile?.role);
   if (target !== location.pathname) {
     return <Navigate to={target} replace />;

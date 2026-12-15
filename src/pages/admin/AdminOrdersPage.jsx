@@ -7,7 +7,13 @@ import {
   subscribeCollection,
   updateOrderWorkflow,
 } from '../../services/farmService';
-import { formatDateTime, formatInt, formatLkr, mapFirestoreError, parseDate } from '../../utils/farmHelpers';
+import {
+  formatDateTime,
+  formatInt,
+  formatLkr,
+  mapFirestoreError,
+  parseDate,
+} from '../../utils/farmHelpers';
 
 export default function AdminOrdersPage() {
   const { showSuccess, showError } = useToast();
@@ -76,24 +82,31 @@ export default function AdminOrdersPage() {
     }
   };
 
+  const pendingClaimsCount = claims.filter(
+    (c) => String(c.status || 'pending').toLowerCase() === 'pending'
+  ).length;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">
+          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
             Commercial Orders &amp; Egg Bag Fulfillment
-          </h1>
-          <p className="text-sm text-slate-400">
-            Process shop wholesale orders (Pending &rarr; Accepted &rarr; Dispatched &rarr; Delivered) and Egg Bag rewards.
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+            Process shop wholesale orders (Pending &rarr; Accepted &rarr; Dispatched &rarr;
+            Delivered) and Egg Bag rewards.
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setTab('orders')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold ${
-              tab === 'orders' ? 'bg-[#D4AF37] text-[#071229]' : 'border border-white/15 text-slate-300'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              tab === 'orders'
+                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
+                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
             }`}
           >
             Shop Orders ({orders.length})
@@ -101,19 +114,21 @@ export default function AdminOrdersPage() {
           <button
             type="button"
             onClick={() => setTab('egg_bags')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold ${
-              tab === 'egg_bags' ? 'bg-[#198754] text-white' : 'border border-white/15 text-slate-300'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              tab === 'egg_bags'
+                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
+                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
             }`}
           >
-            Egg Bag Claims (
-            {claims.filter((c) => String(c.status || 'pending').toLowerCase() === 'pending').length}
-            )
+            Egg Bag Claims ({pendingClaimsCount})
           </button>
           <button
             type="button"
             onClick={() => setTab('bulk')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold ${
-              tab === 'bulk' ? 'bg-[#D4AF37] text-[#071229]' : 'border border-white/15 text-slate-300'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              tab === 'bulk'
+                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
+                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
             }`}
           >
             Legacy Bulk ({bulkOrders.length})
@@ -129,10 +144,10 @@ export default function AdminOrdersPage() {
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#D4AF37] text-[#071229] font-bold'
-                    : 'bg-[#16264C] text-slate-300 border border-white/10'
+                    ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-[#2E6F40] dark:border-[#2E6F40]'
+                    : 'bg-white dark:bg-[#161B19] text-[#525856] dark:text-[#9CA3AF] border-[#E5E7E2] dark:border-[#262E2B]'
                 }`}
               >
                 {st}
@@ -143,26 +158,30 @@ export default function AdminOrdersPage() {
           {loading ? (
             <LoadingSkeleton rows={4} />
           ) : filteredOrders.length === 0 ? (
-            <EmptyState icon={Package} title="No Matching Orders" subtitle="Orders from Commercial Shops appear here in real time." />
+            <EmptyState
+              icon={Package}
+              title="No Matching Orders"
+              subtitle="Orders from Commercial Shops appear here in real time."
+            />
           ) : (
             <div className="space-y-3">
               {filteredOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="gold-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4"
+                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 flex flex-wrap items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-base font-bold text-white">
+                      <span className="font-heading text-base font-bold text-[#111827] dark:text-white">
                         {o.shopName || o.customerName}
                       </span>
                       <StatusBadge status={o.status} />
                     </div>
-                    <div className="text-xs text-slate-300">
-                      <strong>{formatInt(o.quantity)} eggs</strong> &bull; {formatLkr(o.totalPrice)} &bull;{' '}
-                      {o.shopAddress || 'No address'}
+                    <div className="text-xs text-[#111827] dark:text-[#E5E7EB] tabular-nums">
+                      <strong>{formatInt(o.quantity)} eggs</strong> &bull;{' '}
+                      {formatLkr(o.totalPrice)} &bull; {o.shopAddress || 'No address'}
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF] tabular-nums">
                       #{o.id.slice(0, 8)} &bull; {o.customerPhone || 'No phone'} &bull;{' '}
                       {formatDateTime(o.timestamp)}
                     </div>
@@ -175,18 +194,18 @@ export default function AdminOrdersPage() {
                           type="button"
                           disabled={busyId === o.id}
                           onClick={() => handleTransition(o, 'Accepted')}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold px-3.5 py-2 text-xs"
+                          className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
                         >
-                          <Check className="w-3.5 h-3.5" />
+                          <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Accept
                         </button>
                         <button
                           type="button"
                           disabled={busyId === o.id}
                           onClick={() => handleTransition(o, 'Rejected')}
-                          className="inline-flex items-center gap-1 rounded-xl border border-red-500/50 text-red-300 hover:bg-red-500/10 font-bold px-3.5 py-2 text-xs"
+                          className="inline-flex items-center gap-1 rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-semibold px-3.5 py-2 text-xs cursor-pointer"
                         >
-                          <X className="w-3.5 h-3.5" />
+                          <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Reject
                         </button>
                       </>
@@ -196,9 +215,9 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === o.id}
                         onClick={() => handleTransition(o, 'Dispatched')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold px-3.5 py-2 text-xs"
+                        className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
                       >
-                        <Truck className="w-3.5 h-3.5" />
+                        <Truck className="w-3.5 h-3.5" strokeWidth={1.75} />
                         Dispatch
                       </button>
                     )}
@@ -207,9 +226,9 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === o.id}
                         onClick={() => handleTransition(o, 'Delivered')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-[#D4AF37] text-[#071229] font-extrabold px-3.5 py-2 text-xs"
+                        className="inline-flex items-center gap-1 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
                       >
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                         Mark Delivered (+Loyalty)
                       </button>
                     )}
@@ -225,7 +244,7 @@ export default function AdminOrdersPage() {
         <div className="space-y-4">
           <label
             htmlFor="admin-deduct-egg-bag-inv"
-            className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-200 gold-card px-4 py-2.5 rounded-xl cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5 rounded-xl cursor-pointer"
           >
             <input
               id="admin-deduct-egg-bag-inv"
@@ -233,13 +252,17 @@ export default function AdminOrdersPage() {
               type="checkbox"
               checked={deductInv}
               onChange={(e) => setDeductInv(e.target.checked)}
-              className="accent-[#22C55E]"
+              className="accent-[#1B3B2B]"
             />
             Also deduct claimed eggs from live farm inventory when fulfilling
           </label>
 
           {claims.length === 0 ? (
-            <EmptyState icon={Gift} title="No Egg Bag Claims" subtitle="Customer loyalty claims will appear here." />
+            <EmptyState
+              icon={Gift}
+              title="No Egg Bag Claims"
+              subtitle="Customer loyalty claims will appear here."
+            />
           ) : (
             <div className="space-y-3">
               {claims.map((c) => {
@@ -247,14 +270,16 @@ export default function AdminOrdersPage() {
                 return (
                   <div
                     key={c.id}
-                    className="gold-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4"
+                    className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-white">{c.customerName}</span>
+                        <span className="font-heading font-bold text-[#111827] dark:text-white">
+                          {c.customerName}
+                        </span>
                         <StatusBadge status={c.status} />
                       </div>
-                      <div className="text-xs text-[#E5B842] font-semibold mt-1">
+                      <div className="text-xs text-[#16A34A] dark:text-[#4ADE80] font-semibold mt-1 tabular-nums">
                         {formatInt(c.claimedCount)} Free Eggs &bull; {formatDateTime(c.createdAt)}
                       </div>
                     </div>
@@ -263,7 +288,7 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => handleFulfillClaim(c)}
-                        className="rounded-xl bg-[#198754] hover:bg-[#22C55E] text-white font-bold px-4 py-2 text-xs"
+                        className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2 text-xs cursor-pointer"
                       >
                         Mark Fulfilled
                       </button>
@@ -282,10 +307,13 @@ export default function AdminOrdersPage() {
             <EmptyState icon={Package} title="No Legacy Bulk Orders" />
           ) : (
             bulkOrders.map((b) => (
-              <div key={b.id} className="gold-card rounded-2xl p-4 flex items-center justify-between text-xs">
+              <div
+                key={b.id}
+                className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex items-center justify-between text-xs"
+              >
                 <div>
-                  <span className="font-bold text-white">{b.clientName}</span>
-                  <span className="text-slate-400">
+                  <span className="font-bold text-[#111827] dark:text-white">{b.clientName}</span>
+                  <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
                     {' '}
                     &bull; {formatInt(b.eggQuantity)} eggs &bull; {formatLkr(b.totalPrice)}
                   </span>

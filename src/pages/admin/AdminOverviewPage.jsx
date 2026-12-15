@@ -21,11 +21,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useTheme } from '../../context/ThemeContext';
 import { StatCard, StatusBadge } from '../../components/CommonUI';
 import { subscribeCollection, subscribeDoc } from '../../services/farmService';
 import { formatDateTime, formatInt, formatLkr, parseDate } from '../../utils/farmHelpers';
 
 export default function AdminOverviewPage() {
+  const { isDark } = useTheme();
   const [metrics, setMetrics] = useState(null);
   const [inventory, setInventory] = useState(null);
   const [ledger, setLedger] = useState([]);
@@ -33,6 +35,7 @@ export default function AdminOverviewPage() {
   const [orders, setOrders] = useState([]);
   const [claims, setClaims] = useState([]);
   const [users, setUsers] = useState([]);
+  const [holders, setHolders] = useState([]);
   const [chats, setChats] = useState([]);
   const [inquiries, setInquiries] = useState([]);
   const [activities, setActivities] = useState([]);
@@ -46,6 +49,7 @@ export default function AdminOverviewPage() {
       subscribeCollection('orders', setOrders),
       subscribeCollection('egg_bag_claims', setClaims),
       subscribeCollection('users', setUsers),
+      subscribeCollection('shareholders', setHolders),
       subscribeCollection('support_chats', setChats),
       subscribeCollection('web_inquiries', setInquiries, () => {}),
       subscribeCollection('activity_logs', (list) => {
@@ -84,14 +88,15 @@ export default function AdminOverviewPage() {
   const pendingClaims = claims.filter(
     (c) => String(c.status || 'pending').toLowerCase() === 'pending'
   ).length;
-  const customerCount = users.filter((u) => {
+  const activeHolderUids = new Set(holders.filter((h) => h.status === 'active').map((h) => h.id));
+  const pendingShareholders = users.filter((u) => {
     const r = String(u.role || '').toLowerCase();
-    return r.includes('customer');
+    const st = String(u.status || '').toLowerCase();
+    return r === 'shareholder' && !activeHolderUids.has(u.id) && st !== 'rejected' && st !== 'active';
   }).length;
   const unreadChats = chats.reduce((acc, c) => acc + Number(c.unreadByAdmin || 0), 0);
   const newInquiries = inquiries.filter((i) => (i.status || 'new') === 'new').length;
 
-  // 7-day chart buckets
   const chartData = useMemo(() => {
     const days = [];
     const now = new Date();
@@ -127,13 +132,25 @@ export default function AdminOverviewPage() {
     return days;
   }, [eggLogs, ledger]);
 
+  const gridStroke = isDark ? '#262E2B' : '#E5E7E2';
+  const axisStroke = isDark ? '#9CA3AF' : '#525856';
+  const tooltipStyle = {
+    backgroundColor: isDark ? '#161B19' : '#FFFFFF',
+    border: `1px solid ${isDark ? '#262E2B' : '#E5E7E2'}`,
+    borderRadius: '12px',
+    color: isDark ? '#F3F4F6' : '#111827',
+    fontSize: '12px',
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Executive Command Center</h1>
-          <p className="text-sm text-slate-400">
-            Real-time telemetry across Wimalasooriya Farms operations, orders &amp; loyalty.
+          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+            Executive Command Center
+          </h2>
+          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+            Real-time telemetry across Wimalasooriya Farms operations, orders &amp; equity.
           </p>
         </div>
       </div>
@@ -145,7 +162,7 @@ export default function AdminOverviewPage() {
           label="Live Egg Stock"
           value={formatInt(liveEggs)}
           sub={`Rate: ${formatLkr(metrics?.unitEggPrice || 40)} / egg`}
-          accent="gold"
+          accent="forest"
         />
         <StatCard
           icon={Bird}
@@ -165,86 +182,114 @@ export default function AdminOverviewPage() {
           icon={ShoppingCart}
           label="Pending Orders"
           value={pendingOrders}
-          sub={<Link to="/admin/orders" className="text-[#E5B842] hover:underline">Manage Orders &rarr;</Link>}
-          accent={pendingOrders > 0 ? 'gold' : 'sky'}
+          sub={
+            <Link
+              to="/admin/orders"
+              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+            >
+              Manage Orders &rarr;
+            </Link>
+          }
+          accent={pendingOrders > 0 ? 'amber' : 'forest'}
         />
         <StatCard
           icon={Gift}
           label="Egg Bag Claims"
           value={pendingClaims}
-          sub={<Link to="/admin/orders" className="text-emerald-400 hover:underline">Fulfill Claims &rarr;</Link>}
+          sub={
+            <Link
+              to="/admin/orders"
+              className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline"
+            >
+              Fulfill Claims &rarr;
+            </Link>
+          }
           accent="emerald"
         />
         <StatCard
           icon={UserCheck}
-          label="Commercial Shops"
-          value={formatInt(customerCount)}
-          sub={<Link to="/admin/customers" className="text-[#E5B842] hover:underline">Manage Shops &rarr;</Link>}
-          accent="gold"
+          label="Pending Shareholders"
+          value={pendingShareholders}
+          sub={
+            <Link
+              to="/admin/shareholders"
+              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+            >
+              Review Approvals &rarr;
+            </Link>
+          }
+          accent={pendingShareholders > 0 ? 'amber' : 'forest'}
         />
         <StatCard
           icon={MessageSquare}
           label="Unread Support Chats"
           value={unreadChats}
-          sub={<Link to="/admin/chat" className="text-sky-400 hover:underline">Open Inbox &rarr;</Link>}
-          accent="sky"
+          sub={
+            <Link
+              to="/admin/chat"
+              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+            >
+              Open Inbox &rarr;
+            </Link>
+          }
+          accent="forest"
         />
         <StatCard
           icon={Inbox}
           label="New Web Inquiries"
           value={newInquiries}
-          sub={<Link to="/admin/inquiries" className="text-emerald-400 hover:underline">View Inquiries &rarr;</Link>}
-          accent={newInquiries > 0 ? 'gold' : 'sky'}
+          sub={
+            <Link
+              to="/admin/inquiries"
+              className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline"
+            >
+              View Inquiries &rarr;
+            </Link>
+          }
+          accent={newInquiries > 0 ? 'amber' : 'forest'}
         />
       </div>
 
       {/* Charts Row */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="gold-card rounded-2xl p-5">
-          <h2 className="text-base font-bold text-white mb-4">
+        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
             7-Day Egg Production vs. Sales
-          </h2>
+          </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                <XAxis dataKey="label" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0B1B3D',
-                    border: '1px solid rgba(212,175,55,0.4)',
-                    borderRadius: '12px',
-                  }}
-                />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
+                <XAxis dataKey="label" stroke={axisStroke} fontSize={11} />
+                <YAxis stroke={axisStroke} fontSize={11} />
+                <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="produced" name="Collected" fill="#22C55E" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="sold" name="Sold" fill="#E5B842" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="produced"
+                  name="Collected"
+                  fill={isDark ? '#2E6F40' : '#1B3B2B'}
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar dataKey="sold" name="Sold" fill="#C58917" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="gold-card rounded-2xl p-5">
-          <h2 className="text-base font-bold text-white mb-4">
+        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
             7-Day Income vs. Expenses (LKR)
-          </h2>
+          </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                <XAxis dataKey="label" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0B1B3D',
-                    border: '1px solid rgba(212,175,55,0.4)',
-                    borderRadius: '12px',
-                  }}
-                />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
+                <XAxis dataKey="label" stroke={axisStroke} fontSize={11} />
+                <YAxis stroke={axisStroke} fontSize={11} />
+                <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="income" name="Income" fill="#10B981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="expense" name="Expenses" fill="#EF4444" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="income" name="Income" fill="#4A7C59" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="expense" name="Expenses" fill="#DC2626" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -252,24 +297,39 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Recent Activity Logs */}
-      <div className="gold-card rounded-2xl p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Activity className="w-5 h-5 text-[#E5B842]" />
-          <h2 className="text-base font-bold text-white">Recent Audit Activity Logs</h2>
+          <Activity
+            className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]"
+            strokeWidth={1.75}
+          />
+          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+            Recent Audit Activity Logs
+          </h3>
         </div>
         {activities.length === 0 ? (
-          <p className="text-xs text-slate-400">No audit entries logged yet.</p>
+          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+            No audit entries logged yet.
+          </p>
         ) : (
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-[#E5E7E2] dark:divide-[#262E2B]">
             {activities.map((a) => (
-              <div key={a.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div
+                key={a.id}
+                className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
                 <div>
-                  <span className="font-bold text-white">{a.title}</span>
-                  <span className="text-slate-400"> — {a.description}</span>
+                  <span className="font-bold text-[#111827] dark:text-white">{a.title}</span>
+                  <span className="text-[#525856] dark:text-[#9CA3AF]">
+                    {' '}
+                    &mdash; {a.description}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <StatusBadge status={a.category} />
-                  <span className="text-slate-400">{formatDateTime(a.createdAt)}</span>
+                  <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                    {formatDateTime(a.createdAt)}
+                  </span>
                 </div>
               </div>
             ))}
