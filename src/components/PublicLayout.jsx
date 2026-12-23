@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
   LayoutDashboard,
@@ -26,6 +26,19 @@ const NAV_LINKS = [
 export default function PublicLayout({ children }) {
   const { firebaseUser, userProfile, roleType, isAdmin, loading, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const isHome = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
+  const useFloatingGlass = isHome && !scrolled;
 
   const showAdminApps = !loading && Boolean(firebaseUser) && isAdmin === true;
   const navLinks = NAV_LINKS.map((item) =>
@@ -79,17 +92,41 @@ export default function PublicLayout({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F8F5] text-[#111827] dark:bg-[#0E1110] dark:text-[#F3F4F6]">
-      {/* Sticky Single-Line Navbar */}
-      <header className="sticky top-0 z-40 h-16 bg-[#F8F8F5]/95 dark:bg-[#0E1110]/95 backdrop-blur border-b border-[#E5E7E2] dark:border-[#262E2B]">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      {/* Navbar: Floating Dark-Glass on Home Top -> Frosted Alabaster/Obsidian on Scroll & Inner Pages */}
+      <header
+        className={
+          useFloatingGlass
+            ? 'fixed top-0 inset-x-0 z-40 px-4 sm:px-6 lg:px-8 transition-all duration-200'
+            : `${
+                isHome ? 'fixed top-0 inset-x-0' : 'sticky top-0'
+              } z-40 h-16 bg-[#F8F8F5]/95 dark:bg-[#0E1110]/95 backdrop-blur border-b border-[#E5E7E2] dark:border-[#262E2B] transition-all duration-200`
+        }
+      >
+        <div
+          className={
+            useFloatingGlass
+              ? 'max-w-7xl mx-auto mt-4 px-5 h-16 rounded-2xl bg-[#16211B]/55 backdrop-blur-md border border-white/15 flex items-center justify-between gap-4'
+              : 'max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4'
+          }
+        >
           {/* Left: Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <img
               src="/logo.png"
               alt="Wimalasooriya Farms"
-              className="w-8 h-8 rounded-full object-cover border border-[#E5E7E2] dark:border-[#262E2B]"
+              className={`w-8 h-8 rounded-full object-cover border ${
+                useFloatingGlass
+                  ? 'border-white/25'
+                  : 'border-[#E5E7E2] dark:border-[#262E2B]'
+              }`}
             />
-            <span className="font-heading text-base font-extrabold tracking-tight text-[#12231B] dark:text-[#F9FAFB] whitespace-nowrap">
+            <span
+              className={`font-heading text-base font-extrabold tracking-tight whitespace-nowrap ${
+                useFloatingGlass
+                  ? 'text-white'
+                  : 'text-[#12231B] dark:text-[#F9FAFB]'
+              }`}
+            >
               Wimalasooriya Farms
             </span>
           </Link>
@@ -101,11 +138,17 @@ export default function PublicLayout({ children }) {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `text-sm font-medium whitespace-nowrap transition py-1 border-b-2 ${
-                    isActive
-                      ? 'text-[#1B3B2B] dark:text-[#86EFAC] border-[#1B3B2B] dark:border-[#2E6F40] font-semibold'
-                      : 'text-[#525856] dark:text-[#9CA3AF] border-transparent hover:text-[#111827] dark:hover:text-white'
-                  }`
+                  useFloatingGlass
+                    ? `text-sm font-medium whitespace-nowrap transition py-1 border-b-2 ${
+                        isActive
+                          ? 'text-white border-white font-semibold'
+                          : 'text-white/85 border-transparent hover:text-white'
+                      }`
+                    : `text-sm font-medium whitespace-nowrap transition py-1 border-b-2 ${
+                        isActive
+                          ? 'text-[#1B3B2B] dark:text-[#86EFAC] border-[#1B3B2B] dark:border-[#2E6F40] font-semibold'
+                          : 'text-[#525856] dark:text-[#9CA3AF] border-transparent hover:text-[#111827] dark:hover:text-white'
+                      }`
                 }
               >
                 {item.label}
@@ -115,14 +158,18 @@ export default function PublicLayout({ children }) {
 
           {/* Right: Theme Toggle + CTA + User Account Dropdown */}
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
-            <ThemeToggle />
+            <ThemeToggle variant={useFloatingGlass ? 'glass' : 'default'} />
 
             {firebaseUser ? (
               <>
                 <button
                   type="button"
                   onClick={() => navigate(dashTarget)}
-                  className="rounded-lg bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white text-sm font-semibold px-4 py-2 whitespace-nowrap transition cursor-pointer"
+                  className={
+                    useFloatingGlass
+                      ? 'rounded-lg bg-white hover:bg-[#F3F4F2] text-[#111C16] text-sm font-semibold px-4 py-2 whitespace-nowrap transition cursor-pointer'
+                      : 'rounded-lg bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white text-sm font-semibold px-4 py-2 whitespace-nowrap transition cursor-pointer'
+                  }
                 >
                   Open Dashboard
                 </button>
@@ -131,21 +178,47 @@ export default function PublicLayout({ children }) {
                   <button
                     type="button"
                     onClick={() => setAccountMenuOpen((o) => !o)}
-                    className="flex items-center gap-2.5 rounded-xl pl-1.5 pr-2.5 py-1 hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] transition cursor-pointer"
+                    className={`flex items-center gap-2.5 rounded-xl pl-1.5 pr-2.5 py-1 transition cursor-pointer ${
+                      useFloatingGlass
+                        ? 'hover:bg-white/10 text-white'
+                        : 'hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]'
+                    }`}
                   >
-                    <span className="w-8 h-8 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-center text-xs font-bold text-[#1B3B2B] dark:text-[#86EFAC]">
+                    <span
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs font-bold ${
+                        useFloatingGlass
+                          ? 'bg-white/15 border-white/25 text-white'
+                          : 'bg-[#F3F4F2] dark:bg-[#1D2421] border-[#E5E7E2] dark:border-[#262E2B] text-[#1B3B2B] dark:text-[#86EFAC]'
+                      }`}
+                    >
                       {avatarInitial}
                     </span>
                     <span className="text-left leading-tight">
-                      <span className="block text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] whitespace-nowrap">
+                      <span
+                        className={`block text-xs font-semibold whitespace-nowrap ${
+                          useFloatingGlass
+                            ? 'text-white'
+                            : 'text-[#111827] dark:text-[#F9FAFB]'
+                        }`}
+                      >
                         {displayName}
                       </span>
-                      <span className="block text-[11px] text-[#525856] dark:text-[#9CA3AF] whitespace-nowrap">
+                      <span
+                        className={`block text-[11px] whitespace-nowrap ${
+                          useFloatingGlass
+                            ? 'text-white/70'
+                            : 'text-[#525856] dark:text-[#9CA3AF]'
+                        }`}
+                      >
                         {roleLabel}
                       </span>
                     </span>
                     <ChevronDown
-                      className="w-3.5 h-3.5 text-[#525856] dark:text-[#9CA3AF]"
+                      className={`w-3.5 h-3.5 ${
+                        useFloatingGlass
+                          ? 'text-white/75'
+                          : 'text-[#525856] dark:text-[#9CA3AF]'
+                      }`}
                       strokeWidth={1.75}
                     />
                   </button>
@@ -168,7 +241,10 @@ export default function PublicLayout({ children }) {
                         }}
                         className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]"
                       >
-                        <LayoutDashboard className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+                        <LayoutDashboard
+                          className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC]"
+                          strokeWidth={1.75}
+                        />
                         Open Dashboard
                       </button>
                       <button
@@ -179,7 +255,10 @@ export default function PublicLayout({ children }) {
                         }}
                         className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]"
                       >
-                        <User className="w-3.5 h-3.5 text-[#525856] dark:text-[#9CA3AF]" strokeWidth={1.75} />
+                        <User
+                          className="w-3.5 h-3.5 text-[#525856] dark:text-[#9CA3AF]"
+                          strokeWidth={1.75}
+                        />
                         Loyalty Profile
                       </button>
                       <div className="my-1 border-t border-[#E5E7E2] dark:border-[#262E2B]" />
@@ -202,13 +281,21 @@ export default function PublicLayout({ children }) {
               <>
                 <Link
                   to="/register"
-                  className="rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#161B19] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] text-[#111827] dark:text-[#F3F4F6] text-sm font-medium px-3.5 py-2 whitespace-nowrap transition"
+                  className={
+                    useFloatingGlass
+                      ? 'rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white text-sm font-medium px-3.5 py-2 whitespace-nowrap transition'
+                      : 'rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#161B19] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] text-[#111827] dark:text-[#F3F4F6] text-sm font-medium px-3.5 py-2 whitespace-nowrap transition'
+                  }
                 >
                   Create Account
                 </Link>
                 <Link
                   to="/login"
-                  className="rounded-lg bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white text-sm font-semibold px-4 py-2 whitespace-nowrap transition"
+                  className={
+                    useFloatingGlass
+                      ? 'rounded-lg bg-white hover:bg-[#F3F4F2] text-[#111C16] text-sm font-semibold px-4 py-2 whitespace-nowrap transition'
+                      : 'rounded-lg bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white text-sm font-semibold px-4 py-2 whitespace-nowrap transition'
+                  }
                 >
                   Partner Portal
                 </Link>
@@ -218,12 +305,16 @@ export default function PublicLayout({ children }) {
 
           {/* Mobile Menu Trigger */}
           <div className="flex md:hidden items-center gap-2">
-            <ThemeToggle />
+            <ThemeToggle variant={useFloatingGlass ? 'glass' : 'default'} />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="p-2 rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#161B19] text-[#111827] dark:text-white"
+              className={
+                useFloatingGlass
+                  ? 'p-2 rounded-lg border border-white/20 bg-white/10 text-white'
+                  : 'p-2 rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#161B19] text-[#111827] dark:text-white'
+              }
             >
               <Menu className="w-5 h-5" strokeWidth={1.75} />
             </button>
@@ -432,7 +523,10 @@ export default function PublicLayout({ children }) {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#525856] dark:text-[#9CA3AF]">
               <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC] shrink-0 mt-0.5" strokeWidth={1.75} />
+                <MapPin
+                  className="w-3.5 h-3.5 text-[#1B3B2B] dark:text-[#86EFAC] shrink-0 mt-0.5"
+                  strokeWidth={1.75}
+                />
                 <span>{farmAddress} &bull; Matale / Wilgamuwa / Hettipola Corridor</span>
               </li>
               <li className="flex items-center gap-2">

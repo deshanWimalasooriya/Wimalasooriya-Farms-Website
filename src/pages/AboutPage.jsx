@@ -103,38 +103,50 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
-              Shed Capacity
-            </div>
-            <div className="font-heading text-2xl font-extrabold text-[#111827] dark:text-white mt-2 tabular-nums">
-              {formatInt(maxCapacity)} Hens
-            </div>
-            <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1">
-              Wilgamuwa Central Complex
-            </div>
+        <div className="lg:col-span-5 space-y-4">
+          <div className="rounded-2xl overflow-hidden border border-[#E5E7E2] dark:border-[#262E2B] bg-white dark:bg-[#161B19]">
+            <img
+              src="/farm-hero.jpeg"
+              loading="lazy"
+              decoding="async"
+              alt="Wimalasooriya Farms modular commercial layer sheds and feed silos in the Matale hills, Sri Lanka"
+              className="w-full h-56 sm:h-64 object-cover object-center block"
+            />
           </div>
-          <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
-              Active Flock
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
+                Shed Capacity
+              </div>
+              <div className="font-heading text-2xl font-extrabold text-[#111827] dark:text-white mt-2 tabular-nums">
+                {formatInt(maxCapacity)} Hens
+              </div>
+              <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1">
+                Wilgamuwa Central Complex
+              </div>
             </div>
-            <div className="font-heading text-2xl font-extrabold text-[#16A34A] dark:text-[#4ADE80] mt-2 tabular-nums">
-              {activeHens > 0 ? `${formatInt(activeHens)} Hens` : 'Live Sync'}
+            <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#525856] dark:text-[#9CA3AF]">
+                Active Flock
+              </div>
+              <div className="font-heading text-2xl font-extrabold text-[#16A34A] dark:text-[#4ADE80] mt-2 tabular-nums">
+                {activeHens > 0 ? `${formatInt(activeHens)} Hens` : 'Live Sync'}
+              </div>
+              <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1">
+                Audited flock ledger
+              </div>
             </div>
-            <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1">
-              Audited flock ledger
+            <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 col-span-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#1B3B2B] dark:text-[#86EFAC]">
+                <ClipboardCheck className="w-4 h-4" strokeWidth={1.75} />
+                Supply Hubs: Matale &bull; Wilgamuwa &bull; Hettipola
+              </div>
+              <p className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-2 leading-relaxed">
+                Every delivery vehicle maintains compliance tracking (insurance, revenue license,
+                fitness, and eco test dates) synchronized in our Fleet Logistics Console.
+              </p>
             </div>
-          </div>
-          <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 col-span-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#1B3B2B] dark:text-[#86EFAC]">
-              <ClipboardCheck className="w-4 h-4" strokeWidth={1.75} />
-              Supply Hubs: Matale &bull; Wilgamuwa &bull; Hettipola
-            </div>
-            <p className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-2 leading-relaxed">
-              Every delivery vehicle maintains compliance tracking (insurance, revenue license,
-              fitness, and eco test dates) synchronized in our Fleet Logistics Console.
-            </p>
           </div>
         </div>
       </div>
