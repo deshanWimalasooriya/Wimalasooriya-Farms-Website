@@ -97,13 +97,13 @@ export default function AdminLayout() {
 
   const headerMetrics = (
     <>
-      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[11px] font-semibold text-[#111827] dark:text-[#F3F4F6] tabular-nums">
+      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/85 text-[11px] font-semibold tabular-nums">
         Stock: {formatInt(liveEggs)} Eggs
       </span>
-      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[11px] font-semibold text-[#111827] dark:text-[#F3F4F6] tabular-nums">
+      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/85 text-[11px] font-semibold tabular-nums">
         Flock: {formatInt(activeHens)} Hens
       </span>
-      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[11px] font-semibold text-[#1B3B2B] dark:text-[#86EFAC] tabular-nums">
+      <span className="px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-300 text-[11px] font-semibold tabular-nums">
         Rate: {formatLkr(metrics?.unitEggPrice || 40)}
       </span>
     </>

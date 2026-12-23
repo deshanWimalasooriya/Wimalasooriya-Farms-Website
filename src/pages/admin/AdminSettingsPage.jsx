@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Save, Settings, Smartphone } from 'lucide-react';
+import CompanyLocationCard from '../../components/admin/CompanyLocationCard';
 import { useToast } from '../../context/ToastContext';
 import { saveMainFarmSettings, subscribeDoc } from '../../services/farmService';
 import { mapFirestoreError } from '../../utils/farmHelpers';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
+  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3.5 py-2.5 text-sm text-[#111827] dark:text-white placeholder:text-[#525856] dark:placeholder:text-white/40 outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60';
 
 export default function AdminSettingsPage() {
   const { showSuccess, showError } = useToast();
@@ -63,31 +64,37 @@ export default function AdminSettingsPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-6xl">
       <div>
-        <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
           Farm Settings &amp; Release Manager
         </h2>
-        <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+        <p className="text-sm text-[#525856] dark:text-white/65">
           Updates{' '}
-          <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-xs font-semibold text-[#1B3B2B] dark:text-[#86EFAC]">
+          <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-xs font-semibold text-[#1B3B2B] dark:text-emerald-300">
             farm_settings/main_settings
+          </code>{' '}
+          and{' '}
+          <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-xs font-semibold text-[#1B3B2B] dark:text-emerald-300">
+            farm_settings/companyLocation
           </code>{' '}
           across Admin, Customer, Shareholder, and Web platforms.
         </p>
       </div>
 
+      <CompanyLocationCard />
+
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
+        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
           <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Settings className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+            <Settings className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
             Company Profile &amp; Egg Pricing
           </h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="settings-company-name"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Company Name
               </label>
@@ -104,7 +111,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-contact-number"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Contact Hotline
               </label>
@@ -121,7 +128,7 @@ export default function AdminSettingsPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="settings-address"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Farm Address
               </label>
@@ -138,7 +145,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-unit-egg-price"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Default Unit Egg Price (LKR)
               </label>
@@ -157,7 +164,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-max-hen-capacity"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Max Hen Capacity
               </label>
@@ -175,16 +182,16 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
+        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
           <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-[#16A34A]" strokeWidth={1.75} />
+            <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
             Android APK Releases &amp; OTA Updater Links
           </h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="settings-admin-version"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Admin App Version
               </label>
@@ -201,7 +208,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-admin-url"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Admin APK Release URL
               </label>
@@ -219,7 +226,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-customer-version"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Customer App Version
               </label>
@@ -236,7 +243,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-customer-url"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Customer APK Download URL
               </label>
@@ -254,7 +261,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-shareholder-version"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Shareholder App Version
               </label>
@@ -271,7 +278,7 @@ export default function AdminSettingsPage() {
             <div>
               <label
                 htmlFor="settings-shareholder-url"
-                className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
               >
                 Shareholder APK Download URL
               </label>
@@ -290,7 +297,7 @@ export default function AdminSettingsPage() {
           <div>
             <label
               htmlFor="settings-release-notes"
-              className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+              className="block text-xs font-semibold text-[#111827] dark:text-white/85 mb-1.5"
             >
               Release Notes
             </label>
@@ -306,7 +313,7 @@ export default function AdminSettingsPage() {
 
           <label
             htmlFor="settings-force-update"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#111827] dark:text-[#E5E7EB] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#111827] dark:text-white/85 cursor-pointer"
           >
             <input
               id="settings-force-update"
@@ -314,7 +321,7 @@ export default function AdminSettingsPage() {
               type="checkbox"
               checked={form.forceAdminUpdate}
               onChange={(e) => setForm({ ...form, forceAdminUpdate: e.target.checked })}
-              className="accent-[#1B3B2B]"
+              className="accent-[#1B3B2B] dark:accent-emerald-400"
             />
             Require mandatory Admin App update
           </label>
@@ -323,7 +330,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-6 py-3 text-sm cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-6 py-3 text-sm shadow-lg cursor-pointer transition"
         >
           <Save className="w-4 h-4" strokeWidth={1.75} />
           {saving ? 'Saving Settings...' : 'Save All Settings'}

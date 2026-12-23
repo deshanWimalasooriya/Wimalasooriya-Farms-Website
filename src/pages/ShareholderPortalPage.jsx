@@ -34,7 +34,10 @@ import {
 import { db } from '../config/firebase';
 
 const inputCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2 text-xs text-[#111827] dark:text-white focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] outline-none transition';
+  'w-full rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 px-3.5 py-2 text-xs focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 outline-none transition';
+
+const glassCard =
+  'rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl';
 
 export default function ShareholderPortalPage() {
   const { userProfile, firebaseUser } = useAuth();
@@ -186,32 +189,32 @@ export default function ShareholderPortalPage() {
       <div className="space-y-6">
         {!isApproved ? (
           <div id="verification-status" className="grid lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-8 space-y-4">
+            <div className={`lg:col-span-7 ${glassCard} p-8 space-y-4`}>
               {userStatus === 'rejected' ? (
                 <>
-                  <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 flex items-center justify-center text-red-600 dark:text-red-400">
+                  <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 text-red-600 dark:bg-red-500/15 dark:border-red-400/25 dark:text-red-300 flex items-center justify-center">
                     <ShieldAlert className="w-6 h-6" strokeWidth={1.75} />
                   </div>
                   <h2 className="font-heading text-2xl font-extrabold text-[#111827] dark:text-white">
                     Registration Not Approved
                   </h2>
-                  <p className="text-sm text-[#525856] dark:text-[#9CA3AF] leading-relaxed">
+                  <p className="text-sm text-[#525856] dark:text-white/70 leading-relaxed">
                     Your shareholder application was marked as rejected by Administration. Please
                     reach out via Investor Support Chat if you need assistance.
                   </p>
                 </>
               ) : (
                 <>
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-amber-700 dark:text-amber-400">
+                  <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 dark:bg-[#D6B265]/15 dark:border-[#D6B265]/30 dark:text-[#D6B265] flex items-center justify-center">
                     <Clock className="w-6 h-6" strokeWidth={1.75} />
                   </div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 dark:bg-[#D6B265]/15 dark:border-[#D6B265]/30 dark:text-[#D6B265] text-xs font-bold">
                     PENDING ADMIN VERIFICATION
                   </div>
                   <h2 className="font-heading text-2xl font-extrabold text-[#111827] dark:text-white">
                     Awaiting Shareholder Approval
                   </h2>
-                  <p className="text-sm text-[#525856] dark:text-[#9CA3AF] leading-relaxed">
+                  <p className="text-sm text-[#525856] dark:text-white/70 leading-relaxed">
                     Thank you for registering with Wimalasooriya Farms. Once an Administrator
                     reviews and approves your account in the Admin Console, your equity portfolio
                     and dividend statements will unlock automatically in real time.
@@ -222,25 +225,25 @@ export default function ShareholderPortalPage() {
 
             <div
               id="pending-chat"
-              className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 flex flex-col h-[420px]"
+              className={`lg:col-span-5 ${glassCard} p-6 flex flex-col h-[420px]`}
             >
-              <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7E2] dark:border-[#262E2B]">
+              <div className="flex items-center gap-2 pb-3 border-b border-[#E3E7E1] dark:border-white/10">
                 <MessageSquare
-                  className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]"
+                  className="w-5 h-5 text-[#1B3B2B] dark:text-emerald-400"
                   strokeWidth={1.75}
                 />
                 <div>
                   <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                     Investor Relations Support
                   </h3>
-                  <p className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                  <p className="text-[11px] text-[#525856] dark:text-white/60">
                     Message Admin directly
                   </p>
                 </div>
               </div>
               <div className="flex-1 overflow-y-auto py-3 space-y-2.5">
                 {messages.length === 0 ? (
-                  <p className="text-xs text-[#525856] dark:text-[#9CA3AF] text-center pt-10">
+                  <p className="text-xs text-[#525856] dark:text-white/55 text-center pt-10">
                     No messages yet. Ask about onboarding or share allocations.
                   </p>
                 ) : (
@@ -251,8 +254,8 @@ export default function ShareholderPortalPage() {
                         <div
                           className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs ${
                             mine
-                              ? 'bg-[#1B3B2B] dark:bg-[#2E6F40] text-white'
-                              : 'bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-[#F3F4F6]'
+                              ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15] font-medium'
+                              : 'bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/12 dark:text-white'
                           }`}
                         >
                           <div className="font-bold text-[10px] opacity-75 mb-0.5">
@@ -267,7 +270,7 @@ export default function ShareholderPortalPage() {
               </div>
               <form
                 onSubmit={handleSendChat}
-                className="pt-3 border-t border-[#E5E7E2] dark:border-[#262E2B] flex gap-2"
+                className="pt-3 border-t border-[#E3E7E1] dark:border-white/10 flex gap-2"
               >
                 <label htmlFor="shareholder-pending-chat" className="sr-only">
                   Message Investor Desk
@@ -285,7 +288,7 @@ export default function ShareholderPortalPage() {
                   type="submit"
                   disabled={sendingChat}
                   aria-label="Send message"
-                  className="rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white px-3.5 py-2 cursor-pointer"
+                  className="rounded-xl bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15] px-3.5 py-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -294,7 +297,6 @@ export default function ShareholderPortalPage() {
           </div>
         ) : (
           <div id="equity-overview" className="space-y-6">
-            {/* Unlocked Shareholder Portfolio KPIs */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard
                 icon={PieChart}
@@ -327,20 +329,19 @@ export default function ShareholderPortalPage() {
             </div>
 
             <div className="grid lg:grid-cols-12 gap-6">
-              {/* Profit Logs & Payouts */}
               <div className="lg:col-span-7 space-y-6">
-                <div
-                  id="profit-logs"
-                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
-                >
+                <div id="profit-logs" className={`${glassCard} p-6 space-y-4`}>
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-[#16A34A]" strokeWidth={1.75} />
+                    <TrendingUp
+                      className="w-5 h-5 text-[#16A34A] dark:text-emerald-400"
+                      strokeWidth={1.75}
+                    />
                     <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                       Confirmed Profit Distributions
                     </h2>
                   </div>
                   {profitLogs.length === 0 ? (
-                    <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                    <p className="text-xs text-[#525856] dark:text-white/55">
                       No profit distributions published yet.
                     </p>
                   ) : (
@@ -348,13 +349,13 @@ export default function ShareholderPortalPage() {
                       {profitLogs.map((log) => (
                         <div
                           key={log.id}
-                          className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-3.5 flex items-center justify-between gap-3"
+                          className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 p-3.5 flex items-center justify-between gap-3"
                         >
                           <div>
                             <div className="text-sm font-bold text-[#111827] dark:text-white">
                               {log.periodLabel || log.id}
                             </div>
-                            <div className="text-xs text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                            <div className="text-xs text-[#525856] dark:text-white/60 tabular-nums">
                               Confirmed Profit: {formatLkr(log.confirmedProfit)} &bull; Pool:{' '}
                               {formatLkr(log.totalAllocatedInvestorPayout)}
                             </div>
@@ -366,13 +367,10 @@ export default function ShareholderPortalPage() {
                   )}
                 </div>
 
-                <div
-                  id="dividend-payouts"
-                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
-                >
+                <div id="dividend-payouts" className={`${glassCard} p-6 space-y-4`}>
                   <div className="flex items-center gap-2">
                     <DollarSign
-                      className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]"
+                      className="w-5 h-5 text-[#1B3B2B] dark:text-[#D6B265]"
                       strokeWidth={1.75}
                     />
                     <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
@@ -380,7 +378,7 @@ export default function ShareholderPortalPage() {
                     </h2>
                   </div>
                   {payouts.length === 0 ? (
-                    <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                    <p className="text-xs text-[#525856] dark:text-white/55">
                       No cycle payouts recorded for your account yet.
                     </p>
                   ) : (
@@ -388,18 +386,18 @@ export default function ShareholderPortalPage() {
                       {payouts.map((p) => (
                         <div
                           key={p.id}
-                          className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-3 flex items-center justify-between text-xs"
+                          className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 p-3 flex items-center justify-between text-xs"
                         >
                           <div>
                             <div className="font-bold text-[#111827] dark:text-white">
                               {p.periodLabel}
                             </div>
-                            <div className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                            <div className="text-[#525856] dark:text-white/60 tabular-nums">
                               {p.sharesSnapshot} shares ({Number(p.ownershipPct || 0).toFixed(2)}%)
                             </div>
                           </div>
                           <div className="flex items-center gap-2.5">
-                            <span className="font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                            <span className="font-bold text-[#16A34A] dark:text-emerald-400 tabular-nums">
                               {formatLkr(p.payoutAmountLkr)}
                             </span>
                             <StatusBadge status={p.status} />
@@ -411,16 +409,15 @@ export default function ShareholderPortalPage() {
                 </div>
               </div>
 
-              {/* Share Requests + Support Chat */}
               <div className="lg:col-span-5 space-y-6">
                 <form
                   id="share-requests"
                   onSubmit={handleSubmitShareRequest}
-                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-3.5"
+                  className={`${glassCard} p-6 space-y-3.5`}
                 >
                   <div className="flex items-center gap-2">
                     <PieChart
-                      className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]"
+                      className="w-5 h-5 text-[#1B3B2B] dark:text-[#D6B265]"
                       strokeWidth={1.75}
                     />
                     <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
@@ -437,7 +434,7 @@ export default function ShareholderPortalPage() {
                         name="requestType"
                         value={reqType}
                         onChange={(e) => setReqType(e.target.value)}
-                        className={inputCls}
+                        className={`${inputCls} dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white`}
                       >
                         <option value="buy_more">Buy More Shares</option>
                         <option value="buyback_exit">Buyback / Exit</option>
@@ -475,7 +472,7 @@ export default function ShareholderPortalPage() {
                   <button
                     type="submit"
                     disabled={submittingReq}
-                    className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
+                    className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
                   >
                     {submittingReq ? 'Submitting...' : 'Send Request to Admin'}
                   </button>
@@ -485,9 +482,9 @@ export default function ShareholderPortalPage() {
                       {requests.map((r) => (
                         <div
                           key={r.id}
-                          className="flex items-center justify-between text-[11px] bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 rounded-lg"
+                          className="flex items-center justify-between text-[11px] bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 px-3 py-2 rounded-lg"
                         >
-                          <span className="text-[#111827] dark:text-[#E5E7EB]">
+                          <span className="text-[#111827] dark:text-white/85">
                             {r.requestType === 'buy_more' ? 'Buy' : 'Sell'} {r.requestedShares} sh
                             &bull; {formatDateTime(r.createdAt)}
                           </span>
@@ -500,11 +497,11 @@ export default function ShareholderPortalPage() {
 
                 <div
                   id="investor-chat"
-                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 flex flex-col h-[340px]"
+                  className={`${glassCard} p-5 flex flex-col h-[340px]`}
                 >
-                  <div className="flex items-center gap-2 pb-2.5 border-b border-[#E5E7E2] dark:border-[#262E2B]">
+                  <div className="flex items-center gap-2 pb-2.5 border-b border-[#E3E7E1] dark:border-white/10">
                     <MessageSquare
-                      className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]"
+                      className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400"
                       strokeWidth={1.75}
                     />
                     <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
@@ -522,8 +519,8 @@ export default function ShareholderPortalPage() {
                           <div
                             className={`max-w-[82%] rounded-2xl px-3 py-1.5 text-xs ${
                               mine
-                                ? 'bg-[#1B3B2B] dark:bg-[#2E6F40] text-white'
-                                : 'bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-[#F3F4F6]'
+                                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15] font-medium'
+                                : 'bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/12 dark:text-white'
                             }`}
                           >
                             <div className="font-bold text-[10px] opacity-75">{m.senderName}</div>
@@ -535,7 +532,7 @@ export default function ShareholderPortalPage() {
                   </div>
                   <form
                     onSubmit={handleSendChat}
-                    className="pt-2 border-t border-[#E5E7E2] dark:border-[#262E2B] flex gap-2"
+                    className="pt-2 border-t border-[#E3E7E1] dark:border-white/10 flex gap-2"
                   >
                     <label htmlFor="shareholder-chat-msg" className="sr-only">
                       Support Message
@@ -553,7 +550,7 @@ export default function ShareholderPortalPage() {
                       type="submit"
                       disabled={sendingChat}
                       aria-label="Send message"
-                      className="rounded-xl bg-[#1B3B2B] dark:bg-[#2E6F40] text-white px-3 py-2 cursor-pointer"
+                      className="rounded-xl bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15] px-3 py-2 cursor-pointer"
                     >
                       <Send className="w-4 h-4" strokeWidth={1.75} />
                     </button>

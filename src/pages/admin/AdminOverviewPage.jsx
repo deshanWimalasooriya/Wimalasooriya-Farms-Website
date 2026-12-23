@@ -132,13 +132,13 @@ export default function AdminOverviewPage() {
     return days;
   }, [eggLogs, ledger]);
 
-  const gridStroke = isDark ? '#262E2B' : '#E5E7E2';
-  const axisStroke = isDark ? '#9CA3AF' : '#525856';
+  const gridStroke = isDark ? 'rgba(255,255,255,0.08)' : '#E3E7E1';
+  const axisStroke = isDark ? 'rgba(255,255,255,0.55)' : '#525856';
   const tooltipStyle = {
-    backgroundColor: isDark ? '#161B19' : '#FFFFFF',
-    border: `1px solid ${isDark ? '#262E2B' : '#E5E7E2'}`,
+    backgroundColor: isDark ? '#121C16' : '#FFFFFF',
+    border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #E3E7E1',
     borderRadius: '12px',
-    color: isDark ? '#F3F4F6' : '#111827',
+    color: isDark ? '#FFFFFF' : '#111827',
     fontSize: '12px',
   };
 
@@ -146,10 +146,10 @@ export default function AdminOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
             Executive Command Center
           </h2>
-          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+          <p className="text-sm text-[#525856] dark:text-white/65">
             Real-time telemetry across Wimalasooriya Farms operations, orders &amp; equity.
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/orders"
-              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
             >
               Manage Orders &rarr;
             </Link>
@@ -199,7 +199,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/orders"
-              className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline"
+              className="text-[#16A34A] dark:text-emerald-400 font-semibold hover:underline"
             >
               Fulfill Claims &rarr;
             </Link>
@@ -213,7 +213,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/shareholders"
-              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
             >
               Review Approvals &rarr;
             </Link>
@@ -227,7 +227,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/chat"
-              className="text-[#1B3B2B] dark:text-[#86EFAC] font-semibold hover:underline"
+              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
             >
               Open Inbox &rarr;
             </Link>
@@ -241,7 +241,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/inquiries"
-              className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline"
+              className="text-[#16A34A] dark:text-emerald-400 font-semibold hover:underline"
             >
               View Inquiries &rarr;
             </Link>
@@ -252,7 +252,7 @@ export default function AdminOverviewPage() {
 
       {/* Charts Row */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5">
           <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
             7-Day Egg Production vs. Sales
           </h3>
@@ -267,16 +267,21 @@ export default function AdminOverviewPage() {
                 <Bar
                   dataKey="produced"
                   name="Collected"
-                  fill={isDark ? '#2E6F40' : '#1B3B2B'}
+                  fill={isDark ? '#34D399' : '#1B3B2B'}
                   radius={[4, 4, 0, 0]}
                 />
-                <Bar dataKey="sold" name="Sold" fill="#C58917" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="sold"
+                  name="Sold"
+                  fill={isDark ? '#D6B265' : '#C58917'}
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5">
+        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5">
           <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
             7-Day Income vs. Expenses (LKR)
           </h3>
@@ -288,8 +293,18 @@ export default function AdminOverviewPage() {
                 <YAxis stroke={axisStroke} fontSize={11} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="income" name="Income" fill="#4A7C59" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="expense" name="Expenses" fill="#DC2626" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="income"
+                  name="Income"
+                  fill={isDark ? '#34D399' : '#1B3B2B'}
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar
+                  dataKey="expense"
+                  name="Expenses"
+                  fill={isDark ? '#F87171' : '#DC2626'}
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -297,10 +312,10 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Recent Activity Logs */}
-      <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Activity
-            className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]"
+            className="w-5 h-5 text-[#1B3B2B] dark:text-emerald-400"
             strokeWidth={1.75}
           />
           <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
@@ -308,11 +323,11 @@ export default function AdminOverviewPage() {
           </h3>
         </div>
         {activities.length === 0 ? (
-          <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+          <p className="text-xs text-[#525856] dark:text-white/55">
             No audit entries logged yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#E5E7E2] dark:divide-[#262E2B]">
+          <div className="divide-y divide-[#E3E7E1] dark:divide-white/10">
             {activities.map((a) => (
               <div
                 key={a.id}
@@ -320,14 +335,14 @@ export default function AdminOverviewPage() {
               >
                 <div>
                   <span className="font-bold text-[#111827] dark:text-white">{a.title}</span>
-                  <span className="text-[#525856] dark:text-[#9CA3AF]">
+                  <span className="text-[#525856] dark:text-white/65">
                     {' '}
                     &mdash; {a.description}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <StatusBadge status={a.category} />
-                  <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                  <span className="text-[#525856] dark:text-white/55 tabular-nums">
                     {formatDateTime(a.createdAt)}
                   </span>
                 </div>

@@ -1,5 +1,5 @@
 const fieldClass =
-  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#525856]/60 dark:placeholder:text-[#9CA3AF]/60 focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] focus:ring-2 focus:ring-[#1B3B2B]/15 dark:focus:ring-[#2E6F40]/25 outline-none transition';
+  'w-full rounded-xl bg-white border border-[#E3E7E1] text-[#111827] placeholder:text-[#525856]/60 focus:border-[#1B3B2B] focus:ring-2 focus:ring-[#1B3B2B]/15 dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 dark:focus:border-emerald-400/60 dark:focus:ring-emerald-400/20 px-3.5 py-2.5 text-sm outline-none transition';
 
 export function Input({ label, id, className = '', icon: Icon, ...props }) {
   return (
@@ -7,7 +7,7 @@ export function Input({ label, id, className = '', icon: Icon, ...props }) {
       {label && (
         <label
           htmlFor={id}
-          className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+          className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
         >
           {label}
         </label>
@@ -15,7 +15,7 @@ export function Input({ label, id, className = '', icon: Icon, ...props }) {
       <div className="relative">
         {Icon && (
           <Icon
-            className="w-4 h-4 text-[#525856] dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#525856] dark:text-white/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             strokeWidth={1.75}
           />
         )}
@@ -35,12 +35,16 @@ export function Select({ label, id, className = '', children, ...props }) {
       {label && (
         <label
           htmlFor={id}
-          className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+          className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
         >
           {label}
         </label>
       )}
-      <select id={id} className={`${fieldClass} ${className}`} {...props}>
+      <select
+        id={id}
+        className={`${fieldClass} dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white ${className}`}
+        {...props}
+      >
         {children}
       </select>
     </div>
@@ -53,7 +57,7 @@ export function Textarea({ label, id, className = '', ...props }) {
       {label && (
         <label
           htmlFor={id}
-          className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+          className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
         >
           {label}
         </label>

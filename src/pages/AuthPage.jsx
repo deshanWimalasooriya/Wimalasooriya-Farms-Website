@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AuthForm from '../components/AuthForm';
 import { dashboardPathForRole } from '../utils/farmHelpers';
@@ -9,6 +9,7 @@ import { ThemeToggle } from '../components/ui';
 export default function AuthPage({ initialMode = 'signin' }) {
   const { firebaseUser, userProfile, roleType, loading } = useAuth();
   const navigate = useNavigate();
+  const [bgSrc, setBgSrc] = useState('/cover_phot.jpeg');
 
   useEffect(() => {
     if (!loading && firebaseUser && roleType !== 'guest') {
@@ -17,82 +18,63 @@ export default function AuthPage({ initialMode = 'signin' }) {
   }, [firebaseUser, userProfile, roleType, loading, navigate]);
 
   return (
-    <div className="min-h-screen bg-[#F8F8F5] dark:bg-[#0E1110] text-[#111827] dark:text-[#F3F4F6] flex flex-col">
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
+    <div className="relative min-h-screen overflow-hidden flex flex-col bg-[#0B120E] text-white">
+      {/* Blurred Dark-Scrimmed Cover Backdrop */}
+      <img
+        src={bgSrc}
+        onError={() => {
+          if (bgSrc !== '/cover_photo.jpeg') setBgSrc('/cover_photo.jpeg');
+        }}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center blur-md scale-110 select-none pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#0B120E]/88 via-[#0B120E]/82 to-[#0B120E]/92 pointer-events-none"
+      />
+
+      {/* Top Bar */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#525856] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white transition"
+          className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 px-3.5 py-2 text-xs font-semibold text-white transition"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
-          Back to Wimalasooriya Farms
+          Back to Website
         </Link>
-        <ThemeToggle />
+        <ThemeToggle variant="glass" />
       </div>
 
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
-        <div className="w-full max-w-5xl grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Editorial Summary */}
-          <div className="lg:col-span-6 rounded-2xl bg-[#1B3B2B] dark:bg-[#161B19] border border-[#1B3B2B] dark:border-[#262E2B] p-8 sm:p-10 text-white flex flex-col justify-between gap-8">
-            <div className="space-y-5">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/logo.png"
-                  alt="Wimalasooriya Farms"
-                  className="w-10 h-10 rounded-full border border-white/25 object-cover"
-                />
-                <div>
-                  <div className="font-heading text-base font-extrabold">
-                    Wimalasooriya Farms
-                  </div>
-                  <div className="text-xs text-white/75">
-                    Matale, Wilgamuwa &bull; Enterprise Portal
-                  </div>
-                </div>
+      {/* Centered Floating Auth Card */}
+      <div className="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md rounded-2xl bg-white/95 border border-[#E3E7E1] text-[#111827] dark:bg-[#121C16]/85 dark:backdrop-blur-2xl dark:border-white/15 dark:text-white shadow-2xl p-7 sm:p-8 space-y-6">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo.png"
+              alt="Wimalasooriya Farms"
+              className="w-11 h-11 rounded-full border border-[#E3E7E1] dark:border-white/20 object-cover"
+            />
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B3B2B] dark:text-emerald-400">
+                Wimalasooriya Farms
               </div>
-
-              <h1 className="font-heading text-3xl sm:text-4xl font-extrabold leading-tight">
-                Direct Poultry Supply &amp; Partner Portal Access
+              <h1 className="font-heading text-xl font-bold text-[#111827] dark:text-white">
+                {initialMode === 'signup' ? 'Create Partner Account' : 'Partner Portal Sign In'}
               </h1>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Sign in or create an account to access your Commercial Shop wholesale ordering
-                dashboard, Stakeholder equity analytics, or Farm Admin Console.
-              </p>
-            </div>
-
-            <div className="space-y-3 pt-4 border-t border-white/15 text-xs text-white/90">
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
-                <span>Live Firebase egg rate sync &amp; instant order tracking</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Truck className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
-                <span>Automated 100 + 1 Free My Egg Bag &amp; 4 octagonal VIP badges</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
-                <span>Role-based Firebase security for Shops, Shareholders &amp; Admins</span>
-              </div>
             </div>
           </div>
 
-          {/* Right Form Card */}
-          <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-7 sm:p-9 flex flex-col justify-center space-y-5">
-            <div>
-              <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
-                {initialMode === 'signup' ? 'Create Partner Account' : 'Portal Sign In'}
-              </h2>
-              <p className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-1">
-                Admin Command Center &bull; Commercial Shop &bull; Stakeholder Portal
-              </p>
-            </div>
+          <AuthForm
+            initialMode={initialMode}
+            onModeChange={(next) => {
+              if (next === 'signup') navigate('/register', { replace: true });
+              if (next === 'signin') navigate('/login', { replace: true });
+            }}
+          />
 
-            <AuthForm
-              initialMode={initialMode}
-              onModeChange={(next) => {
-                if (next === 'signup') navigate('/register', { replace: true });
-                if (next === 'signin') navigate('/login', { replace: true });
-              }}
-            />
+          <div className="pt-3 border-t border-[#E3E7E1] dark:border-white/10 text-center text-[11px] text-[#525856] dark:text-white/55">
+            Commercial Shop &bull; Stakeholder Equity &bull; Admin Command Center
           </div>
         </div>
       </div>

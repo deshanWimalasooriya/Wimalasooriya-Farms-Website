@@ -32,7 +32,9 @@ const PAGE_TITLES = {
   '/about': 'About — Wimalasooriya Farms',
   '/wholesale': 'Wholesale Supply — Wimalasooriya Farms',
   '/loyalty': 'Loyalty Rewards — Wimalasooriya Farms',
+  '/rewards': 'Loyalty Rewards — Wimalasooriya Farms',
   '/apps': 'Mobile Apps — Wimalasooriya Farms',
+  '/mobile-app': 'Mobile App — Wimalasooriya Farms',
   '/contact': 'Contact — Wimalasooriya Farms',
   '/login': 'Partner Sign In — Wimalasooriya Farms',
   '/register': 'Create Account — Wimalasooriya Farms',
@@ -98,7 +100,23 @@ export default function App() {
                 }
               />
               <Route
+                path="/rewards"
+                element={
+                  <PublicLayout>
+                    <LoyaltyPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
                 path="/apps"
+                element={
+                  <PublicLayout>
+                    <AppsPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/mobile-app"
                 element={
                   <PublicLayout>
                     <AppsPage />

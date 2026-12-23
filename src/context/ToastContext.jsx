@@ -32,16 +32,16 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => {
           const styles =
             t.type === 'success'
-              ? 'border-[#16A34A]/35 bg-white text-[#111827] dark:bg-[#161B19] dark:text-[#F3F4F6] dark:border-[#22C55E]/40'
+              ? 'border-[#16A34A]/35 bg-white text-[#111827] dark:bg-[#121C16]/95 dark:text-white dark:border-emerald-400/35'
               : t.type === 'error'
-                ? 'border-red-300 bg-white text-red-900 dark:bg-[#1F1414] dark:text-red-100 dark:border-red-500/40'
-                : 'border-[#E5E7E2] bg-white text-[#111827] dark:bg-[#161B19] dark:text-[#F3F4F6] dark:border-[#262E2B]';
+                ? 'border-red-300 bg-white text-red-900 dark:bg-[#1F1212]/95 dark:text-red-100 dark:border-red-400/35'
+                : 'border-[#E3E7E1] bg-white text-[#111827] dark:bg-[#121C16]/95 dark:text-white dark:border-white/15';
           const iconColor =
             t.type === 'success'
-              ? 'text-[#16A34A] dark:text-[#22C55E]'
+              ? 'text-[#16A34A] dark:text-emerald-400'
               : t.type === 'error'
                 ? 'text-red-600 dark:text-red-400'
-                : 'text-[#1B3B2B] dark:text-[#4ADE80]';
+                : 'text-[#1B3B2B] dark:text-[#D6B265]';
           const Icon =
             t.type === 'success'
               ? CheckCircle2
@@ -51,14 +51,14 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-md ${styles}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-xl ${styles}`}
             >
               <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${iconColor}`} strokeWidth={1.75} />
               <p className="text-sm font-medium flex-1 leading-snug">{t.message}</p>
               <button
                 type="button"
                 onClick={() => removeToast(t.id)}
-                className="text-[#525856] hover:text-[#111827] dark:text-gray-400 dark:hover:text-white"
+                className="text-[#525856] hover:text-[#111827] dark:text-white/55 dark:hover:text-white"
               >
                 <X className="w-4 h-4" strokeWidth={1.75} />
               </button>

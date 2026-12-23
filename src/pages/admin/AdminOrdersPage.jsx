@@ -90,10 +90,10 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
             Commercial Orders &amp; Egg Bag Fulfillment
           </h2>
-          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+          <p className="text-sm text-[#525856] dark:text-white/65">
             Process shop wholesale orders (Pending &rarr; Accepted &rarr; Dispatched &rarr;
             Delivered) and Egg Bag rewards.
           </p>
@@ -105,8 +105,8 @@ export default function AdminOrdersPage() {
             onClick={() => setTab('orders')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               tab === 'orders'
-                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
+                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
+                : 'bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[#525856] dark:text-white/75'
             }`}
           >
             Shop Orders ({orders.length})
@@ -116,8 +116,8 @@ export default function AdminOrdersPage() {
             onClick={() => setTab('egg_bags')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               tab === 'egg_bags'
-                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
+                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
+                : 'bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[#525856] dark:text-white/75'
             }`}
           >
             Egg Bag Claims ({pendingClaimsCount})
@@ -127,8 +127,8 @@ export default function AdminOrdersPage() {
             onClick={() => setTab('bulk')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               tab === 'bulk'
-                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
+                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
+                : 'bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[#525856] dark:text-white/75'
             }`}
           >
             Legacy Bulk ({bulkOrders.length})
@@ -146,8 +146,8 @@ export default function AdminOrdersPage() {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-[#2E6F40] dark:border-[#2E6F40]'
-                    : 'bg-white dark:bg-[#161B19] text-[#525856] dark:text-[#9CA3AF] border-[#E5E7E2] dark:border-[#262E2B]'
+                    ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-white dark:text-[#101C15] dark:border-white'
+                    : 'bg-white dark:bg-white/[0.06] text-[#525856] dark:text-white/70 border-[#E3E7E1] dark:border-white/12'
                 }`}
               >
                 {st}
@@ -168,7 +168,7 @@ export default function AdminOrdersPage() {
               {filteredOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 flex flex-wrap items-center justify-between gap-4"
+                  className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 flex flex-wrap items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5">
@@ -177,11 +177,11 @@ export default function AdminOrdersPage() {
                       </span>
                       <StatusBadge status={o.status} />
                     </div>
-                    <div className="text-xs text-[#111827] dark:text-[#E5E7EB] tabular-nums">
+                    <div className="text-xs text-[#111827] dark:text-white/85 tabular-nums">
                       <strong>{formatInt(o.quantity)} eggs</strong> &bull;{' '}
                       {formatLkr(o.totalPrice)} &bull; {o.shopAddress || 'No address'}
                     </div>
-                    <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                    <div className="text-[11px] text-[#525856] dark:text-white/55 tabular-nums">
                       #{o.id.slice(0, 8)} &bull; {o.customerPhone || 'No phone'} &bull;{' '}
                       {formatDateTime(o.timestamp)}
                     </div>
@@ -194,7 +194,7 @@ export default function AdminOrdersPage() {
                           type="button"
                           disabled={busyId === o.id}
                           onClick={() => handleTransition(o, 'Accepted')}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-3.5 py-2 text-xs shadow-lg cursor-pointer transition"
                         >
                           <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Accept
@@ -203,7 +203,7 @@ export default function AdminOrdersPage() {
                           type="button"
                           disabled={busyId === o.id}
                           onClick={() => handleTransition(o, 'Rejected')}
-                          className="inline-flex items-center gap-1 rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-semibold px-3.5 py-2 text-xs cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-xl border border-red-200 dark:border-red-400/25 bg-red-50/50 dark:bg-red-500/10 text-red-700 dark:text-red-300 hover:bg-red-100/70 dark:hover:bg-red-500/20 font-semibold px-3.5 py-2 text-xs cursor-pointer transition"
                         >
                           <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Reject
@@ -215,7 +215,7 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === o.id}
                         onClick={() => handleTransition(o, 'Dispatched')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-3.5 py-2 text-xs shadow-lg cursor-pointer transition"
                       >
                         <Truck className="w-3.5 h-3.5" strokeWidth={1.75} />
                         Dispatch
@@ -226,7 +226,7 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === o.id}
                         onClick={() => handleTransition(o, 'Delivered')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-3.5 py-2 text-xs cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-3.5 py-2 text-xs shadow-lg cursor-pointer transition"
                       >
                         <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                         Mark Delivered (+Loyalty)
@@ -244,7 +244,7 @@ export default function AdminOrdersPage() {
         <div className="space-y-4">
           <label
             htmlFor="admin-deduct-egg-bag-inv"
-            className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5 rounded-xl cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#111827] dark:text-white/85 bg-white dark:bg-[#121C16]/80 border border-[#E3E7E1] dark:border-white/12 px-4 py-2.5 rounded-xl cursor-pointer"
           >
             <input
               id="admin-deduct-egg-bag-inv"
@@ -252,7 +252,7 @@ export default function AdminOrdersPage() {
               type="checkbox"
               checked={deductInv}
               onChange={(e) => setDeductInv(e.target.checked)}
-              className="accent-[#1B3B2B]"
+              className="accent-[#1B3B2B] dark:accent-emerald-400"
             />
             Also deduct claimed eggs from live farm inventory when fulfilling
           </label>
@@ -270,7 +270,7 @@ export default function AdminOrdersPage() {
                 return (
                   <div
                     key={c.id}
-                    className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 flex flex-wrap items-center justify-between gap-4"
+                    className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -279,7 +279,7 @@ export default function AdminOrdersPage() {
                         </span>
                         <StatusBadge status={c.status} />
                       </div>
-                      <div className="text-xs text-[#16A34A] dark:text-[#4ADE80] font-semibold mt-1 tabular-nums">
+                      <div className="text-xs text-[#16A34A] dark:text-emerald-400 font-semibold mt-1 tabular-nums">
                         {formatInt(c.claimedCount)} Free Eggs &bull; {formatDateTime(c.createdAt)}
                       </div>
                     </div>
@@ -288,7 +288,7 @@ export default function AdminOrdersPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => handleFulfillClaim(c)}
-                        className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2 text-xs cursor-pointer"
+                        className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-4 py-2 text-xs shadow-lg cursor-pointer transition"
                       >
                         Mark Fulfilled
                       </button>
@@ -309,11 +309,11 @@ export default function AdminOrdersPage() {
             bulkOrders.map((b) => (
               <div
                 key={b.id}
-                className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex items-center justify-between text-xs"
+                className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 p-4 flex items-center justify-between text-xs"
               >
                 <div>
                   <span className="font-bold text-[#111827] dark:text-white">{b.clientName}</span>
-                  <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                  <span className="text-[#525856] dark:text-white/65 tabular-nums">
                     {' '}
                     &bull; {formatInt(b.eggQuantity)} eggs &bull; {formatLkr(b.totalPrice)}
                   </span>

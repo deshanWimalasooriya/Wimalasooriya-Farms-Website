@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-
-const DEFAULT_CENTER = [7.5150, 80.9350]; // Matale, Wilgamuwa, Sri Lanka
+import useCompanyLocation from '../hooks/useCompanyLocation';
 
 export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[380px]' }) {
+  const { location } = useCompanyLocation();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markersLayerRef = useRef(null);
@@ -12,7 +12,7 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
     if (!containerRef.current || mapRef.current) return undefined;
 
     const map = L.map(containerRef.current, {
-      center: DEFAULT_CENTER,
+      center: [location.latitude, location.longitude],
       zoom: 10,
       scrollWheelZoom: false,
     });
@@ -29,6 +29,8 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
       mapRef.current = null;
       markersLayerRef.current = null;
     };
+    // Initial center only; coordinate updates below re-center cleanly
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -37,19 +39,21 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
     if (!map || !layer) return;
 
     layer.clearLayers();
+    const hqCenter = [location.latitude, location.longitude];
 
-    // Farm headquarters marker
-    L.circleMarker(DEFAULT_CENTER, {
+    L.circleMarker(hqCenter, {
       radius: 9,
       color: '#1B3B2B',
-      fillColor: '#16A34A',
+      fillColor: '#22C55E',
       fillOpacity: 0.95,
       weight: 3,
     })
-      .bindPopup('<strong>Wimalasooriya Farms — Matale, Wilgamuwa</strong>')
+      .bindPopup(
+        `<strong>${location.hubName}</strong><br/><small>${location.address}</small>`
+      )
       .addTo(layer);
 
-    const bounds = [DEFAULT_CENTER];
+    const bounds = [hqCenter];
 
     shops.forEach((shop) => {
       const lat = Number(shop.latitude);
@@ -60,7 +64,7 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
       const title = shop.shopName || shop.name || 'Customer Shop';
       const marker = L.circleMarker([lat, lng], {
         radius: 8,
-        color: '#16A34A',
+        color: '#22C55E',
         fillColor: '#1B3B2B',
         fillOpacity: 0.9,
         weight: 2.5,
@@ -81,11 +85,13 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
 
     if (bounds.length > 1) {
       map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+    } else {
+      map.setView(hqCenter, Math.min(13, location.zoom));
     }
-  }, [shops, onSelectShop]);
+  }, [shops, onSelectShop, location.latitude, location.longitude, location.hubName, location.address, location.zoom]);
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F3F4F2] dark:bg-[#1D2421]">
+    <div className="relative rounded-2xl overflow-hidden border border-[#E3E7E1] dark:border-white/12 bg-[#F3F4F2] dark:bg-[#121C16]">
       <div ref={containerRef} className={`w-full ${heightClass} z-0`} />
     </div>
   );

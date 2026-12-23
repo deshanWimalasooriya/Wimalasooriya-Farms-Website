@@ -4,6 +4,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   increment,
   onSnapshot,
   orderBy,
@@ -15,7 +16,13 @@ import {
   where,
 } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
-import { calculateLoyaltyTier, computeEggBagDelta } from '../utils/farmHelpers';
+import { calculateLoyaltyTier, computeEggBagDelta, detectRoleType } from '../utils/farmHelpers';
+import {
+  clampZoom,
+  isValidHttpsUrl,
+  isValidLatitude,
+  isValidLongitude,
+} from '../utils/locationHelpers';
 
 function requireDb() {
   if (!db) {
@@ -1034,6 +1041,69 @@ export async function saveMainFarmSettings(payload) {
     description: `Unit price LKR ${cleanPayload.unitEggPrice.toFixed(2)} | Max capacity ${cleanPayload.maxHenCapacity}`,
     targetId: 'main_settings',
   });
+}
+
+export async function saveCompanyLocation(payload) {
+  const database = requireDb();
+  const currentUser = auth?.currentUser;
+  if (!currentUser) {
+    throw new Error('Authentication required to update company location.');
+  }
+
+  const userSnap = await getDoc(doc(database, 'users', currentUser.uid));
+  const callerRole = detectRoleType(userSnap.exists() ? userSnap.data()?.role : '');
+  if (callerRole !== 'admin') {
+    throw new Error('Admin privileges are required to update company location.');
+  }
+
+  const hubName = String(payload.hubName || '').trim();
+  const address = String(payload.address || '').trim();
+  const lat = Number(payload.latitude);
+  const lng = Number(payload.longitude);
+  const zoom = clampZoom(payload.zoom);
+  const googleMapsUrl = String(payload.googleMapsUrl || '').trim();
+
+  if (!hubName) throw new Error('Hub / Farm Display Name is required.');
+  if (!address) throw new Error('Full Street Address is required.');
+  if (!isValidLatitude(lat)) throw new Error('Latitude must be between -90 and 90.');
+  if (!isValidLongitude(lng)) throw new Error('Longitude must be between -180 and 180.');
+  if (!isValidHttpsUrl(googleMapsUrl)) {
+    throw new Error('Custom Directions Link must start with https://');
+  }
+
+  const updatedBy = currentUser.email || currentUser.uid;
+  const cleanPayload = {
+    hubName,
+    address,
+    latitude: Number(lat.toFixed(6)),
+    longitude: Number(lng.toFixed(6)),
+    zoom,
+    googleMapsUrl,
+    updatedAt: serverTimestamp(),
+    updatedBy,
+  };
+
+  await setDoc(doc(database, 'farm_settings', 'companyLocation'), cleanPayload, {
+    merge: true,
+  });
+  await setDoc(
+    doc(database, 'farm_settings', 'main_settings'),
+    {
+      address,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+
+  await logActivity({
+    action: 'company_location_saved',
+    category: 'Settings',
+    title: 'Company Location & Map Updated',
+    description: `${hubName} (${cleanPayload.latitude.toFixed(6)}, ${cleanPayload.longitude.toFixed(6)}, z=${zoom})`,
+    targetId: 'companyLocation',
+  });
+
+  return cleanPayload;
 }
 
 export { where, orderBy, deleteDoc, doc, collection, setDoc, updateDoc, addDoc, serverTimestamp };

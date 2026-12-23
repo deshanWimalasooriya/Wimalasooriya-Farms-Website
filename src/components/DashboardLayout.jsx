@@ -48,27 +48,27 @@ export default function DashboardLayout({
   const avatarInitial = displayName.charAt(0).toUpperCase();
   const roleLabel =
     roleType === 'admin'
-      ? 'Administrator'
+      ? 'Admin'
       : roleType === 'shareholder'
-        ? 'Shareholder'
-        : 'Commercial Shop';
+        ? 'Stakeholder'
+        : 'Partner';
 
   const SidebarBody = (
-    <div className="flex flex-col h-full bg-white dark:bg-[#161B19] border-r border-[#E5E7E2] dark:border-[#262E2B]">
+    <div className="flex flex-col h-full bg-white border-r border-[#E3E7E1] dark:bg-[#0E1612] dark:border-white/10">
       {/* Brand + Role Header */}
-      <div className="h-16 px-4 flex items-center justify-between border-b border-[#E5E7E2] dark:border-[#262E2B]">
+      <div className="h-16 px-4 flex items-center justify-between border-b border-[#E3E7E1] dark:border-white/10">
         <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
           <img
             src="/logo.png"
             alt="Wimalasooriya Farms"
-            className="w-8 h-8 rounded-full border border-[#E5E7E2] dark:border-[#262E2B] shrink-0 object-cover"
+            className="w-8 h-8 rounded-full border border-[#E3E7E1] dark:border-white/20 shrink-0 object-cover"
           />
           {!collapsed && (
             <div className="min-w-0">
-              <div className="font-heading text-xs font-extrabold text-[#12231B] dark:text-[#F9FAFB] truncate">
+              <div className="font-heading text-xs font-extrabold text-[#12231B] dark:text-white truncate">
                 Wimalasooriya
               </div>
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#1B3B2B] dark:text-[#86EFAC] truncate">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B3B2B] dark:text-emerald-400 truncate">
                 {roleTitle}
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function DashboardLayout({
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="hidden lg:inline-flex p-1.5 rounded-lg text-[#525856] hover:text-[#111827] hover:bg-[#F3F4F2] dark:text-[#9CA3AF] dark:hover:text-white dark:hover:bg-[#1D2421]"
+          className="hidden lg:inline-flex p-1.5 rounded-lg text-[#525856] hover:text-[#111827] hover:bg-[#F3F4F2] dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
         >
           {collapsed ? (
             <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
@@ -103,8 +103,8 @@ export default function DashboardLayout({
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   item.active
-                    ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                    : 'text-[#525856] dark:text-[#9CA3AF] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-[#1B3B2B] text-white dark:bg-white/12 dark:text-white dark:border dark:border-white/15'
+                    : 'text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -126,7 +126,7 @@ export default function DashboardLayout({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#525856] dark:text-[#9CA3AF] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] hover:text-[#111827] dark:hover:text-white transition"
+                className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white transition"
               >
                 <span className="flex items-center gap-2.5 truncate">
                   <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
@@ -145,8 +145,8 @@ export default function DashboardLayout({
               className={({ isActive }) =>
                 `flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                    : 'text-[#525856] dark:text-[#9CA3AF] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-[#1B3B2B] text-white dark:bg-white/12 dark:text-white dark:border dark:border-white/15'
+                    : 'text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white'
                 }`
               }
             >
@@ -165,10 +165,10 @@ export default function DashboardLayout({
       </nav>
 
       {/* Sidebar Footer */}
-      <div className="p-3 border-t border-[#E5E7E2] dark:border-[#262E2B] space-y-1">
+      <div className="p-3 border-t border-[#E3E7E1] dark:border-white/10 space-y-1">
         <Link
           to="/"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#525856] dark:text-[#9CA3AF] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] hover:text-[#111827] dark:hover:text-white transition"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white transition"
         >
           <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           {!collapsed && <span>Back to Website</span>}
@@ -176,7 +176,7 @@ export default function DashboardLayout({
         <button
           type="button"
           onClick={logout}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/15 transition cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           {!collapsed && <span>Sign Out</span>}
@@ -186,7 +186,7 @@ export default function DashboardLayout({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F8F8F5] dark:bg-[#0E1110] text-[#111827] dark:text-[#F3F4F6]">
+    <div className="min-h-screen flex bg-[#F8F8F5] text-[#111827] dark:bg-[#0B120E] dark:text-white">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 transition-all duration-200 no-print ${
@@ -200,12 +200,12 @@ export default function DashboardLayout({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex no-print">
           <div className="w-64 h-full relative z-10">{SidebarBody}</div>
-          <div className="flex-1 bg-black/45" onClick={() => setMobileOpen(false)} />
+          <div className="flex-1 bg-black/55 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close sidebar"
-            className="absolute top-3 right-3 p-2 rounded-full bg-white dark:bg-[#161B19] text-[#111827] dark:text-white border border-[#E5E7E2] dark:border-[#262E2B]"
+            className="absolute top-3 right-3 p-2 rounded-full bg-white dark:bg-[#121C16] text-[#111827] dark:text-white border border-[#E3E7E1] dark:border-white/15"
           >
             <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -214,29 +214,32 @@ export default function DashboardLayout({
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 border-b border-[#E5E7E2] dark:border-[#262E2B] bg-white/95 dark:bg-[#161B19]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
+        <header className="sticky top-0 z-30 h-16 border-b border-[#E3E7E1] bg-white/95 dark:border-white/10 dark:bg-[#0E1612]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open sidebar"
-              className="lg:hidden p-2 rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-white"
+              className="lg:hidden p-2 rounded-lg border border-[#E3E7E1] dark:border-white/15 text-[#111827] dark:text-white"
             >
               <Menu className="w-5 h-5" strokeWidth={1.75} />
             </button>
-            <div className="min-w-0">
-              <h1 className="font-heading text-sm sm:text-base font-bold text-[#12231B] dark:text-[#F9FAFB] truncate">
+            <div className="min-w-0 flex items-center gap-2.5">
+              <h1 className="font-heading text-sm sm:text-base font-bold text-[#12231B] dark:text-white truncate">
                 {sectionTitle}
               </h1>
+              <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.12em] bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/12 dark:text-[#D6B265]">
+                {roleLabel}
+              </span>
             </div>
             {headerMetrics && (
-              <div className="hidden xl:flex items-center gap-2 ml-3">{headerMetrics}</div>
+              <div className="hidden xl:flex items-center gap-2 ml-2">{headerMetrics}</div>
             )}
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[11px] font-semibold text-[#525856] dark:text-[#9CA3AF]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-300 text-[11px] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
               Live Sync
             </span>
 
@@ -248,32 +251,32 @@ export default function DashboardLayout({
               <button
                 type="button"
                 onClick={() => setAccountMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-xl pl-1.5 pr-2 py-1 hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] transition cursor-pointer"
+                className="flex items-center gap-2 rounded-xl pl-1.5 pr-2 py-1 hover:bg-[#F3F4F2] dark:hover:bg-white/10 transition cursor-pointer"
               >
-                <span className="w-8 h-8 rounded-full bg-[#1B3B2B] dark:bg-[#2E6F40] text-white flex items-center justify-center text-xs font-bold">
+                <span className="w-8 h-8 rounded-full bg-[#1B3B2B] text-white dark:bg-white/15 dark:border dark:border-white/20 flex items-center justify-center text-xs font-bold">
                   {avatarInitial}
                 </span>
                 <div className="hidden sm:block text-left leading-tight">
                   <div className="text-xs font-bold text-[#111827] dark:text-white truncate max-w-[130px]">
                     {displayName}
                   </div>
-                  <div className="text-[10px] text-[#525856] dark:text-[#9CA3AF] font-medium">
+                  <div className="text-[10px] text-[#525856] dark:text-white/60 font-medium">
                     {roleLabel}
                   </div>
                 </div>
                 <ChevronDown
-                  className="w-3.5 h-3.5 text-[#525856] dark:text-[#9CA3AF]"
+                  className="w-3.5 h-3.5 text-[#525856] dark:text-white/60"
                   strokeWidth={1.75}
                 />
               </button>
 
               {accountMenuOpen && (
-                <div className="absolute right-0 mt-2 w-52 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] shadow-lg py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-[#E5E7E2] dark:border-[#262E2B]">
+                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white border border-[#E3E7E1] shadow-xl dark:bg-[#121C16]/95 dark:backdrop-blur-2xl dark:border-white/15 dark:shadow-2xl py-1.5 z-50">
+                  <div className="px-3.5 py-2 border-b border-[#E3E7E1] dark:border-white/10">
                     <div className="text-xs font-bold text-[#111827] dark:text-white truncate">
                       {displayName}
                     </div>
-                    <div className="text-[11px] text-[#525856] dark:text-[#9CA3AF] truncate">
+                    <div className="text-[11px] text-[#525856] dark:text-white/60 truncate">
                       {firebaseUser?.email}
                     </div>
                   </div>
@@ -283,9 +286,9 @@ export default function DashboardLayout({
                       setAccountMenuOpen(false);
                       navigate('/');
                     }}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421]"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-white/90 hover:bg-[#F3F4F2] dark:hover:bg-white/10 cursor-pointer"
                   >
-                    <Home className="w-3.5 h-3.5 text-[#525856]" strokeWidth={1.75} />
+                    <Home className="w-3.5 h-3.5 text-[#525856] dark:text-white/60" strokeWidth={1.75} />
                     Public Website
                   </button>
                   <button
@@ -294,7 +297,7 @@ export default function DashboardLayout({
                       setAccountMenuOpen(false);
                       logout();
                     }}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/15 cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Sign Out

@@ -23,7 +23,7 @@ import {
 import { db } from '../../config/firebase';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3 py-2 text-xs text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
+  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3 py-2 text-xs text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white';
 
 export default function AdminFinancePage() {
   const { userProfile } = useAuth();
@@ -198,10 +198,10 @@ export default function AdminFinancePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
             Finance, Ledger &amp; Dividend Cycles
           </h2>
-          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+          <p className="text-sm text-[#525856] dark:text-white/65">
             Track farm revenue, operational expenses, profit logs, and shareholder dividend cycles.
           </p>
         </div>
@@ -211,8 +211,8 @@ export default function AdminFinancePage() {
             onClick={() => setTab('ledger')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               tab === 'ledger'
-                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
+                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
+                : 'bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[#525856] dark:text-white/75'
             }`}
           >
             Financial Ledger
@@ -222,8 +222,8 @@ export default function AdminFinancePage() {
             onClick={() => setTab('dividends')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               tab === 'dividends'
-                ? 'bg-[#1B3B2B] text-white dark:bg-[#2E6F40]'
-                : 'bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF]'
+                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
+                : 'bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[#525856] dark:text-white/75'
             }`}
           >
             Profit Logs &amp; Dividends
@@ -231,7 +231,7 @@ export default function AdminFinancePage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] text-[#1B3B2B] dark:text-[#86EFAC] hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/15 text-[#1B3B2B] dark:text-white hover:bg-[#F3F4F2] dark:hover:bg-white/12 text-xs font-semibold cursor-pointer transition"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
             Export CSV
@@ -255,10 +255,10 @@ export default function AdminFinancePage() {
           <div className="grid lg:grid-cols-2 gap-6">
             <form
               onSubmit={handleEggSale}
-              className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+              className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
             >
               <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
-                <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+                <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
                 Record Direct Egg Sale
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -313,7 +313,7 @@ export default function AdminFinancePage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-xs transition cursor-pointer tabular-nums"
+                className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer tabular-nums"
               >
                 Record Income ({formatLkr(saleQty * salePrice)})
               </button>
@@ -321,7 +321,7 @@ export default function AdminFinancePage() {
 
             <form
               onSubmit={handleExpense}
-              className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+              className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
             >
               <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
                 <PlusCircle className="w-4 h-4 text-red-600 dark:text-red-400" strokeWidth={1.75} />
@@ -434,39 +434,42 @@ export default function AdminFinancePage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-xl border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-semibold py-2.5 text-xs transition cursor-pointer"
+                className="w-full rounded-xl border border-red-200 dark:border-red-400/25 bg-red-50/50 dark:bg-red-500/10 text-red-700 dark:text-red-300 hover:bg-red-100/70 dark:hover:bg-red-500/20 font-semibold py-2.5 text-xs transition cursor-pointer"
               >
                 Save Expense Entry
               </button>
             </form>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 overflow-x-auto">
+          <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E5E7E2] dark:border-[#262E2B] text-[#525856] dark:text-[#9CA3AF] uppercase text-[11px]">
-                  <th className="py-2.5 pr-4 font-semibold">Date</th>
-                  <th className="py-2.5 pr-4 font-semibold">Category</th>
-                  <th className="py-2.5 pr-4 font-semibold">Description</th>
-                  <th className="py-2.5 text-right font-semibold">Amount</th>
+                <tr className="bg-[#F3F4F2] dark:bg-white/[0.03] border-b border-[#E3E7E1] dark:border-white/10 text-[#525856] dark:text-white/55 uppercase tracking-[0.12em] text-[11px]">
+                  <th className="py-3 px-4 font-semibold">Date</th>
+                  <th className="py-3 px-4 font-semibold">Category</th>
+                  <th className="py-3 px-4 font-semibold">Description</th>
+                  <th className="py-3 px-4 text-right font-semibold">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7E2] dark:divide-[#262E2B]">
+              <tbody className="divide-y divide-[#E3E7E1] dark:divide-white/10">
                 {ledger.slice(0, 40).map((tx) => (
-                  <tr key={tx.id}>
-                    <td className="py-3 pr-4 text-[#525856] dark:text-[#9CA3AF] whitespace-nowrap tabular-nums">
+                  <tr
+                    key={tx.id}
+                    className="hover:bg-[#F8F8F5] dark:hover:bg-white/[0.04] transition-colors"
+                  >
+                    <td className="py-3 px-4 text-[#525856] dark:text-white/65 whitespace-nowrap tabular-nums">
                       {formatDateTime(tx.timestamp)}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 px-4">
                       <StatusBadge status={tx.category} />
                     </td>
-                    <td className="py-3 pr-4 text-[#111827] dark:text-[#E5E7EB]">
+                    <td className="py-3 px-4 text-[#111827] dark:text-white">
                       {tx.description}
                     </td>
                     <td
-                      className={`py-3 text-right font-bold tabular-nums ${
+                      className={`py-3 px-4 text-right font-bold tabular-nums ${
                         tx.type === 'income'
-                          ? 'text-[#16A34A] dark:text-[#4ADE80]'
+                          ? 'text-[#16A34A] dark:text-emerald-400'
                           : 'text-red-600 dark:text-red-400'
                       }`}
                     >
@@ -482,10 +485,10 @@ export default function AdminFinancePage() {
         <div className="grid lg:grid-cols-12 gap-6">
           <form
             onSubmit={handleDeclareCycle}
-            className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3.5"
+            className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
           >
             <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+              <TrendingUp className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
               Declare Dividend Cycle
             </h3>
             <label htmlFor="fin-cycle-label" className="sr-only">
@@ -518,19 +521,19 @@ export default function AdminFinancePage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
+              className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
             >
               Declare Cycle
             </button>
           </form>
 
           <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3">
+            <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3">
               <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
                 Confirmed Monthly / Quarterly Profit Logs
               </h3>
               {profitLogs.length === 0 ? (
-                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                <p className="text-xs text-[#525856] dark:text-white/55">
                   No monthly profit logs recorded yet.
                 </p>
               ) : (
@@ -538,18 +541,18 @@ export default function AdminFinancePage() {
                   {profitLogs.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 rounded-xl"
+                      className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 px-3.5 py-2.5 rounded-xl"
                     >
                       <div>
                         <span className="font-bold text-[#111827] dark:text-white">
                           {p.periodLabel || p.id}
                         </span>
-                        <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                        <span className="text-[#525856] dark:text-white/65 tabular-nums">
                           {' '}
                           &bull; Confirmed: {formatLkr(p.confirmedProfit)}
                         </span>
                       </div>
-                      <span className="font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                      <span className="font-bold text-[#16A34A] dark:text-emerald-400 tabular-nums">
                         Pool: {formatLkr(p.totalAllocatedInvestorPayout)}
                       </span>
                     </div>
@@ -558,7 +561,7 @@ export default function AdminFinancePage() {
               )}
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3">
+            <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3">
               <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
                 Dividend Cycles ({cycles.length}) &amp; Payouts ({payouts.length})
               </h3>
@@ -566,13 +569,13 @@ export default function AdminFinancePage() {
                 {cycles.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 rounded-xl"
+                    className="flex items-center justify-between text-xs bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 px-3.5 py-2.5 rounded-xl"
                   >
                     <div>
                       <span className="font-bold text-[#111827] dark:text-white">
                         {c.periodLabel}
                       </span>
-                      <span className="text-[#525856] dark:text-[#9CA3AF] tabular-nums">
+                      <span className="text-[#525856] dark:text-white/65 tabular-nums">
                         {' '}
                         &bull; Pool: {formatLkr(c.investorPoolPayout)}
                       </span>

@@ -47,7 +47,10 @@ import {
 import { db } from '../config/firebase';
 
 const inputCls =
-  'w-full rounded-xl bg-white dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5 text-sm font-semibold text-[#111827] dark:text-[#F3F4F6] focus:border-[#1B3B2B] dark:focus:border-[#2E6F40] outline-none transition';
+  'w-full rounded-xl bg-white border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.05] dark:border-white/15 dark:text-white focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 px-4 py-2.5 text-sm font-semibold outline-none transition';
+
+const glassCard =
+  'rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl';
 
 export default function CustomerPortalPage() {
   const { userProfile, firebaseUser } = useAuth();
@@ -125,7 +128,7 @@ export default function CustomerPortalPage() {
   const liveStock = Number(inventory?.totalEggs ?? metrics?.todayEggCount ?? 0);
   const lifetimeEggs = Number(userProfile?.lifetimeEggsPurchased || 0);
   const eggBagBalance = Number(userProfile?.eggBagBalance || 0);
-  const carryOver = Number(userProfile?.eggBagCarryOver ?? (lifetimeEggs % 100));
+  const carryOver = Number(userProfile?.eggBagCarryOver ?? lifetimeEggs % 100);
   const totalClaimed = Number(userProfile?.totalEggBagClaimed || 0);
   const tier =
     userProfile?.loyaltyTier && userProfile.loyaltyTier !== 'None'
@@ -218,7 +221,7 @@ export default function CustomerPortalPage() {
     <button
       type="button"
       onClick={() => setGuideOpen(true)}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F3F4F2] dark:bg-[#1D2421] px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] dark:text-[#86EFAC] hover:bg-[#E5E7E2] dark:hover:bg-[#262E2B] transition cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3E7E1] bg-[#F3F4F2] text-[#1B3B2B] dark:border-white/15 dark:bg-white/10 dark:text-white px-3 py-1.5 text-xs font-semibold hover:bg-[#E3E7E1] dark:hover:bg-white/18 transition cursor-pointer"
     >
       <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
       <span className="hidden sm:inline">Badge Guide</span>
@@ -233,7 +236,6 @@ export default function CustomerPortalPage() {
       headerActions={headerActions}
     >
       <div id="shop-overview" className="space-y-6">
-        {/* VIP Customer Loyalty & Egg Bag Banner */}
         <CustomerLoyaltyBanner
           lifetimeEggs={lifetimeEggs}
           tierOverride={tier}
@@ -280,17 +282,17 @@ export default function CustomerPortalPage() {
           <form
             id="place-order"
             onSubmit={handlePlaceOrder}
-            className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
+            className={`lg:col-span-7 ${glassCard} p-6 space-y-4`}
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-center text-[#1B3B2B] dark:text-[#86EFAC]">
-                <ShoppingBag className="w-4 h-4" strokeWidth={1.75} />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/10 dark:border-white/10 dark:text-white flex items-center justify-center">
+                <ShoppingBag className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
                 <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                   Place Wholesale Egg Order
                 </h2>
-                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                <p className="text-xs text-[#525856] dark:text-white/60">
                   Minimum 50 eggs. Points &amp; My Egg Bag bonuses credit automatically upon delivery.
                 </p>
               </div>
@@ -300,7 +302,7 @@ export default function CustomerPortalPage() {
               <div>
                 <label
                   htmlFor="customer-order-qty"
-                  className="block text-xs font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5"
+                  className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
                 >
                   Egg Quantity *
                 </label>
@@ -316,11 +318,11 @@ export default function CustomerPortalPage() {
                   className={`${inputCls} tabular-nums`}
                 />
               </div>
-              <div className="rounded-xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] px-4 py-2.5">
-                <div className="text-[11px] font-medium text-[#525856] dark:text-[#9CA3AF]">
+              <div className="rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] dark:bg-white/[0.06] dark:border-white/10 px-4 py-2.5">
+                <div className="text-[11px] font-medium text-[#525856] dark:text-white/60">
                   Estimated Total
                 </div>
-                <div className="font-heading text-lg font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                <div className="font-heading text-lg font-extrabold text-[#16A34A] dark:text-emerald-400 tabular-nums">
                   {formatLkr(orderQty * unitPrice)}
                 </div>
               </div>
@@ -329,7 +331,7 @@ export default function CustomerPortalPage() {
             <button
               type="submit"
               disabled={placingOrder}
-              className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-6 py-3 text-sm transition disabled:opacity-60 cursor-pointer"
+              className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-6 py-3 text-sm shadow-lg transition disabled:opacity-60 cursor-pointer"
             >
               {placingOrder ? 'Placing Order...' : 'Submit Wholesale Order'}
             </button>
@@ -338,19 +340,19 @@ export default function CustomerPortalPage() {
           <form
             id="egg-bag"
             onSubmit={handleClaimEggBag}
-            className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
+            className={`lg:col-span-5 ${glassCard} p-6 space-y-4`}
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 flex items-center justify-center text-[#16A34A] dark:text-[#4ADE80]">
-                <Gift className="w-4 h-4" strokeWidth={1.75} />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-[#16A34A] dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-400 flex items-center justify-center">
+                <Gift className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
                 <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                   Claim Free Egg Bag Rewards
                 </h2>
-                <p className="text-xs text-[#525856] dark:text-[#9CA3AF]">
+                <p className="text-xs text-[#525856] dark:text-white/60">
                   Available:{' '}
-                  <strong className="text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                  <strong className="text-[#16A34A] dark:text-emerald-400 tabular-nums">
                     {eggBagBalance} eggs
                   </strong>
                 </p>
@@ -375,7 +377,7 @@ export default function CustomerPortalPage() {
               <button
                 type="submit"
                 disabled={claimingBag || eggBagBalance <= 0}
-                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] dark:hover:bg-[#22543D] text-white font-semibold px-5 py-2.5 text-sm disabled:opacity-40 transition whitespace-nowrap cursor-pointer"
+                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-5 py-2.5 text-sm disabled:opacity-40 transition whitespace-nowrap cursor-pointer"
               >
                 {claimingBag ? 'Claiming...' : 'Claim Free Eggs'}
               </button>
@@ -386,9 +388,9 @@ export default function CustomerPortalPage() {
                 {claims.slice(0, 4).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] px-3 py-2 border border-[#E5E7E2] dark:border-[#262E2B]"
+                    className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 px-3 py-2"
                   >
-                    <span className="text-[#111827] dark:text-[#E5E7EB]">
+                    <span className="text-[#111827] dark:text-white/85">
                       <strong className="tabular-nums">{c.claimedCount} eggs</strong> &bull;{' '}
                       {formatDateTime(c.createdAt)}
                     </span>
@@ -402,12 +404,9 @@ export default function CustomerPortalPage() {
 
         {/* Order History & Support Chat */}
         <div className="grid lg:grid-cols-12 gap-6">
-          <div
-            id="order-history"
-            className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 space-y-4"
-          >
+          <div id="order-history" className={`lg:col-span-7 ${glassCard} p-6 space-y-4`}>
             <div className="flex items-center gap-2">
-              <Store className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+              <Store className="w-5 h-5 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
               <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                 Order History
               </h2>
@@ -416,7 +415,7 @@ export default function CustomerPortalPage() {
             {loading ? (
               <LoadingSkeleton rows={4} />
             ) : orders.length === 0 ? (
-              <div className="text-sm text-[#525856] dark:text-[#9CA3AF] py-8 text-center">
+              <div className="text-sm text-[#525856] dark:text-white/55 py-8 text-center">
                 No wholesale orders placed yet.
               </div>
             ) : (
@@ -424,17 +423,20 @@ export default function CustomerPortalPage() {
                 {orders.map((o) => (
                   <div
                     key={o.id}
-                    className="rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] p-4 flex flex-wrap items-center justify-between gap-3"
+                    className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 dark:hover:bg-white/[0.06] p-4 flex flex-wrap items-center justify-between gap-3 transition"
                   >
                     <div>
                       <div className="text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2 tabular-nums">
-                        <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+                        <Egg
+                          className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400"
+                          strokeWidth={1.75}
+                        />
                         {formatInt(o.quantity)} Eggs &bull; {formatLkr(o.totalPrice)}
                       </div>
-                      <div className="text-xs text-[#525856] dark:text-[#9CA3AF] mt-0.5">
+                      <div className="text-xs text-[#525856] dark:text-white/60 mt-0.5">
                         #{o.id.slice(0, 8)} &bull; {formatDateTime(o.timestamp)}
                         {o.earnedBagEggs > 0 && (
-                          <span className="text-[#16A34A] dark:text-[#4ADE80] font-semibold">
+                          <span className="text-[#16A34A] dark:text-emerald-400 font-semibold">
                             {' '}
                             &bull; +{o.earnedBagEggs} Egg Bag
                           </span>
@@ -447,7 +449,7 @@ export default function CustomerPortalPage() {
                         <button
                           type="button"
                           onClick={() => handleCancelOrder(o)}
-                          className="inline-flex items-center gap-1 text-xs text-red-600 dark:text-red-400 hover:underline font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs text-red-600 dark:text-red-300 hover:underline font-semibold cursor-pointer"
                         >
                           <XCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
                           Cancel
@@ -462,15 +464,18 @@ export default function CustomerPortalPage() {
 
           <div
             id="shop-support"
-            className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-6 flex flex-col h-[480px]"
+            className={`lg:col-span-5 ${glassCard} p-6 flex flex-col h-[480px]`}
           >
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#E5E7E2] dark:border-[#262E2B]">
-              <MessageSquare className="w-5 h-5 text-[#1B3B2B] dark:text-[#86EFAC]" strokeWidth={1.75} />
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#E3E7E1] dark:border-white/10">
+              <MessageSquare
+                className="w-5 h-5 text-[#1B3B2B] dark:text-emerald-400"
+                strokeWidth={1.75}
+              />
               <div>
                 <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                   Live Farm Support Chat
                 </h2>
-                <p className="text-[11px] text-[#525856] dark:text-[#9CA3AF]">
+                <p className="text-[11px] text-[#525856] dark:text-white/60">
                   Direct line to Wimalasooriya Dispatch
                 </p>
               </div>
@@ -478,7 +483,7 @@ export default function CustomerPortalPage() {
 
             <div className="flex-1 overflow-y-auto py-3 space-y-2.5">
               {messages.length === 0 ? (
-                <p className="text-xs text-[#525856] dark:text-[#9CA3AF] text-center pt-10">
+                <p className="text-xs text-[#525856] dark:text-white/55 text-center pt-10">
                   Send a message for delivery updates or wholesale questions.
                 </p>
               ) : (
@@ -489,8 +494,8 @@ export default function CustomerPortalPage() {
                       <div
                         className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs ${
                           mine
-                            ? 'bg-[#1B3B2B] dark:bg-[#2E6F40] text-white'
-                            : 'bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] text-[#111827] dark:text-[#F3F4F6]'
+                            ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15] font-medium'
+                            : 'bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/12 dark:text-white'
                         }`}
                       >
                         <div className="font-bold text-[10px] opacity-75 mb-0.5">
@@ -506,7 +511,7 @@ export default function CustomerPortalPage() {
 
             <form
               onSubmit={handleSendChat}
-              className="pt-3 border-t border-[#E5E7E2] dark:border-[#262E2B] flex gap-2"
+              className="pt-3 border-t border-[#E3E7E1] dark:border-white/10 flex gap-2"
             >
               <label htmlFor="customer-chat-msg" className="sr-only">
                 Support Chat Message
@@ -518,13 +523,13 @@ export default function CustomerPortalPage() {
                 placeholder="Type a message..."
                 value={chatText}
                 onChange={(e) => setChatText(e.target.value)}
-                className="flex-1 rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2 text-xs text-[#111827] dark:text-white focus:border-[#1B3B2B] outline-none"
+                className="flex-1 rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 px-3.5 py-2 text-xs outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60"
               />
               <button
                 type="submit"
                 disabled={sendingChat}
                 aria-label="Send message"
-                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white px-3.5 py-2 font-bold cursor-pointer"
+                className="rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] px-3.5 py-2 font-bold cursor-pointer"
               >
                 <Send className="w-4 h-4" strokeWidth={1.75} />
               </button>

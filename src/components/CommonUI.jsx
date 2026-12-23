@@ -7,9 +7,16 @@ export function StatusBadge({ status }) {
   const s = String(status || '').toLowerCase();
   let variant = 'warning';
   if (
-    ['active', 'accepted', 'delivered', 'fulfilled', 'approved', 'resolved', 'confirmed', 'paid'].includes(
-      s
-    )
+    [
+      'active',
+      'accepted',
+      'delivered',
+      'fulfilled',
+      'approved',
+      'resolved',
+      'confirmed',
+      'paid',
+    ].includes(s)
   ) {
     variant = 'success';
   } else if (['dispatched', 'contacted', 'in-transit', 'open', 'new'].includes(s)) {
@@ -51,7 +58,7 @@ export function LoadingSkeleton({ rows = 4 }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-16 rounded-2xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B]"
+          className="h-16 rounded-2xl bg-[#F3F4F2] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10"
         />
       ))}
     </div>
@@ -60,17 +67,15 @@ export function LoadingSkeleton({ rows = 4 }) {
 
 export function EmptyState({ icon: Icon, title, subtitle, action }) {
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-10 text-center flex flex-col items-center justify-center">
+    <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-10 text-center flex flex-col items-center justify-center">
       {Icon && (
-        <div className="w-12 h-12 rounded-2xl bg-[#F3F4F2] dark:bg-[#1D2421] border border-[#E5E7E2] dark:border-[#262E2B] flex items-center justify-center text-[#1B3B2B] dark:text-[#86EFAC] mb-3">
+        <div className="w-12 h-12 rounded-2xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center mb-3">
           <Icon className="w-6 h-6" strokeWidth={1.75} />
         </div>
       )}
-      <h3 className="font-heading text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
-        {title}
-      </h3>
+      <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">{title}</h3>
       {subtitle && (
-        <p className="text-sm text-[#525856] dark:text-[#9CA3AF] mt-1 max-w-md">{subtitle}</p>
+        <p className="text-sm text-[#525856] dark:text-white/65 mt-1 max-w-md">{subtitle}</p>
       )}
       {action && <div className="mt-4">{action}</div>}
     </div>

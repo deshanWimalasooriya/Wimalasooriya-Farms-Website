@@ -19,7 +19,7 @@ import {
 import { formatLkr, mapFirestoreError } from '../../utils/farmHelpers';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-[#0E1110] border border-[#E5E7E2] dark:border-[#262E2B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-[#2E6F40]';
+  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3.5 py-2.5 text-sm text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white';
 
 export default function AdminTeamPage() {
   const { showSuccess, showError } = useToast();
@@ -80,10 +80,10 @@ export default function AdminTeamPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-2xl font-extrabold text-[#12231B] dark:text-[#F9FAFB]">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
             Team, Labor &amp; Digital Worker ID Cards
           </h2>
-          <p className="text-sm text-[#525856] dark:text-[#9CA3AF]">
+          <p className="text-sm text-[#525856] dark:text-white/65">
             {workers.length} staff members &bull; {groups.length} labor groups &bull; One-click
             payroll &amp; CR80 QR ID cards.
           </p>
@@ -92,7 +92,7 @@ export default function AdminTeamPage() {
         <button
           type="button"
           onClick={() => setAddOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold px-4 py-2.5 text-xs cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-4 py-2.5 text-xs shadow-lg cursor-pointer transition"
         >
           <Plus className="w-4 h-4" strokeWidth={1.75} />
           Add Worker
@@ -108,21 +108,21 @@ export default function AdminTeamPage() {
             return (
               <div
                 key={w.id}
-                className="rounded-2xl bg-white dark:bg-[#161B19] border border-[#E5E7E2] dark:border-[#262E2B] p-5 space-y-3"
+                className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
                       {w.name}
                     </h3>
-                    <p className="text-xs text-[#1B3B2B] dark:text-[#86EFAC] font-semibold">
+                    <p className="text-xs text-[#1B3B2B] dark:text-emerald-400 font-semibold">
                       {w.role} &bull; {w.workerId || w.id}
                     </p>
                   </div>
                   <StatusBadge status={paidThisMonth ? 'Paid' : 'Due'} />
                 </div>
 
-                <div className="text-xs text-[#525856] dark:text-[#9CA3AF] space-y-1">
+                <div className="text-xs text-[#525856] dark:text-white/65 space-y-1">
                   <div>Phone: {w.phone || '—'}</div>
                   <div>NIC: {w.nic || '—'}</div>
                   <div>Team: {w.groupName || 'Main'}</div>
@@ -131,11 +131,11 @@ export default function AdminTeamPage() {
                   </div>
                 </div>
 
-                <div className="flex gap-2 pt-2 border-t border-[#E5E7E2] dark:border-[#262E2B]">
+                <div className="flex gap-2 pt-2 border-t border-[#E3E7E1] dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => handlePay(w)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2 text-xs cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2 text-xs shadow-lg cursor-pointer transition"
                   >
                     <DollarSign className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Pay {currentMonthYear.split(' ')[0]}
@@ -143,7 +143,7 @@ export default function AdminTeamPage() {
                   <button
                     type="button"
                     onClick={() => setIdCardWorker(w)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-[#E5E7E2] dark:border-[#262E2B] bg-[#F8F8F5] dark:bg-[#0E1110] text-[#111827] dark:text-white px-3 py-2 text-xs font-semibold hover:bg-[#F3F4F2] dark:hover:bg-[#1D2421] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#E3E7E1] dark:border-white/15 bg-[#F8F8F5] dark:bg-white/[0.06] text-[#111827] dark:text-white px-3 py-2 text-xs font-semibold hover:bg-[#F3F4F2] dark:hover:bg-white/12 cursor-pointer transition"
                   >
                     <CreditCard className="w-3.5 h-3.5" strokeWidth={1.75} />
                     ID Card
@@ -238,7 +238,7 @@ export default function AdminTeamPage() {
           </div>
           <button
             type="submit"
-            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] dark:bg-[#2E6F40] text-white font-semibold py-2.5 text-sm cursor-pointer"
+            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-sm shadow-lg cursor-pointer transition"
           >
             Save Worker
           </button>
@@ -332,7 +332,7 @@ export default function AdminTeamPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="no-print inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer"
+              className="no-print inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-5 py-2.5 text-xs shadow-lg cursor-pointer transition"
             >
               <Printer className="w-4 h-4" strokeWidth={1.75} />
               Print Worker ID Card
