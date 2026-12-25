@@ -15,10 +15,10 @@ import { useToast } from '../context/ToastContext';
 import { mapAuthError } from '../utils/farmHelpers';
 
 const inputCls =
-  'w-full rounded-xl bg-white border border-[#E3E7E1] text-[#111827] placeholder:text-[#525856]/65 focus:border-[#1B3B2B] focus:ring-2 focus:ring-[#1B3B2B]/15 dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 dark:focus:border-emerald-400/60 dark:focus:ring-emerald-400/20 pl-10 pr-4 py-2.5 text-sm outline-none transition';
+  'w-full rounded-xl bg-white border border-[#DCE6E0] text-[#0D2117] placeholder:text-[#4B5E54]/65 focus:border-[#0F764A] focus:ring-2 focus:ring-[#0F764A]/15 dark:bg-[#0B140F] dark:border-[#1E3529] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/20 pl-10 pr-4 py-2.5 text-sm outline-none transition';
 
 const smallInputCls =
-  'w-full rounded-xl bg-white border border-[#E3E7E1] text-[#111827] placeholder:text-[#525856]/65 focus:border-[#1B3B2B] dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 dark:focus:border-emerald-400/60 px-3 py-2 text-xs outline-none transition';
+  'w-full rounded-xl bg-white border border-[#DCE6E0] text-[#0D2117] placeholder:text-[#4B5E54]/65 focus:border-[#0F764A] dark:bg-[#0B140F] dark:border-[#1E3529] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#10B981] px-3 py-2 text-xs outline-none transition';
 
 export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChange }) {
   const { signIn, registerAccount, resetPassword, isFirebaseConfigured } = useAuth();
@@ -87,14 +87,14 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
   return (
     <div className="space-y-5">
       {mode !== 'reset' && (
-        <div className="grid grid-cols-2 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] dark:bg-white/[0.05] dark:border-white/10 p-1">
+        <div className="grid grid-cols-2 rounded-xl bg-[#EEF5F1] border border-[#DCE6E0] dark:bg-[#0B140F] dark:border-[#1E3529] p-1">
           <button
             type="button"
             onClick={() => switchMode('signin')}
             className={`py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
               mode === 'signin'
-                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
-                : 'text-[#525856] dark:text-white/70 hover:text-[#111827] dark:hover:text-white'
+                ? 'bg-[#0F764A] text-white shadow-sm dark:bg-[#10B981] dark:text-[#04140B]'
+                : 'text-[#4B5E54] dark:text-white/70 hover:text-[#0D2117] dark:hover:text-white'
             }`}
           >
             Sign In
@@ -104,8 +104,8 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
             onClick={() => switchMode('signup')}
             className={`py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
               mode === 'signup'
-                ? 'bg-[#1B3B2B] text-white dark:bg-white dark:text-[#101C15]'
-                : 'text-[#525856] dark:text-white/70 hover:text-[#111827] dark:hover:text-white'
+                ? 'bg-[#0F764A] text-white shadow-sm dark:bg-[#10B981] dark:text-[#04140B]'
+                : 'text-[#4B5E54] dark:text-white/70 hover:text-[#0D2117] dark:hover:text-white'
             }`}
           >
             Create Account
@@ -115,7 +115,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
 
       {mode === 'signup' && (
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525856] dark:text-white/55 mb-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/55 mb-2">
             Account Type
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -124,23 +124,23 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
               onClick={() => setAccountType('customer')}
               className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                 accountType === 'customer'
-                  ? 'border-[#1B3B2B] bg-[#1B3B2B]/5 dark:border-emerald-400/50 dark:bg-emerald-500/15'
-                  : 'border-[#E3E7E1] bg-white hover:bg-[#F3F4F2] dark:border-white/12 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]'
+                  ? 'border-[#0F764A] bg-[#ECFDF5] dark:border-[#10B981]/50 dark:bg-[#10B981]/15'
+                  : 'border-[#DCE6E0] bg-white hover:bg-[#EEF5F1] dark:border-[#1E3529] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]'
               }`}
             >
               <Store
                 className={`w-5 h-5 shrink-0 ${
                   accountType === 'customer'
-                    ? 'text-[#1B3B2B] dark:text-emerald-400'
-                    : 'text-[#525856] dark:text-white/60'
+                    ? 'text-[#0F764A] dark:text-[#10B981]'
+                    : 'text-[#4B5E54] dark:text-white/60'
                 }`}
                 strokeWidth={1.75}
               />
               <div>
-                <div className="text-xs font-bold text-[#111827] dark:text-white">
+                <div className="text-xs font-bold text-[#0D2117] dark:text-white">
                   Commercial Shop
                 </div>
-                <div className="text-[11px] text-[#525856] dark:text-white/60">
+                <div className="text-[11px] text-[#4B5E54] dark:text-white/60">
                   Wholesale &amp; Rewards
                 </div>
               </div>
@@ -151,15 +151,15 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
               onClick={() => setAccountType('shareholder')}
               className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                 accountType === 'shareholder'
-                  ? 'border-[#1B3B2B] bg-[#1B3B2B]/5 dark:border-emerald-400/50 dark:bg-emerald-500/15'
-                  : 'border-[#E3E7E1] bg-white hover:bg-[#F3F4F2] dark:border-white/12 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]'
+                  ? 'border-[#0F764A] bg-[#ECFDF5] dark:border-[#10B981]/50 dark:bg-[#10B981]/15'
+                  : 'border-[#DCE6E0] bg-white hover:bg-[#EEF5F1] dark:border-[#1E3529] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]'
               }`}
             >
               <TrendingUp
                 className={`w-5 h-5 shrink-0 ${
                   accountType === 'shareholder'
-                    ? 'text-[#1B3B2B] dark:text-emerald-400'
-                    : 'text-[#525856] dark:text-white/60'
+                    ? 'text-[#0F764A] dark:text-[#10B981]'
+                    : 'text-[#4B5E54] dark:text-white/60'
                 }`}
                 strokeWidth={1.75}
               />
@@ -367,7 +367,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-sm shadow-lg flex items-center justify-center gap-2 transition disabled:opacity-60 cursor-pointer"
+          className="w-full rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-2.5 text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {mode === 'signin'
@@ -384,7 +384,7 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
             <button
               type="button"
               onClick={() => switchMode('reset')}
-              className="text-[#1B3B2B] dark:text-emerald-400 font-medium hover:underline cursor-pointer"
+              className="text-[#0F764A] dark:text-[#10B981] font-medium hover:underline cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -392,13 +392,13 @@ export default function AuthForm({ initialMode = 'signin', onSuccess, onModeChan
             <button
               type="button"
               onClick={() => switchMode('signin')}
-              className="text-[#1B3B2B] dark:text-emerald-400 font-medium hover:underline cursor-pointer"
+              className="text-[#0F764A] dark:text-[#10B981] font-medium hover:underline cursor-pointer"
             >
               Back to Sign In
             </button>
           )}
           {mode === 'signup' && accountType === 'shareholder' && (
-            <span className="text-[#525856] dark:text-white/55">Requires Admin approval</span>
+            <span className="text-[#4B5E54] dark:text-white/55">Requires Admin approval</span>
           )}
         </div>
       </form>

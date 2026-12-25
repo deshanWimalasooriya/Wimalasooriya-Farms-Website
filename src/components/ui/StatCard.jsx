@@ -1,17 +1,17 @@
 export function StatCard({ icon: Icon, label, value, sub, accent = 'forest' }) {
   const iconTone =
     accent === 'emerald'
-      ? 'text-[#16A34A] bg-emerald-50 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-400/25'
+      ? 'text-[#0F764A] bg-[#ECFDF5] border-[#10B981]/25 dark:bg-[#10B981]/15 dark:text-[#10B981] dark:border-[#10B981]/30'
       : accent === 'red'
         ? 'text-red-600 bg-red-50 border-red-200 dark:bg-red-500/15 dark:text-red-300 dark:border-red-400/25'
         : accent === 'amber' || accent === 'gold'
-          ? 'text-amber-700 bg-amber-50 border-amber-200 dark:bg-[#D6B265]/15 dark:text-[#D6B265] dark:border-[#D6B265]/30'
-          : 'text-[#1B3B2B] bg-[#F3F4F2] border-[#E3E7E1] dark:bg-white/10 dark:text-white/90 dark:border-white/10';
+          ? 'text-[#D97706] bg-[#FEF3C7] border-[#D97706]/25 dark:bg-[#F59E0B]/15 dark:text-[#F59E0B] dark:border-[#F59E0B]/30'
+          : 'text-[#0F764A] bg-[#EEF5F1] border-[#DCE6E0] dark:bg-white/10 dark:text-[#10B981] dark:border-[#1E3529]';
 
   return (
-    <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/85 dark:backdrop-blur-xl dark:border-white/10 dark:shadow-2xl p-5 wf-card-hover">
+    <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-5 wf-card-hover">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525856] dark:text-white/55">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/60">
           {label}
         </span>
         {Icon && (
@@ -22,10 +22,10 @@ export function StatCard({ icon: Icon, label, value, sub, accent = 'forest' }) {
           </div>
         )}
       </div>
-      <div className="mt-3 font-heading text-2xl font-bold text-[#111827] dark:text-white tabular-nums tracking-tight">
+      <div className="mt-3 font-heading text-2xl font-bold text-[#0D2117] dark:text-white tabular-nums tracking-tight">
         {value}
       </div>
-      {sub && <div className="mt-1 text-xs text-[#525856] dark:text-white/65">{sub}</div>}
+      {sub && <div className="mt-1 text-xs text-[#4B5E54] dark:text-white/65">{sub}</div>}
     </div>
   );
 }

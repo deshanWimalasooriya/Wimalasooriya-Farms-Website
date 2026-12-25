@@ -43,8 +43,8 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
 
     L.circleMarker(hqCenter, {
       radius: 9,
-      color: '#1B3B2B',
-      fillColor: '#22C55E',
+      color: '#0F764A',
+      fillColor: '#10B981',
       fillOpacity: 0.95,
       weight: 3,
     })
@@ -64,8 +64,8 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
       const title = shop.shopName || shop.name || 'Customer Shop';
       const marker = L.circleMarker([lat, lng], {
         radius: 8,
-        color: '#22C55E',
-        fillColor: '#1B3B2B',
+        color: '#10B981',
+        fillColor: '#0F764A',
         fillOpacity: 0.9,
         weight: 2.5,
       });
@@ -91,7 +91,7 @@ export default function ShopMap({ shops = [], onSelectShop, heightClass = 'h-[38
   }, [shops, onSelectShop, location.latitude, location.longitude, location.hubName, location.address, location.zoom]);
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-[#E3E7E1] dark:border-white/12 bg-[#F3F4F2] dark:bg-[#121C16]">
+    <div className="relative rounded-2xl overflow-hidden border border-[#DCE6E0] dark:border-[#1E3529] bg-[#EEF5F1] dark:bg-[#111E17]">
       <div ref={containerRef} className={`w-full ${heightClass} z-0`} />
     </div>
   );

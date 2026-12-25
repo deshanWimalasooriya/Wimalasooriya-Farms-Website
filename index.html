@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -36,17 +36,17 @@
     (function () {
       try {
         var saved = localStorage.getItem('wf-theme');
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        if (saved === 'dark') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
       } catch (e) {}
     })();
   </script>
 </head>
 
-<body class="bg-[#F8F8F5] text-[#111827] dark:bg-[#0B120E] dark:text-white antialiased">
+<body class="bg-[#F7FAF8] text-[#0D2117] dark:bg-[#080E0B] dark:text-white antialiased">
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

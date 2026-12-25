@@ -28,7 +28,7 @@ import {
 } from '../../utils/locationHelpers';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3.5 py-2.5 text-sm text-[#111827] dark:text-white placeholder:text-[#525856]/70 dark:placeholder:text-white/40 outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 transition';
+  'w-full rounded-xl bg-[#F7FAF8] dark:bg-[#0B140F] border border-[#DCE6E0] dark:border-[#1E3529] px-3.5 py-2.5 text-sm text-[#0D2117] dark:text-white placeholder:text-[#4B5E54]/70 dark:placeholder:text-white/40 outline-none focus:border-[#0F764A] dark:focus:border-[#10B981] transition';
 
 export default function CompanyLocationCard() {
   const { isAdmin } = useAuth();
@@ -299,23 +299,23 @@ export default function CompanyLocationCard() {
   return (
     <section
       aria-labelledby="company-location-heading"
-      className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/85 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-6"
+      className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3E7E1] dark:border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE6E0] dark:border-[#1E3529] pb-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center shrink-0">
             <MapPin className="w-5 h-5" strokeWidth={1.75} />
           </div>
           <div>
             <h3
               id="company-location-heading"
-              className="font-heading text-base font-bold text-[#111827] dark:text-white"
+              className="font-heading text-base font-bold text-[#0D2117] dark:text-white"
             >
               Company Location &amp; Map
             </h3>
-            <p className="text-xs text-[#525856] dark:text-white/60 mt-0.5">
+            <p className="text-xs text-[#4B5E54] dark:text-white/60 mt-0.5">
               Synced live via{' '}
-              <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-[11px] font-semibold text-[#1B3B2B] dark:text-emerald-300">
+              <code className="px-1.5 py-0.5 rounded bg-[#EEF5F1] dark:bg-white/[0.06] border border-[#DCE6E0] dark:border-[#1E3529] text-[11px] font-semibold text-[#0F764A] dark:text-[#10B981]">
                 farm_settings/companyLocation
               </code>{' '}
               to Contact, Footer, About, and Dispatch views.
@@ -323,8 +323,8 @@ export default function CompanyLocationCard() {
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-300 text-[11px] font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] text-[11px] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
           {isSavedDoc ? 'Firestore Synced' : 'Default Coordinates Active'}
         </span>
       </div>
@@ -333,17 +333,17 @@ export default function CompanyLocationCard() {
         {/* Left Column: Smart Location Input Controls */}
         <form onSubmit={handleSaveLocation} className="lg:col-span-6 space-y-4">
           {/* Quick Google Maps Link Importer */}
-          <div className="rounded-xl bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 p-4 space-y-3">
+          <div className="rounded-xl bg-[#F7FAF8] dark:bg-white/[0.04] border border-[#DCE6E0] dark:border-[#1E3529] p-4 space-y-3">
             <label
               htmlFor="gmaps-link-importer"
-              className="block text-xs font-semibold text-[#111827] dark:text-white/85"
+              className="block text-xs font-semibold text-[#0D2117] dark:text-white/85"
             >
               Paste Google Maps Link (Auto-Extract Coordinates)
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1">
                 <Link2
-                  className="w-4 h-4 text-[#525856] dark:text-white/45 absolute left-3 top-3"
+                  className="w-4 h-4 text-[#4B5E54] dark:text-white/45 absolute left-3 top-3"
                   strokeWidth={1.75}
                 />
                 <input
@@ -358,7 +358,7 @@ export default function CompanyLocationCard() {
               <button
                 type="button"
                 onClick={handleExtractMapsLink}
-                className="shrink-0 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white/12 dark:hover:bg-white/20 dark:border dark:border-white/20 font-semibold px-4 py-2.5 text-xs transition cursor-pointer"
+                className="shrink-0 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-4 py-2.5 text-xs transition cursor-pointer"
               >
                 Extract
               </button>
@@ -368,7 +368,7 @@ export default function CompanyLocationCard() {
               type="button"
               onClick={handleUseCurrentGps}
               disabled={gpsBusy}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#E3E7E1] bg-white hover:bg-[#F3F4F2] text-[#1B3B2B] dark:bg-white/[0.06] dark:hover:bg-white/12 dark:border-white/15 dark:text-emerald-300 font-semibold px-4 py-2 text-xs transition cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE6E0] bg-white hover:bg-[#EEF5F1] text-[#0F764A] dark:bg-white/[0.06] dark:hover:bg-white/12 dark:border-[#1E3529] dark:text-[#10B981] font-semibold px-4 py-2 text-xs transition cursor-pointer disabled:opacity-60"
             >
               {gpsBusy ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -492,15 +492,15 @@ export default function CompanyLocationCard() {
           </div>
 
           {/* Zoom Slider */}
-          <div className="rounded-xl bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 px-4 py-3 space-y-2">
+          <div className="rounded-xl bg-[#F7FAF8] dark:bg-white/[0.04] border border-[#DCE6E0] dark:border-[#1E3529] px-4 py-3 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <label
                 htmlFor="location-zoom"
-                className="font-semibold text-[#111827] dark:text-white/85"
+                className="font-semibold text-[#0D2117] dark:text-white/85"
               >
                 Map Zoom Level
               </label>
-              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/10 border border-[#E3E7E1] dark:border-white/15 font-bold text-[#1B3B2B] dark:text-emerald-300 tabular-nums">
+              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/10 border border-[#DCE6E0] dark:border-[#1E3529] font-bold text-[#0F764A] dark:text-[#10B981] tabular-nums">
                 {numericZoom}x
               </span>
             </div>
@@ -515,9 +515,9 @@ export default function CompanyLocationCard() {
                 setHasInitialized(true);
                 setForm({ ...form, zoom: Number(e.target.value) });
               }}
-              className="w-full accent-[#1B3B2B] dark:accent-emerald-400 cursor-pointer"
+              className="w-full accent-[#0F764A] dark:accent-[#10B981] cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-[#525856] dark:text-white/45 tabular-nums">
+            <div className="flex justify-between text-[10px] text-[#4B5E54] dark:text-white/45 tabular-nums">
               <span>10 (District)</span>
               <span>15 (Estate Default)</span>
               <span>19 (Gate Detail)</span>
@@ -553,7 +553,7 @@ export default function CompanyLocationCard() {
             <button
               type="submit"
               disabled={saving || hasValidationError}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-5 py-2.5 text-sm shadow-lg transition disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-5 py-2.5 text-sm transition-all disabled:opacity-50 cursor-pointer"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -566,7 +566,7 @@ export default function CompanyLocationCard() {
             <button
               type="button"
               onClick={handleResetToSaved}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F3F4F2] hover:bg-[#E3E7E1] border border-[#E3E7E1] text-[#111827] dark:bg-white/10 dark:hover:bg-white/18 dark:border-white/20 dark:text-white font-semibold px-4 py-2.5 text-sm transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF5F1] hover:bg-[#DCE6E0] border border-[#DCE6E0] text-[#0D2117] dark:bg-white/10 dark:hover:bg-white/15 dark:border-[#1E3529] dark:text-white font-semibold px-4 py-2.5 text-sm transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
               Reset to Saved
@@ -574,10 +574,10 @@ export default function CompanyLocationCard() {
           </div>
 
           {/* Metadata Footer */}
-          <div className="pt-2 border-t border-[#E3E7E1] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525856] dark:text-white/55">
+          <div className="pt-2 border-t border-[#DCE6E0] dark:border-[#1E3529] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5E54] dark:text-white/55">
             <span>
               Last updated:{' '}
-              <strong className="text-[#111827] dark:text-white/80">
+              <strong className="text-[#0D2117] dark:text-white/80">
                 {location.updatedAt ? formatDateTime(location.updatedAt) : 'Not saved yet'}
               </strong>
             </span>
@@ -595,17 +595,17 @@ export default function CompanyLocationCard() {
         {/* Right Column: Live Interactive Map Preview */}
         <div className="lg:col-span-6 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525856] dark:text-white/55">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/55">
               Live Map Preview
             </span>
-            <div className="inline-flex rounded-xl bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 p-1 text-xs">
+            <div className="inline-flex rounded-xl bg-[#EEF5F1] dark:bg-white/[0.06] border border-[#DCE6E0] dark:border-[#1E3529] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setPreviewMode('embed')}
                 className={`px-3 py-1 rounded-lg font-semibold transition cursor-pointer ${
                   previewMode === 'embed'
-                    ? 'bg-white text-[#1B3B2B] shadow-sm dark:bg-white dark:text-[#101C15]'
-                    : 'text-[#525856] dark:text-white/70 hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-white text-[#0F764A] shadow-sm dark:bg-[#10B981] dark:text-[#04140B]'
+                    : 'text-[#4B5E54] dark:text-white/70 hover:text-[#0D2117] dark:hover:text-white'
                 }`}
               >
                 Google Maps Embed
@@ -615,8 +615,8 @@ export default function CompanyLocationCard() {
                 onClick={() => setPreviewMode('pin')}
                 className={`px-3 py-1 rounded-lg font-semibold transition cursor-pointer ${
                   previewMode === 'pin'
-                    ? 'bg-white text-[#1B3B2B] shadow-sm dark:bg-white dark:text-[#101C15]'
-                    : 'text-[#525856] dark:text-white/70 hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-white text-[#0F764A] shadow-sm dark:bg-[#10B981] dark:text-[#04140B]'
+                    : 'text-[#4B5E54] dark:text-white/70 hover:text-[#0D2117] dark:hover:text-white'
                 }`}
               >
                 Interactive Pin
@@ -624,7 +624,7 @@ export default function CompanyLocationCard() {
             </div>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#E3E7E1] dark:border-white/15 aspect-[4/3] bg-[#F3F4F2] dark:bg-[#0B120E] shadow-lg">
+          <div className="relative rounded-2xl overflow-hidden border border-[#DCE6E0] dark:border-[#1E3529] aspect-[4/3] bg-[#F7FAF8] dark:bg-[#080E0B] shadow-lg">
             {previewMode === 'embed' ? (
               <iframe
                 title="Company Location Google Maps Preview"
@@ -638,16 +638,16 @@ export default function CompanyLocationCard() {
             )}
 
             {/* Bottom Overlay Bar */}
-            <div className="absolute bottom-3 left-3 right-3 z-[500] rounded-xl bg-white/95 border border-[#E3E7E1] dark:bg-[#121C16]/90 dark:backdrop-blur-xl dark:border-white/15 px-4 py-3 shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div className="absolute bottom-3 left-3 right-3 z-[500] rounded-xl bg-white/95 border border-[#DCE6E0] dark:bg-[#111E17]/92 dark:backdrop-blur-xl dark:border-[#1E3529] px-4 py-3 shadow-xl flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-white truncate">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#0D2117] dark:text-white truncate">
                   <CheckCircle2
-                    className="w-3.5 h-3.5 text-[#16A34A] dark:text-emerald-400 shrink-0"
+                    className="w-3.5 h-3.5 text-[#10B981] shrink-0"
                     strokeWidth={1.75}
                   />
                   <span className="truncate">{form.hubName || location.hubName}</span>
                 </div>
-                <div className="text-[11px] text-[#525856] dark:text-white/65 tabular-nums mt-0.5">
+                <div className="text-[11px] text-[#4B5E54] dark:text-white/65 tabular-nums mt-0.5">
                   {formattedCoords} &bull; Zoom {numericZoom}x
                   {previewMode === 'pin' ? ' • Click or drag pin to adjust' : ''}
                 </div>
@@ -657,7 +657,7 @@ export default function CompanyLocationCard() {
                 href={verifyDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-3 py-1.5 text-xs transition shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F764A] hover:bg-[#0A5C39] text-white dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-3 py-1.5 text-xs transition shrink-0"
               >
                 Verify on Google Maps
                 <ExternalLink className="w-3 h-3" strokeWidth={1.75} />

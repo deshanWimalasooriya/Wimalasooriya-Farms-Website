@@ -11,6 +11,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import PageHeroHeader from '../components/PageHeroHeader';
+import { handleMediaError, pageMedia } from '../config/pageMedia';
 import { useAuth } from '../context/AuthContext';
 import useCompanyLocation from '../hooks/useCompanyLocation';
 import { subscribeDoc } from '../services/farmService';
@@ -104,23 +105,24 @@ export default function WholesalePage() {
         category="WHOLESALE SUPPLY & LIVE LOGISTICS"
         title="Commercial Egg Supply & Route-Tracked Delivery"
         subtitle="Built for supermarkets, bakeries, hotels, and retail shops (minimum order: 50 eggs). Every 100 delivered eggs earns 1 free My Egg Bag credit."
+        media={pageMedia.wholesaleBanner}
         rightSlot={
-          <div className="rounded-2xl bg-white border border-[#E3E7E1] dark:bg-[#121C16]/85 dark:backdrop-blur-xl dark:border-white/15 px-5 py-4 min-w-[240px]">
-            <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#525856] dark:text-white/65">
+          <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] px-5 py-4 min-w-[240px]">
+            <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/65">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                 LIVE BENCHMARK
               </span>
-              <span className="text-[#16A34A] dark:text-emerald-400">FIREBASE SYNC</span>
+              <span className="text-[#0F764A] dark:text-[#10B981]">FIREBASE SYNC</span>
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5">
-              <span className="font-heading text-2xl font-bold text-[#12231B] dark:text-white tabular-nums">
+              <span className="font-heading text-2xl font-bold text-[#0D2117] dark:text-white tabular-nums">
                 {formatLkr(unitEggPrice)}
               </span>
-              <span className="text-xs text-[#525856] dark:text-white/65">/ Egg</span>
-              <TrendingUp className="w-4 h-4 text-[#22C55E] ml-1" strokeWidth={1.75} />
+              <span className="text-xs text-[#4B5E54] dark:text-white/65">/ Egg</span>
+              <TrendingUp className="w-4 h-4 text-[#10B981] ml-1" strokeWidth={1.75} />
             </div>
-            <div className="text-[11px] text-[#525856] dark:text-white/60 mt-1 tabular-nums">
+            <div className="text-[11px] text-[#4B5E54] dark:text-white/60 mt-1 tabular-nums">
               Stock: {liveStock > 0 ? `${formatInt(liveStock)} eggs` : 'Live Sync'}
             </div>
           </div>
@@ -128,18 +130,61 @@ export default function WholesalePage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-12">
+        {/* Dedicated Wholesale Supply Visual Showcase */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-[#DCE6E0] dark:border-[#1E3529] shadow-lg bg-white dark:bg-[#111E17]">
+            <img
+              src={pageMedia.wholesaleBanner.src}
+              onError={handleMediaError(pageMedia.wholesaleBanner)}
+              loading="eager"
+              decoding="async"
+              alt={pageMedia.wholesaleBanner.alt}
+              className="w-full h-[260px] sm:h-[300px] object-cover object-center block"
+            />
+          </div>
+          <div className="lg:col-span-5 rounded-3xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] text-[11px] font-semibold">
+                Commercial Grading Standard
+              </span>
+              <h2 className="font-heading text-xl font-extrabold text-[#0D2117] dark:text-white">
+                Uniform 30-Egg Trays Graded Daily
+              </h2>
+              <p className="text-sm text-[#4B5E54] dark:text-white/70 leading-relaxed">
+                Every wholesale consignment leaves our Wilgamuwa &amp; Matale facility packed in
+                fresh pulp trays, verified at the same-day Firestore rate, and credited toward your
+                100 + 1 Free My Egg Bag rewards.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#DCE6E0] dark:border-[#1E3529] text-xs">
+              <div>
+                <div className="text-[#4B5E54] dark:text-white/60">Minimum Order</div>
+                <div className="font-bold text-[#0D2117] dark:text-white tabular-nums mt-0.5">
+                  50 Eggs
+                </div>
+              </div>
+              <div>
+                <div className="text-[#4B5E54] dark:text-white/60">30-Egg Tray</div>
+                <div className="font-bold text-[#0F764A] dark:text-[#10B981] tabular-nums mt-0.5">
+                  {formatLkr(unitEggPrice * 30)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Calculator + Map Row */}
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-5">
+          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center">
                 <Calculator className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
-                <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                <h2 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
                   Wholesale Order Calculator
                 </h2>
-                <p className="text-xs text-[#525856] dark:text-white/65">
+                <p className="text-xs text-[#4B5E54] dark:text-white/65">
                   Estimate tray cost &amp; automatic My Egg Bag bonuses
                 </p>
               </div>
@@ -149,11 +194,11 @@ export default function WholesalePage() {
               <div className="flex items-center justify-between text-xs">
                 <label
                   htmlFor="wholesale-calc-eggs"
-                  className="font-semibold text-[#111827] dark:text-white/85"
+                  className="font-semibold text-[#0D2117] dark:text-white/85"
                 >
                   Order Quantity (Eggs)
                 </label>
-                <span className="font-bold text-[#1B3B2B] dark:text-emerald-400 tabular-nums">
+                <span className="font-bold text-[#0F764A] dark:text-[#10B981] tabular-nums">
                   {formatInt(calcEggs)} eggs ({trays} trays)
                 </span>
               </div>
@@ -164,7 +209,7 @@ export default function WholesalePage() {
                 step={10}
                 value={calcEggs}
                 onChange={(e) => setCalcEggs(Math.max(50, Number(e.target.value || 50)))}
-                className="w-full rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.05] dark:border-white/15 dark:text-white px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60"
+                className="w-full rounded-xl bg-[#F7FAF8] border border-[#DCE6E0] text-[#0D2117] dark:bg-[#0B140F] dark:border-[#1E3529] dark:text-white px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-[#0F764A] dark:focus:border-[#10B981]"
               />
               <div className="flex flex-wrap gap-2 pt-1">
                 {[100, 300, 600, 1500, 3000].map((preset) => (
@@ -174,8 +219,8 @@ export default function WholesalePage() {
                     onClick={() => setCalcEggs(preset)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer tabular-nums ${
                       calcEggs === preset
-                        ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] dark:bg-white dark:text-[#101C15] dark:border-white'
-                        : 'bg-[#F3F4F2] border-[#E3E7E1] text-[#525856] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/75'
+                        ? 'bg-[#0F764A] text-white border-[#0F764A] dark:bg-[#10B981] dark:text-[#04140B] dark:border-[#10B981]'
+                        : 'bg-[#EEF5F1] border-[#DCE6E0] text-[#4B5E54] dark:bg-white/[0.06] dark:border-[#1E3529] dark:text-white/75'
                     }`}
                   >
                     {formatInt(preset)}
@@ -184,22 +229,22 @@ export default function WholesalePage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] dark:bg-white/[0.06] dark:border-white/10 p-4 space-y-2.5 text-xs">
+            <div className="rounded-xl bg-[#F7FAF8] border border-[#DCE6E0] dark:bg-white/[0.04] dark:border-[#1E3529] p-4 space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#525856] dark:text-white/65">Estimated Wholesale Total</span>
-                <span className="font-heading text-lg font-extrabold text-[#111827] dark:text-white tabular-nums">
+                <span className="text-[#4B5E54] dark:text-white/65">Estimated Wholesale Total</span>
+                <span className="font-heading text-lg font-extrabold text-[#0D2117] dark:text-white tabular-nums">
                   {formatLkr(estimatedCost)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#525856] dark:text-white/65">My Egg Bag Free Eggs</span>
-                <span className="font-bold text-[#16A34A] dark:text-emerald-400 tabular-nums">
+                <span className="text-[#4B5E54] dark:text-white/65">My Egg Bag Free Eggs</span>
+                <span className="font-bold text-[#0F764A] dark:text-[#10B981] tabular-nums">
                   +{eggBagPreview.earnedBagEggs} free eggs
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#525856] dark:text-white/65">Carry-Over Remainder</span>
-                <span className="font-semibold text-[#111827] dark:text-white tabular-nums">
+                <span className="text-[#4B5E54] dark:text-white/65">Carry-Over Remainder</span>
+                <span className="font-semibold text-[#0D2117] dark:text-white tabular-nums">
                   {eggBagPreview.newCarryOver} / 100 toward next free egg
                 </span>
               </div>
@@ -209,31 +254,31 @@ export default function WholesalePage() {
               <button
                 type="button"
                 onClick={() => navigate(firebaseUser ? '/customer' : '/register')}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-3 px-4 text-sm shadow-lg transition cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-3 px-4 text-sm transition-all cursor-pointer"
               >
                 {firebaseUser ? 'Order in Shop Portal' : 'Create Account to Order'}
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
               </button>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-xl border border-[#E3E7E1] bg-white hover:bg-[#F3F4F2] text-[#111827] dark:bg-white/10 dark:hover:bg-white/18 dark:text-white dark:border-white/20 font-semibold py-3 px-4 text-sm transition"
+                className="inline-flex items-center justify-center rounded-xl border border-[#DCE6E0] bg-white hover:bg-[#EEF5F1] text-[#0D2117] dark:bg-white/10 dark:hover:bg-white/15 dark:text-white dark:border-[#1E3529] font-semibold py-3 px-4 text-sm transition"
               >
                 Inquiry Desk
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-4">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center">
                   <Truck className="w-5 h-5" strokeWidth={1.75} />
                 </div>
                 <div>
-                  <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+                  <h2 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
                     {location.hubName}
                   </h2>
-                  <p className="text-xs text-[#525856] dark:text-white/65 tabular-nums">
+                  <p className="text-xs text-[#4B5E54] dark:text-white/65 tabular-nums">
                     {location.address} ({formattedCoords})
                   </p>
                 </div>
@@ -243,11 +288,11 @@ export default function WholesalePage() {
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/12 dark:text-white text-xs font-semibold hover:opacity-85 transition"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF5F1] border border-[#DCE6E0] text-[#0F764A] dark:bg-white/[0.06] dark:border-[#1E3529] dark:text-white text-xs font-semibold hover:opacity-85 transition"
                 >
                   Directions &rarr;
                 </a>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-300 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] text-xs font-semibold">
                   <MapPin className="w-3.5 h-3.5" strokeWidth={1.75} />
                   GPS Route-Tracked
                 </span>
@@ -260,37 +305,37 @@ export default function WholesalePage() {
 
         {/* Tray Pricing Breakdown & Route Schedule Tables */}
         <div className="grid lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-4">
-            <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+          <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-4">
+            <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
               Tray &amp; Consignment Pricing Breakdown
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#F3F4F2] dark:bg-white/[0.03] border-b border-[#E3E7E1] dark:border-white/10 text-[#525856] dark:text-white/55 uppercase tracking-[0.12em] text-[11px]">
+                  <tr className="bg-[#EEF5F1] dark:bg-white/[0.03] border-b border-[#DCE6E0] dark:border-[#1E3529] text-[#4B5E54] dark:text-white/60 uppercase tracking-[0.12em] text-[11px]">
                     <th className="py-2.5 px-3 font-semibold">Tier</th>
                     <th className="py-2.5 px-3 font-semibold">Volume</th>
                     <th className="py-2.5 px-3 font-semibold">Benchmark</th>
                     <th className="py-2.5 px-3 text-right font-semibold">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3E7E1] dark:divide-white/10">
+                <tbody className="divide-y divide-[#DCE6E0] dark:divide-[#1E3529]">
                   {pricingTiers.map((row) => (
                     <tr
                       key={row.tier}
-                      className="hover:bg-[#F8F8F5] dark:hover:bg-white/[0.04] transition"
+                      className="hover:bg-[#F7FAF8] dark:hover:bg-white/[0.04] transition"
                     >
-                      <td className="py-3 px-3 font-semibold text-[#111827] dark:text-white">
+                      <td className="py-3 px-3 font-semibold text-[#0D2117] dark:text-white">
                         {row.tier}
                       </td>
-                      <td className="py-3 px-3 text-[#525856] dark:text-white/70 tabular-nums">
+                      <td className="py-3 px-3 text-[#4B5E54] dark:text-white/70 tabular-nums">
                         {row.volume}
                       </td>
-                      <td className="py-3 px-3 font-semibold text-[#111827] dark:text-white tabular-nums">
+                      <td className="py-3 px-3 font-semibold text-[#0D2117] dark:text-white tabular-nums">
                         {row.trayTotal}
                       </td>
                       <td className="py-3 px-3 text-right">
-                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">
+                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#0F764A] border border-[#10B981]/25 dark:bg-[#10B981]/15 dark:text-[#10B981] dark:border-[#10B981]/30">
                           {row.status}
                         </span>
                       </td>
@@ -301,34 +346,34 @@ export default function WholesalePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-4">
-            <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+          <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-4">
+            <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
               Daily Fleet Route Schedule
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#F3F4F2] dark:bg-white/[0.03] border-b border-[#E3E7E1] dark:border-white/10 text-[#525856] dark:text-white/55 uppercase tracking-[0.12em] text-[11px]">
+                  <tr className="bg-[#EEF5F1] dark:bg-white/[0.03] border-b border-[#DCE6E0] dark:border-[#1E3529] text-[#4B5E54] dark:text-white/60 uppercase tracking-[0.12em] text-[11px]">
                     <th className="py-2.5 px-3 font-semibold">Corridor</th>
                     <th className="py-2.5 px-3 font-semibold">Dispatch Window</th>
                     <th className="py-2.5 px-3 text-right font-semibold">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3E7E1] dark:divide-white/10">
+                <tbody className="divide-y divide-[#DCE6E0] dark:divide-[#1E3529]">
                   {routes.map((r) => (
                     <tr
                       key={r.corridor}
-                      className="hover:bg-[#F8F8F5] dark:hover:bg-white/[0.04] transition"
+                      className="hover:bg-[#F7FAF8] dark:hover:bg-white/[0.04] transition"
                     >
-                      <td className="py-3 px-3 font-semibold text-[#111827] dark:text-white">
+                      <td className="py-3 px-3 font-semibold text-[#0D2117] dark:text-white">
                         {r.corridor}
                       </td>
-                      <td className="py-3 px-3 text-[#525856] dark:text-white/70 tabular-nums">
+                      <td className="py-3 px-3 text-[#4B5E54] dark:text-white/70 tabular-nums">
                         {r.window}
                       </td>
                       <td className="py-3 px-3 text-right">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#0F764A] border border-[#10B981]/25 dark:bg-[#10B981]/15 dark:text-[#10B981] dark:border-[#10B981]/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                           {r.status}
                         </span>
                       </td>
@@ -345,15 +390,15 @@ export default function WholesalePage() {
           {segments.map((seg) => (
             <div
               key={seg.title}
-              className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 wf-card-hover"
+              className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 wf-card-hover"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center mb-4">
                 <seg.icon className="w-5 h-5" strokeWidth={1.75} />
               </div>
-              <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+              <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
                 {seg.title}
               </h3>
-              <p className="text-sm text-[#525856] dark:text-white/70 mt-2 leading-relaxed">
+              <p className="text-sm text-[#4B5E54] dark:text-white/70 mt-2 leading-relaxed">
                 {seg.desc}
               </p>
             </div>

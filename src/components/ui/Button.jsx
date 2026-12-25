@@ -11,13 +11,13 @@ export function Button({
 
   const variants = {
     primary:
-      'bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] shadow-lg',
+      'bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] dark:shadow-[#10B981]/20',
     secondary:
-      'bg-white hover:bg-[#F3F4F2] text-[#111827] border border-[#E3E7E1] dark:bg-white/10 dark:hover:bg-white/18 dark:text-white dark:border-white/20 dark:backdrop-blur-md',
+      'bg-white hover:bg-[#EEF5F1] text-[#0D2117] border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:hover:bg-[#17281F] dark:text-white dark:border-[#1E3529]',
     outline:
-      'bg-transparent hover:bg-[#F3F4F2] text-[#1B3B2B] border border-[#E3E7E1] dark:text-white dark:border-white/20 dark:hover:bg-white/10',
+      'bg-transparent hover:bg-[#EEF5F1] text-[#0F764A] border border-[#DCE6E0] dark:text-[#10B981] dark:border-[#1E3529] dark:hover:bg-[#111E17]',
     ghost:
-      'bg-transparent hover:bg-[#F3F4F2] text-[#525856] hover:text-[#111827] dark:text-white/75 dark:hover:text-white dark:hover:bg-white/10',
+      'bg-transparent hover:bg-[#EEF5F1] text-[#4B5E54] hover:text-[#0D2117] dark:text-white/75 dark:hover:text-white dark:hover:bg-white/10',
     danger:
       'bg-white hover:bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/10 dark:hover:bg-red-500/20 dark:text-red-300 dark:border-red-400/25',
   };

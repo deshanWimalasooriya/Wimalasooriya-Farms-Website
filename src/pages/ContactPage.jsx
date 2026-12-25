@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import PageHeroHeader from '../components/PageHeroHeader';
+import { handleMediaError, pageMedia } from '../config/pageMedia';
 import { useToast } from '../context/ToastContext';
 import useCompanyLocation from '../hooks/useCompanyLocation';
 import { submitWebInquiry, subscribeDoc } from '../services/farmService';
 
 const fieldCls =
-  'w-full rounded-xl bg-white border border-[#E3E7E1] text-[#111827] placeholder:text-[#525856]/65 focus:border-[#1B3B2B] focus:ring-2 focus:ring-[#1B3B2B]/15 dark:bg-white/[0.05] dark:border-white/15 dark:text-white dark:placeholder:text-white/40 dark:focus:border-emerald-400/60 dark:focus:ring-emerald-400/20 px-3.5 py-2.5 text-sm outline-none transition';
+  'w-full rounded-xl bg-white border border-[#DCE6E0] text-[#0D2117] placeholder:text-[#4B5E54]/65 focus:border-[#0F764A] focus:ring-2 focus:ring-[#0F764A]/15 dark:bg-[#0B140F] dark:border-[#1E3529] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/20 px-3.5 py-2.5 text-sm outline-none transition';
 
 export default function ContactPage() {
   const { showSuccess, showError } = useToast();
@@ -59,37 +60,50 @@ export default function ContactPage() {
         category="CONTACT & INQUIRY DESK"
         title="Connect with Wimalasooriya Farms"
         subtitle="Send your wholesale supply requirements, retail shop partnership inquiry, or shareholder questions directly to our Admin Command Center."
+        media={pageMedia.contactBanner}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-8">
+        {/* Dedicated Fleet Dispatch Banner */}
+        <div className="rounded-3xl overflow-hidden border border-[#DCE6E0] dark:border-[#1E3529] shadow-lg bg-white dark:bg-[#111E17]">
+          <img
+            src={pageMedia.contactBanner.src}
+            onError={handleMediaError(pageMedia.contactBanner)}
+            loading="eager"
+            decoding="async"
+            alt={pageMedia.contactBanner.alt}
+            className="w-full h-[210px] sm:h-[260px] object-cover object-center block"
+          />
+        </div>
+
         <div className="grid lg:grid-cols-12 gap-8">
-          {/* Left: Glass Info Stack & Map */}
+          {/* Left: Info Stack & Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 space-y-4">
-              <h2 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+            <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 space-y-4">
+              <h2 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
                 Headquarters &amp; Dispatch Details
               </h2>
 
               <div className="space-y-3.5 text-sm">
-                <div className="flex items-start gap-3 text-[#111827] dark:text-white/90">
+                <div className="flex items-start gap-3 text-[#0D2117] dark:text-white/90">
                   <MapPin
-                    className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400 shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#0F764A] dark:text-[#10B981] shrink-0 mt-0.5"
                     strokeWidth={1.75}
                   />
                   <div>
                     <div className="font-semibold">{location.hubName}</div>
-                    <div className="text-xs text-[#525856] dark:text-white/75 mt-0.5">
+                    <div className="text-xs text-[#4B5E54] dark:text-white/75 mt-0.5">
                       {farmAddress}
                     </div>
-                    <div className="text-[11px] text-[#525856] dark:text-white/55 tabular-nums mt-0.5">
+                    <div className="text-[11px] text-[#4B5E54] dark:text-white/55 tabular-nums mt-0.5">
                       {formattedCoords}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-[#111827] dark:text-white/90">
+                <div className="flex items-center gap-3 text-[#0D2117] dark:text-white/90">
                   <Phone
-                    className="w-4 h-4 text-[#16A34A] dark:text-emerald-400 shrink-0"
+                    className="w-4 h-4 text-[#10B981] shrink-0"
                     strokeWidth={1.75}
                   />
                   <span className="font-semibold tabular-nums">{contactPhone}</span>
@@ -97,20 +111,20 @@ export default function ContactPage() {
 
                 <div className="flex items-center gap-3">
                   <Clock
-                    className="w-4 h-4 text-[#525856] dark:text-white/60 shrink-0"
+                    className="w-4 h-4 text-[#4B5E54] dark:text-white/60 shrink-0"
                     strokeWidth={1.75}
                   />
-                  <span className="text-xs text-[#525856] dark:text-white/65">
+                  <span className="text-xs text-[#4B5E54] dark:text-white/65">
                     Monday – Saturday &bull; 6:00 AM – 6:00 PM (Dispatch from 6:30 AM)
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <Mail
-                    className="w-4 h-4 text-[#525856] dark:text-white/60 shrink-0"
+                    className="w-4 h-4 text-[#4B5E54] dark:text-white/60 shrink-0"
                     strokeWidth={1.75}
                   />
-                  <span className="text-xs text-[#525856] dark:text-white/65">
+                  <span className="text-xs text-[#4B5E54] dark:text-white/65">
                     Direct Firestore Inquiry Sync to Admin Inbox
                   </span>
                 </div>
@@ -119,7 +133,7 @@ export default function ContactPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
                   href={`tel:${contactPhone}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-4 py-2.5 text-xs shadow-lg transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-4 py-2.5 text-xs transition-all"
                 >
                   <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
                   Call Farm Desk
@@ -129,10 +143,10 @@ export default function ContactPage() {
                     href={`https://wa.me/${sanitizedWaPhone}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#F3F4F2] hover:bg-[#E3E7E1] border border-[#E3E7E1] text-[#111827] dark:bg-white/10 dark:hover:bg-white/18 dark:border-white/20 dark:text-white font-semibold px-4 py-2.5 text-xs transition"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#EEF5F1] hover:bg-[#DCE6E0] border border-[#DCE6E0] text-[#0D2117] dark:bg-white/10 dark:hover:bg-white/15 dark:border-[#1E3529] dark:text-white font-semibold px-4 py-2.5 text-xs transition"
                   >
                     <MessageCircle
-                      className="w-3.5 h-3.5 text-[#16A34A] dark:text-emerald-400"
+                      className="w-3.5 h-3.5 text-[#10B981]"
                       strokeWidth={1.75}
                     />
                     WhatsApp Direct
@@ -141,8 +155,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl overflow-hidden">
-              <div className="aspect-[16/10] w-full bg-[#F3F4F2] dark:bg-[#0B120E]">
+            <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl overflow-hidden">
+              <div className="aspect-[16/10] w-full bg-[#EEF5F1] dark:bg-[#080E0B]">
                 <iframe
                   title={location.hubName}
                   src={embedUrl}
@@ -151,12 +165,12 @@ export default function ContactPage() {
                   className="w-full h-full border-0"
                 />
               </div>
-              <div className="p-4 border-t border-[#E3E7E1] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 border-t border-[#DCE6E0] dark:border-[#1E3529] flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#111827] dark:text-white truncate">
+                  <div className="text-xs font-bold text-[#0D2117] dark:text-white truncate">
                     {location.hubName}
                   </div>
-                  <div className="text-[11px] text-[#525856] dark:text-white/60 tabular-nums">
+                  <div className="text-[11px] text-[#4B5E54] dark:text-white/60 tabular-nums">
                     {formattedCoords}
                   </div>
                 </div>
@@ -164,7 +178,7 @@ export default function ContactPage() {
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-4 py-2 text-xs shadow-lg transition shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-4 py-2 text-xs transition-all shrink-0"
                 >
                   Get Directions
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -173,13 +187,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Frosted Inquiry Form */}
+          {/* Right: Inquiry Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-6 sm:p-8 space-y-4"
+              className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-6 sm:p-8 space-y-4"
             >
-              <h2 className="font-heading text-lg font-bold text-[#111827] dark:text-white">
+              <h2 className="font-heading text-lg font-bold text-[#0D2117] dark:text-white">
                 Submit an Inquiry
               </h2>
 
@@ -187,7 +201,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="inquiry-type"
-                    className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                    className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                   >
                     Inquiry Type *
                   </label>
@@ -196,7 +210,7 @@ export default function ContactPage() {
                     name="inquiryType"
                     value={inquiry.inquiryType}
                     onChange={(e) => setInquiry({ ...inquiry, inquiryType: e.target.value })}
-                    className={`${fieldCls} dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white`}
+                    className={`${fieldCls} dark:[&>option]:bg-[#111E17] dark:[&>option]:text-white`}
                   >
                     <option value="Wholesale Supply">Wholesale Supply</option>
                     <option value="Retail Shop Partnership">Retail Shop Partnership</option>
@@ -208,7 +222,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="inquiry-name"
-                    className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                    className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                   >
                     Name / Shop Name *
                   </label>
@@ -228,7 +242,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="inquiry-phone"
-                    className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                    className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                   >
                     Phone Number *
                   </label>
@@ -248,7 +262,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="inquiry-email"
-                    className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                    className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                   >
                     Email Address
                   </label>
@@ -268,7 +282,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="inquiry-city"
-                  className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                  className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                 >
                   City / Delivery Town
                 </label>
@@ -287,7 +301,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="inquiry-message"
-                  className="block text-xs font-semibold text-[#111827] dark:text-white/80 mb-1.5"
+                  className="block text-xs font-semibold text-[#0D2117] dark:text-white/80 mb-1.5"
                 >
                   Message *
                 </label>
@@ -306,7 +320,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-3 text-sm shadow-lg transition disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-3 text-sm transition-all disabled:opacity-60 cursor-pointer"
               >
                 <Send className="w-4 h-4" strokeWidth={1.75} />
                 {submitting ? 'Submitting Inquiry...' : 'Submit Inquiry'}

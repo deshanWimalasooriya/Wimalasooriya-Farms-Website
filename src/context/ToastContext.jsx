@@ -32,16 +32,16 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => {
           const styles =
             t.type === 'success'
-              ? 'border-[#16A34A]/35 bg-white text-[#111827] dark:bg-[#121C16]/95 dark:text-white dark:border-emerald-400/35'
+              ? 'border-[#10B981]/35 bg-white text-[#0D2117] dark:bg-[#111E17]/95 dark:text-white dark:border-[#10B981]/35'
               : t.type === 'error'
                 ? 'border-red-300 bg-white text-red-900 dark:bg-[#1F1212]/95 dark:text-red-100 dark:border-red-400/35'
-                : 'border-[#E3E7E1] bg-white text-[#111827] dark:bg-[#121C16]/95 dark:text-white dark:border-white/15';
+                : 'border-[#DCE6E0] bg-white text-[#0D2117] dark:bg-[#111E17]/95 dark:text-white dark:border-[#1E3529]';
           const iconColor =
             t.type === 'success'
-              ? 'text-[#16A34A] dark:text-emerald-400'
+              ? 'text-[#0F764A] dark:text-[#10B981]'
               : t.type === 'error'
                 ? 'text-red-600 dark:text-red-400'
-                : 'text-[#1B3B2B] dark:text-[#D6B265]';
+                : 'text-[#0F764A] dark:text-[#F59E0B]';
           const Icon =
             t.type === 'success'
               ? CheckCircle2

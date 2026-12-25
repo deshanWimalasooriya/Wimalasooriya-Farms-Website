@@ -6,7 +6,7 @@ import { saveMainFarmSettings, subscribeDoc } from '../../services/farmService';
 import { mapFirestoreError } from '../../utils/farmHelpers';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3.5 py-2.5 text-sm text-[#111827] dark:text-white placeholder:text-[#525856] dark:placeholder:text-white/40 outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60';
+  'w-full rounded-xl bg-[#F7FAF8] dark:bg-[#0B140F] border border-[#DCE6E0] dark:border-[#1E3529] px-3.5 py-2.5 text-sm text-[#0D2117] dark:text-white placeholder:text-[#4B5E54] dark:placeholder:text-white/40 outline-none focus:border-[#0F764A] dark:focus:border-[#10B981]';
 
 export default function AdminSettingsPage() {
   const { showSuccess, showError } = useToast();
@@ -66,16 +66,16 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-6xl">
       <div>
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0D2117] dark:text-white">
           Farm Settings &amp; Release Manager
         </h2>
-        <p className="text-sm text-[#525856] dark:text-white/65">
+        <p className="text-sm text-[#4B5E54] dark:text-white/65">
           Updates{' '}
-          <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-xs font-semibold text-[#1B3B2B] dark:text-emerald-300">
+          <code className="px-1.5 py-0.5 rounded bg-[#EEF5F1] dark:bg-white/[0.06] border border-[#DCE6E0] dark:border-[#1E3529] text-xs font-semibold text-[#0F764A] dark:text-[#10B981]">
             farm_settings/main_settings
           </code>{' '}
           and{' '}
-          <code className="px-1.5 py-0.5 rounded bg-[#F3F4F2] dark:bg-white/[0.06] border border-[#E3E7E1] dark:border-white/12 text-xs font-semibold text-[#1B3B2B] dark:text-emerald-300">
+          <code className="px-1.5 py-0.5 rounded bg-[#EEF5F1] dark:bg-white/[0.06] border border-[#DCE6E0] dark:border-[#1E3529] text-xs font-semibold text-[#0F764A] dark:text-[#10B981]">
             farm_settings/companyLocation
           </code>{' '}
           across Admin, Customer, Shareholder, and Web platforms.
@@ -85,9 +85,9 @@ export default function AdminSettingsPage() {
       <CompanyLocationCard />
 
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
-          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Settings className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-6 space-y-4">
+          <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white flex items-center gap-2">
+            <Settings className="w-4 h-4 text-[#0F764A] dark:text-[#10B981]" strokeWidth={1.75} />
             Company Profile &amp; Egg Pricing
           </h3>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -182,9 +182,9 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
-          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-6 space-y-4">
+          <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white flex items-center gap-2">
+            <Smartphone className="w-4 h-4 text-[#0F764A] dark:text-[#10B981]" strokeWidth={1.75} />
             Android APK Releases &amp; OTA Updater Links
           </h3>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -313,7 +313,7 @@ export default function AdminSettingsPage() {
 
           <label
             htmlFor="settings-force-update"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#111827] dark:text-white/85 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#0D2117] dark:text-white/85 cursor-pointer"
           >
             <input
               id="settings-force-update"
@@ -321,7 +321,7 @@ export default function AdminSettingsPage() {
               type="checkbox"
               checked={form.forceAdminUpdate}
               onChange={(e) => setForm({ ...form, forceAdminUpdate: e.target.checked })}
-              className="accent-[#1B3B2B] dark:accent-emerald-400"
+              className="accent-[#0F764A] dark:accent-[#10B981]"
             />
             Require mandatory Admin App update
           </label>
@@ -330,7 +330,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold px-6 py-3 text-sm shadow-lg cursor-pointer transition"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold px-6 py-3 text-sm shadow-lg shadow-[#0F764A]/20 cursor-pointer transition"
         >
           <Save className="w-4 h-4" strokeWidth={1.75} />
           {saving ? 'Saving Settings...' : 'Save All Settings'}

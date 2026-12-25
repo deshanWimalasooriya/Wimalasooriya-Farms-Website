@@ -58,7 +58,7 @@ export function LoadingSkeleton({ rows = 4 }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-16 rounded-2xl bg-[#F3F4F2] border border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10"
+          className="h-16 rounded-2xl bg-[#EEF5F1] border border-[#DCE6E0] dark:bg-[#111E17] dark:border-[#1E3529]"
         />
       ))}
     </div>
@@ -67,15 +67,15 @@ export function LoadingSkeleton({ rows = 4 }) {
 
 export function EmptyState({ icon: Icon, title, subtitle, action }) {
   return (
-    <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-10 text-center flex flex-col items-center justify-center">
+    <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-10 text-center flex flex-col items-center justify-center">
       {Icon && (
-        <div className="w-12 h-12 rounded-2xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-2xl bg-[#EEF5F1] border border-[#DCE6E0] text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/25 dark:text-[#10B981] flex items-center justify-center mb-3">
           <Icon className="w-6 h-6" strokeWidth={1.75} />
         </div>
       )}
-      <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">{title}</h3>
+      <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">{title}</h3>
       {subtitle && (
-        <p className="text-sm text-[#525856] dark:text-white/65 mt-1 max-w-md">{subtitle}</p>
+        <p className="text-sm text-[#4B5E54] dark:text-white/70 mt-1 max-w-md">{subtitle}</p>
       )}
       {action && <div className="mt-4">{action}</div>}
     </div>

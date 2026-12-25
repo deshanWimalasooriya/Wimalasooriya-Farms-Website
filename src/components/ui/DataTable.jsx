@@ -11,7 +11,7 @@ export function DataTable({ columns = [], data = [], emptyMessage = 'No records 
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
         <thead>
-          <tr className="bg-[#F3F4F2] dark:bg-white/[0.03] border-b border-[#E3E7E1] dark:border-white/10 text-[#525856] dark:text-white/55 uppercase tracking-[0.12em] text-[11px]">
+          <tr className="bg-[#EEF5F1] dark:bg-white/[0.03] border-b border-[#DCE6E0] dark:border-[#1E3529] text-[#4B5E54] dark:text-white/60 uppercase tracking-[0.12em] text-[11px]">
             {columns.map((col) => (
               <th
                 key={col.key || col.label}
@@ -22,7 +22,7 @@ export function DataTable({ columns = [], data = [], emptyMessage = 'No records 
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#E3E7E1] dark:divide-white/10">
+        <tbody className="divide-y divide-[#DCE6E0] dark:divide-[#1E3529]">
           {data.map((row, idx) => renderRow(row, idx))}
         </tbody>
       </table>

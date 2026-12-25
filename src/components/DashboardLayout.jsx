@@ -54,21 +54,21 @@ export default function DashboardLayout({
         : 'Partner';
 
   const SidebarBody = (
-    <div className="flex flex-col h-full bg-white border-r border-[#E3E7E1] dark:bg-[#0E1612] dark:border-white/10">
+    <div className="flex flex-col h-full bg-white border-r border-[#DCE6E0] dark:bg-[#080E0B] dark:border-[#1E3529]">
       {/* Brand + Role Header */}
-      <div className="h-16 px-4 flex items-center justify-between border-b border-[#E3E7E1] dark:border-white/10">
+      <div className="h-16 px-4 flex items-center justify-between border-b border-[#DCE6E0] dark:border-[#1E3529]">
         <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
           <img
             src="/logo.png"
             alt="Wimalasooriya Farms"
-            className="w-8 h-8 rounded-full border border-[#E3E7E1] dark:border-white/20 shrink-0 object-cover"
+            className="w-8 h-8 rounded-full border border-[#DCE6E0] dark:border-[#1E3529] shrink-0 object-cover"
           />
           {!collapsed && (
             <div className="min-w-0">
-              <div className="font-heading text-xs font-extrabold text-[#12231B] dark:text-white truncate">
+              <div className="font-heading text-xs font-extrabold text-[#0D2117] dark:text-white truncate">
                 Wimalasooriya
               </div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B3B2B] dark:text-emerald-400 truncate">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F764A] dark:text-[#10B981] truncate">
                 {roleTitle}
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function DashboardLayout({
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="hidden lg:inline-flex p-1.5 rounded-lg text-[#525856] hover:text-[#111827] hover:bg-[#F3F4F2] dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
+          className="hidden lg:inline-flex p-1.5 rounded-lg text-[#4B5E54] hover:text-[#0D2117] hover:bg-[#EEF5F1] dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
         >
           {collapsed ? (
             <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
@@ -103,8 +103,8 @@ export default function DashboardLayout({
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   item.active
-                    ? 'bg-[#1B3B2B] text-white dark:bg-white/12 dark:text-white dark:border dark:border-white/15'
-                    : 'text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-[#0F764A] text-white dark:bg-[#10B981]/15 dark:text-[#10B981] dark:border dark:border-[#10B981]/30'
+                    : 'text-[#4B5E54] dark:text-white/70 hover:bg-[#EEF5F1] dark:hover:bg-white/[0.06] hover:text-[#0D2117] dark:hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -145,8 +145,8 @@ export default function DashboardLayout({
               className={({ isActive }) =>
                 `flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-[#1B3B2B] text-white dark:bg-white/12 dark:text-white dark:border dark:border-white/15'
-                    : 'text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-[#0F764A] text-white dark:bg-[#10B981]/15 dark:text-[#10B981] dark:border dark:border-[#10B981]/30'
+                    : 'text-[#4B5E54] dark:text-white/70 hover:bg-[#EEF5F1] dark:hover:bg-white/[0.06] hover:text-[#0D2117] dark:hover:text-white'
                 }`
               }
             >
@@ -165,10 +165,10 @@ export default function DashboardLayout({
       </nav>
 
       {/* Sidebar Footer */}
-      <div className="p-3 border-t border-[#E3E7E1] dark:border-white/10 space-y-1">
+      <div className="p-3 border-t border-[#DCE6E0] dark:border-[#1E3529] space-y-1">
         <Link
           to="/"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#525856] dark:text-white/70 hover:bg-[#F3F4F2] dark:hover:bg-white/[0.06] hover:text-[#111827] dark:hover:text-white transition"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#4B5E54] dark:text-white/70 hover:bg-[#EEF5F1] dark:hover:bg-white/[0.06] hover:text-[#0D2117] dark:hover:text-white transition"
         >
           <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           {!collapsed && <span>Back to Website</span>}
@@ -186,7 +186,7 @@ export default function DashboardLayout({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F8F8F5] text-[#111827] dark:bg-[#0B120E] dark:text-white">
+    <div className="min-h-screen flex bg-[#F7FAF8] text-[#0D2117] dark:bg-[#080E0B] dark:text-white">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 transition-all duration-200 no-print ${
@@ -200,12 +200,12 @@ export default function DashboardLayout({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex no-print">
           <div className="w-64 h-full relative z-10">{SidebarBody}</div>
-          <div className="flex-1 bg-black/55 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="flex-1 bg-[#0D2117]/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close sidebar"
-            className="absolute top-3 right-3 p-2 rounded-full bg-white dark:bg-[#121C16] text-[#111827] dark:text-white border border-[#E3E7E1] dark:border-white/15"
+            className="absolute top-3 right-3 p-2 rounded-full bg-white dark:bg-[#111E17] text-[#0D2117] dark:text-white border border-[#DCE6E0] dark:border-[#1E3529]"
           >
             <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -214,21 +214,21 @@ export default function DashboardLayout({
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 border-b border-[#E3E7E1] bg-white/95 dark:border-white/10 dark:bg-[#0E1612]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
+        <header className="sticky top-0 z-30 h-16 border-b border-[#DCE6E0] bg-white/95 dark:border-[#1E3529] dark:bg-[#080E0B]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open sidebar"
-              className="lg:hidden p-2 rounded-lg border border-[#E3E7E1] dark:border-white/15 text-[#111827] dark:text-white"
+              className="lg:hidden p-2 rounded-lg border border-[#DCE6E0] dark:border-[#1E3529] text-[#0D2117] dark:text-white"
             >
               <Menu className="w-5 h-5" strokeWidth={1.75} />
             </button>
             <div className="min-w-0 flex items-center gap-2.5">
-              <h1 className="font-heading text-sm sm:text-base font-bold text-[#12231B] dark:text-white truncate">
+              <h1 className="font-heading text-sm sm:text-base font-bold text-[#0D2117] dark:text-white truncate">
                 {sectionTitle}
               </h1>
-              <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.12em] bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/12 dark:text-[#D6B265]">
+              <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.12em] bg-[#FEF3C7] border border-[#D97706]/25 text-[#D97706] dark:bg-[#F59E0B]/15 dark:border-[#F59E0B]/30 dark:text-[#F59E0B]">
                 {roleLabel}
               </span>
             </div>
@@ -238,8 +238,8 @@ export default function DashboardLayout({
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-emerald-500/15 dark:border-emerald-400/25 dark:text-emerald-300 text-[11px] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] text-[11px] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
               Live Sync
             </span>
 
@@ -251,32 +251,32 @@ export default function DashboardLayout({
               <button
                 type="button"
                 onClick={() => setAccountMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-xl pl-1.5 pr-2 py-1 hover:bg-[#F3F4F2] dark:hover:bg-white/10 transition cursor-pointer"
+                className="flex items-center gap-2 rounded-xl pl-1.5 pr-2 py-1 hover:bg-[#EEF5F1] dark:hover:bg-white/10 transition cursor-pointer"
               >
-                <span className="w-8 h-8 rounded-full bg-[#1B3B2B] text-white dark:bg-white/15 dark:border dark:border-white/20 flex items-center justify-center text-xs font-bold">
+                <span className="w-8 h-8 rounded-full bg-[#0F764A] text-white dark:bg-[#10B981]/20 dark:border dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center text-xs font-bold">
                   {avatarInitial}
                 </span>
                 <div className="hidden sm:block text-left leading-tight">
-                  <div className="text-xs font-bold text-[#111827] dark:text-white truncate max-w-[130px]">
+                  <div className="text-xs font-bold text-[#0D2117] dark:text-white truncate max-w-[130px]">
                     {displayName}
                   </div>
-                  <div className="text-[10px] text-[#525856] dark:text-white/60 font-medium">
+                  <div className="text-[10px] text-[#4B5E54] dark:text-white/60 font-medium">
                     {roleLabel}
                   </div>
                 </div>
                 <ChevronDown
-                  className="w-3.5 h-3.5 text-[#525856] dark:text-white/60"
+                  className="w-3.5 h-3.5 text-[#4B5E54] dark:text-white/60"
                   strokeWidth={1.75}
                 />
               </button>
 
               {accountMenuOpen && (
-                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white border border-[#E3E7E1] shadow-xl dark:bg-[#121C16]/95 dark:backdrop-blur-2xl dark:border-white/15 dark:shadow-2xl py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-[#E3E7E1] dark:border-white/10">
-                    <div className="text-xs font-bold text-[#111827] dark:text-white truncate">
+                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white border border-[#DCE6E0] shadow-xl dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-2xl py-1.5 z-50">
+                  <div className="px-3.5 py-2 border-b border-[#DCE6E0] dark:border-[#1E3529]">
+                    <div className="text-xs font-bold text-[#0D2117] dark:text-white truncate">
                       {displayName}
                     </div>
-                    <div className="text-[11px] text-[#525856] dark:text-white/60 truncate">
+                    <div className="text-[11px] text-[#4B5E54] dark:text-white/60 truncate">
                       {firebaseUser?.email}
                     </div>
                   </div>
@@ -286,7 +286,7 @@ export default function DashboardLayout({
                       setAccountMenuOpen(false);
                       navigate('/');
                     }}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-white/90 hover:bg-[#F3F4F2] dark:hover:bg-white/10 cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#0D2117] dark:text-white/90 hover:bg-[#EEF5F1] dark:hover:bg-white/10 cursor-pointer"
                   >
                     <Home className="w-3.5 h-3.5 text-[#525856] dark:text-white/60" strokeWidth={1.75} />
                     Public Website

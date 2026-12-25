@@ -11,6 +11,7 @@ import {
   Truck,
 } from 'lucide-react';
 import PageHeroHeader from '../components/PageHeroHeader';
+import { handleMediaError, pageMedia } from '../config/pageMedia';
 import { useAuth } from '../context/AuthContext';
 import { subscribeDoc } from '../services/farmService';
 
@@ -107,15 +108,16 @@ export default function AppsPage() {
             ? 'Download verified APK builds synced directly with farm_settings/main_settings.'
             : 'Download the official Customer Wholesale Android APK synced directly with farm_settings/main_settings.'
         }
+        media={pageMedia.mobileAppBanner}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-8">
         {farmSettings?.releaseNotes && (
-          <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl p-5">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B3B2B] dark:text-emerald-400">
+          <div className="rounded-2xl bg-white border border-[#DCE6E0] shadow-sm dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-xl p-5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F764A] dark:text-[#10B981]">
               Latest Release Notes
             </div>
-            <p className="text-sm text-[#525856] dark:text-white/75 mt-1">
+            <p className="text-sm text-[#4B5E54] dark:text-white/75 mt-1">
               {farmSettings.releaseNotes}
             </p>
           </div>
@@ -126,48 +128,48 @@ export default function AppsPage() {
             {visibleApps.map((app) => (
               <div
                 key={app.title}
-                className={`rounded-2xl bg-white border shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:shadow-2xl p-6 flex flex-col justify-between wf-card-hover ${
+                className={`rounded-2xl bg-white border shadow-sm dark:bg-[#111E17] dark:shadow-xl p-6 flex flex-col justify-between wf-card-hover ${
                   app.featured
-                    ? 'border-[#1B3B2B] dark:border-emerald-400/35'
-                    : 'border-[#E3E7E1] dark:border-white/12'
+                    ? 'border-[#0F764A]/40 dark:border-[#10B981]/45'
+                    : 'border-[#DCE6E0] dark:border-[#1E3529]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center">
                       <app.icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap justify-end">
                       {app.restrictedBadge && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-[#D6B265]/15 dark:text-[#D6B265] dark:border-[#D6B265]/30">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#D97706] border border-[#D97706]/25 dark:bg-[#F59E0B]/15 dark:text-[#F59E0B] dark:border-[#F59E0B]/30">
                           <Lock className="w-3 h-3" strokeWidth={1.75} />
                           {app.restrictedBadge}
                         </span>
                       )}
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/90 tabular-nums">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF5F1] border border-[#DCE6E0] text-[#0D2117] dark:bg-white/[0.06] dark:border-[#1E3529] dark:text-white/90 tabular-nums">
                         {app.version}
                       </span>
                     </div>
                   </div>
 
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525856] dark:text-white/55">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/55">
                     {app.role}
                   </div>
-                  <h2 className="font-heading text-xl font-bold text-[#111827] dark:text-white mt-1">
+                  <h2 className="font-heading text-xl font-bold text-[#0D2117] dark:text-white mt-1">
                     {app.title}
                   </h2>
-                  <p className="text-sm text-[#525856] dark:text-white/70 mt-2.5 leading-relaxed">
+                  <p className="text-sm text-[#4B5E54] dark:text-white/70 mt-2.5 leading-relaxed">
                     {app.desc}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-[#E3E7E1] dark:border-white/10 pt-4">
+                  <ul className="mt-5 space-y-2 border-t border-[#DCE6E0] dark:border-[#1E3529] pt-4">
                     {app.highlights.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2 text-xs text-[#525856] dark:text-white/75"
+                        className="flex items-start gap-2 text-xs text-[#4B5E54] dark:text-white/75"
                       >
                         <CheckCircle2
-                          className="w-4 h-4 text-[#16A34A] dark:text-emerald-400 shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
                           strokeWidth={1.75}
                         />
                         <span>{pt}</span>
@@ -183,8 +185,8 @@ export default function AppsPage() {
                     rel="noreferrer"
                     className={`mt-6 inline-flex items-center justify-center gap-2 rounded-xl font-semibold py-3 px-4 text-sm transition ${
                       app.featured
-                        ? 'bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] shadow-lg'
-                        : 'bg-[#F3F4F2] hover:bg-[#E3E7E1] border border-[#E3E7E1] text-[#111827] dark:bg-white/10 dark:hover:bg-white/18 dark:border-white/20 dark:text-white'
+                        ? 'bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B]'
+                        : 'bg-[#EEF5F1] hover:bg-[#DCE6E0] border border-[#DCE6E0] text-[#0D2117] dark:bg-white/10 dark:hover:bg-white/18 dark:border-[#1E3529] dark:text-white'
                     }`}
                   >
                     <Download className="w-4 h-4" strokeWidth={1.75} />
@@ -192,7 +194,7 @@ export default function AppsPage() {
                     <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
                   </a>
                 ) : (
-                  <div className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#525856] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/60 font-semibold py-3 px-4 text-xs">
+                  <div className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#EEF5F1] border border-[#DCE6E0] text-[#4B5E54] dark:bg-white/[0.06] dark:border-[#1E3529] dark:text-white/60 font-semibold py-3 px-4 text-xs">
                     {app.ctaLabel}
                   </div>
                 )}
@@ -201,43 +203,43 @@ export default function AppsPage() {
           </div>
         ) : (
           /* Single-App Featured Showcase for Non-Admins & Non-Shareholders */
-          <div className="rounded-2xl bg-white border border-[#E3E7E1] shadow-sm dark:bg-[#121C16]/80 dark:backdrop-blur-xl dark:border-white/12 dark:shadow-2xl overflow-hidden grid lg:grid-cols-12">
+          <div className="rounded-3xl bg-white border border-[#DCE6E0] shadow-lg dark:bg-[#111E17] dark:border-[#1E3529] dark:shadow-2xl overflow-hidden grid lg:grid-cols-12">
             <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#F3F4F2] border border-[#E3E7E1] text-[#1B3B2B] dark:bg-white/[0.06] dark:border-white/10 dark:text-emerald-400 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981] flex items-center justify-center">
                     <Smartphone className="w-5 h-5" strokeWidth={1.75} />
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F3F4F2] border border-[#E3E7E1] text-[#111827] dark:bg-white/[0.06] dark:border-white/10 dark:text-white/90 tabular-nums">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF5F1] border border-[#DCE6E0] text-[#0D2117] dark:bg-white/[0.06] dark:border-[#1E3529] dark:text-white/90 tabular-nums">
                     {customerApp.version}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16A34A] dark:text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/25 text-xs font-semibold text-[#0F764A] dark:bg-[#10B981]/15 dark:border-[#10B981]/30 dark:text-[#10B981]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                     Android APK Ready
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525856] dark:text-white/55">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4B5E54] dark:text-white/55">
                     {customerApp.role}
                   </div>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#12231B] dark:text-white mt-1">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0D2117] dark:text-white mt-1">
                     {customerApp.title}
                   </h2>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#525856] dark:text-white/75 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4B5E54] dark:text-white/75 leading-relaxed">
                   {customerApp.desc}
                 </p>
 
-                <ul className="space-y-2.5 pt-2 border-t border-[#E3E7E1] dark:border-white/10">
+                <ul className="space-y-2.5 pt-2 border-t border-[#DCE6E0] dark:border-[#1E3529]">
                   {customerApp.highlights.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 text-sm text-[#111827] dark:text-white/85"
+                      className="flex items-start gap-2.5 text-sm text-[#0D2117] dark:text-white/85"
                     >
                       <CheckCircle2
-                        className="w-4 h-4 text-[#16A34A] dark:text-emerald-400 shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
                         strokeWidth={1.75}
                       />
                       <span>{pt}</span>
@@ -251,77 +253,81 @@ export default function AppsPage() {
                   href={customerApp.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-3.5 px-6 text-sm shadow-lg transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white shadow-lg shadow-[#0F764A]/20 hover:-translate-y-0.5 dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-3.5 px-6 text-sm transition-all"
                 >
                   <Download className="w-4 h-4" strokeWidth={1.75} />
                   Download Android App
                   <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </a>
-                <span className="text-xs text-[#525856] dark:text-white/60">
+                <span className="text-xs text-[#4B5E54] dark:text-white/60">
                   Direct signed release &bull; Android 8.0+
                 </span>
               </div>
             </div>
 
-            {/* Right: Clean Mobile Device Preview */}
-            <div className="lg:col-span-5 bg-[#F3F4F2] border-t lg:border-t-0 lg:border-l border-[#E3E7E1] dark:bg-white/[0.04] dark:border-white/10 p-8 flex items-center justify-center">
-              <div className="w-full max-w-[280px] rounded-[28px] bg-white border border-[#E3E7E1] dark:bg-[#0E1612]/90 dark:border-white/15 p-4 shadow-xl space-y-3">
-                <div className="flex items-center justify-between pb-2.5 border-b border-[#E3E7E1] dark:border-white/10">
+            {/* Right: Dedicated Daylight Operations Visual + Clean Mobile Preview */}
+            <div className="lg:col-span-5 bg-[#EEF5F1] border-t lg:border-t-0 lg:border-l border-[#DCE6E0] dark:bg-[#0B140F] dark:border-[#1E3529] p-6 sm:p-8 flex flex-col items-center justify-center gap-5">
+              <div className="w-full rounded-2xl overflow-hidden border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm bg-white dark:bg-[#111E17]">
+                <img
+                  src={pageMedia.mobileAppBanner.src}
+                  onError={handleMediaError(pageMedia.mobileAppBanner)}
+                  loading="eager"
+                  decoding="async"
+                  alt={pageMedia.mobileAppBanner.alt}
+                  className="w-full h-36 object-cover object-center block"
+                />
+              </div>
+
+              <div className="w-full max-w-[290px] rounded-2xl bg-white border border-[#DCE6E0] dark:bg-[#111E17] dark:border-[#1E3529] p-4 shadow-md space-y-3">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#DCE6E0] dark:border-[#1E3529]">
                   <div className="flex items-center gap-2">
                     <img
                       src="/logo.png"
                       alt="Wimalasooriya Farms"
-                      className="w-6 h-6 rounded-full object-cover border border-[#E3E7E1] dark:border-white/20"
+                      className="w-6 h-6 rounded-full object-cover border border-[#DCE6E0] dark:border-[#1E3529]"
                     />
-                    <span className="font-heading text-xs font-extrabold text-[#12231B] dark:text-white">
+                    <span className="font-heading text-xs font-extrabold text-[#0D2117] dark:text-white">
                       Wimalasooriya Shop
                     </span>
                   </div>
-                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                  <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                 </div>
 
-                <div className="rounded-xl bg-[#1B3B2B] dark:bg-white/10 dark:border dark:border-white/10 text-white p-3.5 space-y-1">
-                  <div className="text-[10px] uppercase tracking-wider text-white/75 font-semibold">
+                <div className="rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 dark:bg-[#10B981]/15 dark:border-[#10B981]/30 p-3.5 space-y-1">
+                  <div className="text-[10px] uppercase tracking-wider text-[#0F764A] dark:text-[#10B981] font-semibold">
                     Live Wholesale Benchmark
                   </div>
-                  <div className="font-heading text-xl font-extrabold tabular-nums">
+                  <div className="font-heading text-xl font-extrabold text-[#0D2117] dark:text-white tabular-nums">
                     {farmSettings?.unitEggPrice
                       ? `LKR ${Number(farmSettings.unitEggPrice).toFixed(2)}`
                       : 'LKR 40.00'}{' '}
-                    <span className="text-xs font-normal text-white/75">/ Egg</span>
+                    <span className="text-xs font-normal text-[#4B5E54] dark:text-white/70">
+                      / Egg
+                    </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.05] dark:border-white/10 p-3">
+                  <div className="rounded-xl bg-[#F7FAF8] border border-[#DCE6E0] dark:bg-white/[0.04] dark:border-[#1E3529] p-3">
                     <Gift
-                      className="w-4 h-4 text-[#16A34A] dark:text-emerald-400 mb-1.5"
+                      className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] mb-1.5"
                       strokeWidth={1.75}
                     />
-                    <div className="font-bold text-[#111827] dark:text-white">My Egg Bag</div>
-                    <div className="text-[11px] text-[#525856] dark:text-white/60">
+                    <div className="font-bold text-[#0D2117] dark:text-white">My Egg Bag</div>
+                    <div className="text-[11px] text-[#4B5E54] dark:text-white/60">
                       100 + 1 Free
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.05] dark:border-white/10 p-3">
+                  <div className="rounded-xl bg-[#F7FAF8] border border-[#DCE6E0] dark:bg-white/[0.04] dark:border-[#1E3529] p-3">
                     <Truck
-                      className="w-4 h-4 text-[#1B3B2B] dark:text-[#D6B265] mb-1.5"
+                      className="w-4 h-4 text-[#0F764A] dark:text-[#10B981] mb-1.5"
                       strokeWidth={1.75}
                     />
-                    <div className="font-bold text-[#111827] dark:text-white">Live Van</div>
-                    <div className="text-[11px] text-[#525856] dark:text-white/60">
+                    <div className="font-bold text-[#0D2117] dark:text-white">Live Van</div>
+                    <div className="text-[11px] text-[#4B5E54] dark:text-white/60">
                       Route Tracked
                     </div>
                   </div>
-                </div>
-
-                <div className="rounded-xl bg-[#F8F8F5] border border-[#E3E7E1] dark:bg-white/[0.05] dark:border-white/10 p-3 flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#111827] dark:text-white">
-                    Wilgamuwa Dispatch
-                  </span>
-                  <span className="font-semibold text-[#16A34A] dark:text-emerald-400">
-                    Same-Day Sync
-                  </span>
                 </div>
               </div>
             </div>

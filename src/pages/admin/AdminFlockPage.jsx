@@ -28,7 +28,7 @@ import {
 } from '../../utils/farmHelpers';
 
 const fieldCls =
-  'w-full rounded-xl bg-[#F8F8F5] dark:bg-white/[0.05] border border-[#E3E7E1] dark:border-white/15 px-3 py-2 text-xs text-[#111827] dark:text-white outline-none focus:border-[#1B3B2B] dark:focus:border-emerald-400/60 dark:[&>option]:bg-[#121C16] dark:[&>option]:text-white';
+  'w-full rounded-xl bg-[#F7FAF8] dark:bg-[#0B140F] border border-[#DCE6E0] dark:border-[#1E3529] px-3 py-2 text-xs text-[#0D2117] dark:text-white outline-none focus:border-[#0F764A] dark:focus:border-[#10B981] dark:[&>option]:bg-[#111E17] dark:[&>option]:text-white';
 
 export default function AdminFlockPage() {
   const { userProfile } = useAuth();
@@ -151,18 +151,18 @@ export default function AdminFlockPage() {
     }
   };
 
-  const gridStroke = isDark ? 'rgba(255,255,255,0.08)' : '#E3E7E1';
-  const axisStroke = isDark ? 'rgba(255,255,255,0.55)' : '#525856';
-  const lineStroke = isDark ? '#34D399' : '#1B3B2B';
-  const areaFill = isDark ? 'rgba(52, 211, 153, 0.2)' : 'rgba(27, 59, 43, 0.14)';
+  const gridStroke = isDark ? '#1E3529' : '#DCE6E0';
+  const axisStroke = isDark ? 'rgba(255,255,255,0.65)' : '#4B5E54';
+  const lineStroke = isDark ? '#10B981' : '#0F764A';
+  const areaFill = isDark ? 'rgba(16, 185, 129, 0.2)' : 'rgba(15, 118, 74, 0.14)';
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0D2117] dark:text-white">
           Flock &amp; Production Management
         </h2>
-        <p className="text-sm text-[#525856] dark:text-white/65">
+        <p className="text-sm text-[#4B5E54] dark:text-white/65">
           Manage layer batches, mortality, daily egg yields, home usage, and breakage deductions.
         </p>
       </div>
@@ -192,8 +192,8 @@ export default function AdminFlockPage() {
       </div>
 
       {/* Flock Size Chart */}
-      <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6">
-        <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
+      <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-6">
+        <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white mb-4">
           Flock Size Over Time
         </h3>
         <div className="h-60">
@@ -208,10 +208,10 @@ export default function AdminFlockPage() {
               <YAxis stroke={axisStroke} fontSize={11} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: isDark ? '#121C16' : '#FFFFFF',
-                  border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #E3E7E1',
+                  backgroundColor: isDark ? '#111E17' : '#FFFFFF',
+                  border: isDark ? '1px solid #1E3529' : '1px solid #DCE6E0',
                   borderRadius: '12px',
-                  color: isDark ? '#FFFFFF' : '#111827',
+                  color: isDark ? '#FFFFFF' : '#0D2117',
                   fontSize: '12px',
                 }}
               />
@@ -231,10 +231,10 @@ export default function AdminFlockPage() {
       <div className="grid lg:grid-cols-3 gap-6">
         <form
           onSubmit={handleFlockSubmit}
-          className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
+          className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5 space-y-3.5"
         >
-          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Bird className="w-4 h-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
+          <h3 className="font-heading text-sm font-bold text-[#0D2117] dark:text-white flex items-center gap-2">
+            <Bird className="w-4 h-4 text-[#0F764A] dark:text-[#10B981]" strokeWidth={1.75} />
             Update Flock Batch / Mortality
           </h3>
           <label htmlFor="flock-hen-action" className="sr-only">
@@ -291,7 +291,7 @@ export default function AdminFlockPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
+            className="w-full rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
           >
             Save Flock Change
           </button>
@@ -299,10 +299,10 @@ export default function AdminFlockPage() {
 
         <form
           onSubmit={handleYieldSubmit}
-          className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
+          className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5 space-y-3.5"
         >
-          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <Egg className="w-4 h-4 text-[#1B3B2B] dark:text-emerald-400" strokeWidth={1.75} />
+          <h3 className="font-heading text-sm font-bold text-[#0D2117] dark:text-white flex items-center gap-2">
+            <Egg className="w-4 h-4 text-[#0F764A] dark:text-[#10B981]" strokeWidth={1.75} />
             Record Daily Egg Yield
           </h3>
           <label htmlFor="flock-egg-yield" className="sr-only">
@@ -322,7 +322,7 @@ export default function AdminFlockPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#1B3B2B] hover:bg-[#132B1F] text-white dark:bg-white dark:hover:bg-[#EDF2EE] dark:text-[#101C15] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
+            className="w-full rounded-xl bg-[#0F764A] hover:bg-[#0A5C39] text-white dark:bg-[#10B981] dark:hover:bg-[#059669] dark:text-[#04140B] font-semibold py-2.5 text-xs shadow-lg transition cursor-pointer"
           >
             + Add Egg Collection
           </button>
@@ -330,7 +330,7 @@ export default function AdminFlockPage() {
 
         <form
           onSubmit={handleReductionSubmit}
-          className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3.5"
+          className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5 space-y-3.5"
         >
           <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
             <MinusCircle className="w-4 h-4 text-red-600 dark:text-red-400" strokeWidth={1.75} />
@@ -386,23 +386,23 @@ export default function AdminFlockPage() {
 
       {/* History Tables */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3">
-          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#0D2117] dark:text-white">
             Recent Flock Ledger
           </h3>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {flockLedger.slice(0, 15).map((f) => (
               <div
                 key={f.id}
-                className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 px-3 py-2.5"
+                className="flex items-center justify-between text-xs rounded-xl bg-[#F7FAF8] dark:bg-white/[0.04] border border-[#DCE6E0] dark:border-[#1E3529] px-3 py-2.5"
               >
                 <div>
-                  <span className="font-bold text-[#111827] dark:text-white tabular-nums">
+                  <span className="font-bold text-[#0D2117] dark:text-white tabular-nums">
                     {f.action === 'add' ? `+${f.count}` : `-${f.count}`} Hens
                   </span>{' '}
-                  &bull; <span className="text-[#525856] dark:text-white/65">{f.reason}</span>
+                  &bull; <span className="text-[#4B5E54] dark:text-white/65">{f.reason}</span>
                 </div>
-                <span className="text-[#525856] dark:text-white/55 tabular-nums">
+                <span className="text-[#4B5E54] dark:text-white/55 tabular-nums">
                   {formatDateTime(f.timestamp)}
                 </span>
               </div>
@@ -410,23 +410,23 @@ export default function AdminFlockPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5 space-y-3">
-          <h3 className="font-heading text-sm font-bold text-[#111827] dark:text-white">
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#0D2117] dark:text-white">
             Recent Egg Logs
           </h3>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {eggLogs.slice(0, 15).map((e) => (
               <div
                 key={e.id}
-                className="flex items-center justify-between text-xs rounded-xl bg-[#F8F8F5] dark:bg-white/[0.04] border border-[#E3E7E1] dark:border-white/10 px-3 py-2.5"
+                className="flex items-center justify-between text-xs rounded-xl bg-[#F7FAF8] dark:bg-white/[0.04] border border-[#DCE6E0] dark:border-[#1E3529] px-3 py-2.5"
               >
                 <div className="flex items-center gap-2">
                   <StatusBadge status={e.type || 'production'} />
-                  <span className="font-bold text-[#111827] dark:text-white tabular-nums">
+                  <span className="font-bold text-[#0D2117] dark:text-white tabular-nums">
                     {formatInt(e.count || e.producedCount || e.soldCount || e.brokenCount)} eggs
                   </span>
                 </div>
-                <span className="text-[#525856] dark:text-white/55 tabular-nums">
+                <span className="text-[#4B5E54] dark:text-white/55 tabular-nums">
                   {formatDateTime(e.timestamp)}
                 </span>
               </div>

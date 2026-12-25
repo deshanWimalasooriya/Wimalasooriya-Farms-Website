@@ -6,8 +6,8 @@ export function ThemeToggle({ className = '', variant = 'default' }) {
 
   const variantCls =
     variant === 'glass'
-      ? 'border-transparent hover:border-white/20 hover:bg-white/10 text-white/85 hover:text-white'
-      : 'border-transparent hover:border-[#E5E7E2] hover:bg-[#F3F4F2] text-[#525856] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-white dark:hover:bg-[#1D2421] dark:hover:border-[#262E2B]';
+      ? 'border-[#DCE6E0] bg-white/80 hover:bg-[#EEF5F1] text-[#0D2117] dark:border-[#1E3529] dark:bg-white/5 dark:hover:bg-white/10 dark:text-white/85'
+      : 'border-transparent hover:border-[#DCE6E0] hover:bg-[#EEF5F1] text-[#4B5E54] hover:text-[#0D2117] dark:text-white/75 dark:hover:text-white dark:hover:bg-[#111E17] dark:hover:border-[#1E3529]';
 
   return (
     <button

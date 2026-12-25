@@ -132,13 +132,13 @@ export default function AdminOverviewPage() {
     return days;
   }, [eggLogs, ledger]);
 
-  const gridStroke = isDark ? 'rgba(255,255,255,0.08)' : '#E3E7E1';
-  const axisStroke = isDark ? 'rgba(255,255,255,0.55)' : '#525856';
+  const gridStroke = isDark ? '#1E3529' : '#DCE6E0';
+  const axisStroke = isDark ? 'rgba(255,255,255,0.65)' : '#4B5E54';
   const tooltipStyle = {
-    backgroundColor: isDark ? '#121C16' : '#FFFFFF',
-    border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #E3E7E1',
+    backgroundColor: isDark ? '#111E17' : '#FFFFFF',
+    border: isDark ? '1px solid #1E3529' : '1px solid #DCE6E0',
     borderRadius: '12px',
-    color: isDark ? '#FFFFFF' : '#111827',
+    color: isDark ? '#FFFFFF' : '#0D2117',
     fontSize: '12px',
   };
 
@@ -146,10 +146,10 @@ export default function AdminOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#12231B] dark:text-white">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0D2117] dark:text-white">
             Executive Command Center
           </h2>
-          <p className="text-sm text-[#525856] dark:text-white/65">
+          <p className="text-sm text-[#4B5E54] dark:text-white/65">
             Real-time telemetry across Wimalasooriya Farms operations, orders &amp; equity.
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/orders"
-              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
+              className="text-[#0F764A] dark:text-[#10B981] font-semibold hover:underline"
             >
               Manage Orders &rarr;
             </Link>
@@ -199,7 +199,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/orders"
-              className="text-[#16A34A] dark:text-emerald-400 font-semibold hover:underline"
+              className="text-[#0F764A] dark:text-[#10B981] font-semibold hover:underline"
             >
               Fulfill Claims &rarr;
             </Link>
@@ -213,7 +213,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/shareholders"
-              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
+              className="text-[#0F764A] dark:text-[#10B981] font-semibold hover:underline"
             >
               Review Approvals &rarr;
             </Link>
@@ -227,7 +227,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/chat"
-              className="text-[#1B3B2B] dark:text-emerald-400 font-semibold hover:underline"
+              className="text-[#0F764A] dark:text-[#10B981] font-semibold hover:underline"
             >
               Open Inbox &rarr;
             </Link>
@@ -241,7 +241,7 @@ export default function AdminOverviewPage() {
           sub={
             <Link
               to="/admin/inquiries"
-              className="text-[#16A34A] dark:text-emerald-400 font-semibold hover:underline"
+              className="text-[#0F764A] dark:text-[#10B981] font-semibold hover:underline"
             >
               View Inquiries &rarr;
             </Link>
@@ -252,8 +252,8 @@ export default function AdminOverviewPage() {
 
       {/* Charts Row */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5">
-          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5">
+          <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white mb-4">
             7-Day Egg Production vs. Sales
           </h3>
           <div className="h-64">
@@ -267,13 +267,13 @@ export default function AdminOverviewPage() {
                 <Bar
                   dataKey="produced"
                   name="Collected"
-                  fill={isDark ? '#34D399' : '#1B3B2B'}
+                  fill={isDark ? '#10B981' : '#0F764A'}
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="sold"
                   name="Sold"
-                  fill={isDark ? '#D6B265' : '#C58917'}
+                  fill={isDark ? '#F59E0B' : '#D97706'}
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -281,8 +281,8 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-5">
-          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white mb-4">
+        <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-5">
+          <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white mb-4">
             7-Day Income vs. Expenses (LKR)
           </h3>
           <div className="h-64">
@@ -296,7 +296,7 @@ export default function AdminOverviewPage() {
                 <Bar
                   dataKey="income"
                   name="Income"
-                  fill={isDark ? '#34D399' : '#1B3B2B'}
+                  fill={isDark ? '#10B981' : '#0F764A'}
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
@@ -312,37 +312,37 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Recent Activity Logs */}
-      <div className="rounded-2xl bg-white dark:bg-[#121C16]/80 dark:backdrop-blur-xl border border-[#E3E7E1] dark:border-white/12 shadow-sm dark:shadow-2xl p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#111E17] border border-[#DCE6E0] dark:border-[#1E3529] shadow-sm dark:shadow-xl p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Activity
-            className="w-5 h-5 text-[#1B3B2B] dark:text-emerald-400"
+            className="w-5 h-5 text-[#0F764A] dark:text-[#10B981]"
             strokeWidth={1.75}
           />
-          <h3 className="font-heading text-base font-bold text-[#111827] dark:text-white">
+          <h3 className="font-heading text-base font-bold text-[#0D2117] dark:text-white">
             Recent Audit Activity Logs
           </h3>
         </div>
         {activities.length === 0 ? (
-          <p className="text-xs text-[#525856] dark:text-white/55">
+          <p className="text-xs text-[#4B5E54] dark:text-white/55">
             No audit entries logged yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#E3E7E1] dark:divide-white/10">
+          <div className="divide-y divide-[#DCE6E0] dark:divide-[#1E3529]">
             {activities.map((a) => (
               <div
                 key={a.id}
                 className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <span className="font-bold text-[#111827] dark:text-white">{a.title}</span>
-                  <span className="text-[#525856] dark:text-white/65">
+                  <span className="font-bold text-[#0D2117] dark:text-white">{a.title}</span>
+                  <span className="text-[#4B5E54] dark:text-white/65">
                     {' '}
                     &mdash; {a.description}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <StatusBadge status={a.category} />
-                  <span className="text-[#525856] dark:text-white/55 tabular-nums">
+                  <span className="text-[#4B5E54] dark:text-white/55 tabular-nums">
                     {formatDateTime(a.createdAt)}
                   </span>
                 </div>
